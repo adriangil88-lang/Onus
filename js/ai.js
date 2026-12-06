@@ -117,7 +117,7 @@ export function aiAction(D, s, level = 'medium', W = DEFAULT_W) {
   }
   // Impaciencia: si llevan varios turnos sin combate ni disparos (punto muerto por terreno/defensas), la IA se vuelve más agresiva
   { const q = s.aiQuiet = s.aiQuiet || { turn: -1, n: 0, quiet: 0 }; if (q.turn !== s.turn) { let k = 0; for (let i = q.n; i < s.log.length; i++) { const kd = s.log[i].kind; if (kd === 'melee' || kd === 'charge') k++; } q.quiet = k ? 0 : q.quiet + 1; q.n = s.log.length; q.turn = s.turn; }
-    const imp = Math.min(1, Math.max(0, (q.quiet - 4) / 8)); if (imp > 0) W = { ...W, adv: W.adv * (1 + 2 * imp), charge: W.charge * (1 + 2 * imp), aggr: W.aggr + imp, safety: W.safety * (1 - 0.8 * imp), keep: W.keep * (1 - 0.6 * imp) }; }
+    const imp = Math.min(1, Math.max(0, (q.quiet - 2) / 5)); if (imp > 0) W = { ...W, adv: W.adv * (1 + 2 * imp), charge: W.charge * (1 + 2 * imp), aggr: W.aggr + imp, safety: W.safety * (1 - 0.95 * imp), keep: W.keep * (1 - 0.8 * imp) }; }
   const a = s.active; const ph = s.phase; s.ai = s.ai || { done: {} }; const memo = s.ai;
   if (memo.turn !== s.turn || memo.player !== a) { s.ai = { turn: s.turn, player: a, done: {}, orders: 0, steps: 0 }; }
   const m = s.ai; m.steps++;
@@ -172,7 +172,7 @@ function actionActivation(D, s, who, lv, W, m) {
         if (o.id === 'paso-ligero') { if (my.some(u => u.ordered && u.act) && m.orders >= 1) { u8 = 1.5; targets = []; } break; }
         if (o.id === 'retirada-organizada') { const risky = my.filter(u => u.st === 'broken'); if (risky.length > 1) { u8 = 2; targets = pri(eligible.filter(u => u.st !== 'ok')).slice(0, lim).map(u => u.id); } break; }
         if (o.id === 'estampida' || o.id === 'cuestion-de-suerte' || o.id === 'movimiento-en-grupo') { const t = pri(eligible.slice()); if (!t.length) break; u8 = 1 + (o.id === 'movimiento-en-grupo' ? 1.5 : 0); targets = o.id === 'estampida' ? [bestStampedeTarget(D, s, who, eligible)?.id].filter(Boolean) : o.id === 'movimiento-en-grupo' ? [t[0].id] : t.slice(0, 3).map(u => u.id); if (o.id === 'estampida' && !targets.length) u8 = 0; break; }
-        const left = Math.max(0, want - activeCount); const t = pri(eligible.slice()).slice(0, lim); const useful = t.filter(u => unitPriority(D, s, u, W) > 1.4);
+        const left = Math.max(0, want - activeCount); const t = pri(eligible.slice()).slice(0, lim); const impA = Math.min(1, Math.max(0, ((s.aiQuiet?.quiet || 0) - 2) / 5)); const useful = t.filter(u => unitPriority(D, s, u, W) > 1.4 * (1 - 0.95 * impA)); // punto muerto: activa también unidades de baja prioridad
         u8 = Math.min(useful.length, left || 1) + (lim >= 5 ? 0.5 : 0) - (o.id === 'movilizacion-total' || o.id === 'por-todos-los-dioses' ? Math.max(0, my.length - useful.length) * 0.35 : 0); targets = t.map(u => u.id);
         if (!targets.length) u8 = 0; break; }
       case 'salud': { const wd = eligible.filter(u => u.wounds > 0 && !M.inLink(s, u)); if (o.id === 'recuperar-oficiales') { const t = eligible.filter(u => u.noOff); if (t.length) { u8 = 1.5; targets = [t[0].id]; } break; } if (o.id === 'juntar-unidades') break; if (wd.length) { wd.sort((a, b) => b.wounds * val(D, b) - a.wounds * val(D, a)); u8 = 1 + wd[0].wounds * 0.4; targets = [wd[0].id]; } break; }
@@ -247,8 +247,8 @@ function actionMovement(D, s, who, lv, W, m) {
         else if (o.kind === 'ext') { const sc = -1; }
       }
     }
-    if (best && cands.length > 1) { const pool = cands.filter(c => c.sc > best.sc - 1.2 && c.sc > (c.kind === 'charge' ? 0.6 : 0.2)); if (pool.length > 1) best = pool[softIdx(s, pool.map(c => c.sc), Math.max(0.12, lv.noise * 0.5))]; } // muestreo: no hace siempre lo mismo
-    if (best && best.sc > (best.kind === 'charge' ? 0.6 : 0.2)) {
+    if (best && cands.length > 1) { const impG = Math.min(1, Math.max(0, ((s.aiQuiet?.quiet || 0) - 2) / 5)), thC = 0.6 * (1 - 0.85 * impG); const pool = cands.filter(c => c.sc > best.sc - 1.2 && c.sc > (c.kind === 'charge' ? thC : 0.2)); if (pool.length > 1) best = pool[softIdx(s, pool.map(c => c.sc), Math.max(0.12, lv.noise * 0.5))]; } // muestreo: no hace siempre lo mismo
+    if (best && best.sc > (best.kind === 'charge' ? 0.6 * (1 - 0.85 * Math.min(1, Math.max(0, ((s.aiQuiet?.quiet || 0) - 2) / 5))) : 0.2)) {
       // evitar bucles: una misma opción no se repite
       m.last = m.last || {}; if (m.last[u.id] === best.id) { m.done[key] = true; continue; } m.last[u.id] = best.id;
       if (best.kind !== 'form' && best.kind !== 'brav') m.done[key] = best.kind === 'charge' || (best.kind === 'move' && best.cost >= movePoints(D, s, u) * 0.5) || (s.phase === 'skirmish');

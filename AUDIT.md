@@ -107,3 +107,8 @@ Pendiente: posiciones exactas de los diagramas de despliegue de campaña (C-0025
 - Falsos positivos de la auditoría (pares Complementarias apiladas y unidades cubiertas en fortaleza) ahora exentos.
 - 18/60 partidas alcanzan el tope del arnés (40+8·jugadores turnos) sin final: la IA no siempre cierra la batalla; no es incumplimiento de reglas.
 - Autoaprendizaje corto (12 it × 6 partidas): ningún campeón supera el 60 % de validación (16/32) → se mantienen los pesos por defecto.
+
+## IA: impaciencia en puntos muertos (2026-12-06)
+- Autoaprendizaje largo (40 it × 12 partidas): validación 14/32 → no se adoptan pesos; se mantienen los de defecto.
+- Cambio estructural en js/ai.js: la impaciencia arranca a los 2 turnos sin combate (antes 4), rebaja más la seguridad/mantenimiento, baja el umbral de carga y activa también unidades de baja prioridad cuando nadie combate.
+- Comparación 20 partidas hard vs hard (semillas 3000+): turnos medios 38,5 → 31,4; sin final 4 → 5 (ruido); 0 ilegales, 0 violaciones.
