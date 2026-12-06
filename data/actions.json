@@ -1,0 +1,916 @@
+{
+"orders": [
+{
+"id": "avance-caballeria",
+"name": "Avance Caballería",
+"type": "act",
+"text": "Puedes activar todas las unidades Montadas (elefantes, caballería, carros, etc.)."
+},
+{
+"id": "escaramuza",
+"name": "Escaramuza",
+"type": "act",
+"text": "Puedes activar 1 unidad."
+},
+{
+"id": "tanteo",
+"name": "Tanteo",
+"type": "act",
+"text": "Puedes activar 2 unidades."
+},
+{
+"id": "movilizacion",
+"name": "Movilización",
+"type": "act",
+"text": "Puedes activar tantas unidades como el valor de Liderazgo del General. Si no hay General o está en Huida se activan 3."
+},
+{
+"id": "movilizacion-general",
+"name": "Movilización General",
+"type": "act",
+"text": "Puedes activar la mitad de tus unidades, redondeando hacia abajo."
+},
+{
+"id": "movilizacion-total",
+"name": "Movilización Total",
+"type": "act",
+"text": "Puedes activar todas tus unidades."
+},
+{
+"id": "retirada-organizada",
+"name": "Retirada Organizada",
+"type": "act",
+"text": "Puedes activar tantas unidades como el valor de Liderazgo del General. Pueden mover solo hacia atrás, a su zona de despliegue."
+},
+{
+"id": "exploradores",
+"name": "Exploradores",
+"type": "mando",
+"text": "Puedes robar 1 carta al enemigo escogiéndola al azar. Puedes utilizarla en este turno si lo deseas."
+},
+{
+"id": "apunten-disparen",
+"name": "Apunten, disparen…",
+"type": "act",
+"text": "Puedes activar todas las unidades con proyectiles (no con Jabalinas)."
+},
+{
+"id": "organizar-unidades",
+"name": "Organizar Unidades",
+"type": "moral",
+"text": "Activa todas las unidades Rotas o en Huida para chequear con +1 de moral. Si lo pasan, dejan de estarlo."
+},
+{
+"id": "reorganizacion",
+"name": "Reorganización",
+"type": "moral",
+"text": "Una unidad que huye deja de Huir. Reoriéntala y retira los marcadores de Huida y Rota."
+},
+{
+"id": "medicos-de-campana",
+"name": "Médicos de Campaña",
+"type": "salud",
+"text": "La unidad se cura 1 herida. No puede estar en combate."
+},
+{
+"id": "recuperar-oficiales",
+"name": "Recuperar Oficiales",
+"type": "salud",
+"text": "Se recuperan los oficiales en una unidad. Retira el marcador de Sin oficiales."
+},
+{
+"id": "paso-ligero",
+"name": "Paso Ligero",
+"type": "act",
+"text": "Esta acción se debe combinar con otra acción de activar unidades. Dichas unidades pueden mover +1 UD e incluso cargar."
+},
+{
+"id": "reforzar-unidad",
+"name": "Reforzar Unidad",
+"type": "salud",
+"text": "La unidad se cura 2 heridas. Si está en combate solo 1."
+},
+{
+"id": "estampida",
+"name": "Estampida",
+"type": "act",
+"text": "Una unidad intenta espantar a toda la fauna a menos de 4 UD de distancia, que chequean moral con -2 de moral o Huyen. También amigos."
+},
+{
+"id": "coordinar-oficiales",
+"name": "Coordinar Oficiales",
+"type": "mando",
+"text": "Al terminar tu turno puedes robar todas las cartas que te falten hasta el Liderazgo de tu General."
+},
+{
+"id": "general-veterano",
+"name": "General Veterano",
+"type": "mando",
+"text": "El General aumenta 1 su Liderazgo (no acumulables) para toda la batalla."
+},
+{
+"id": "traslado-del-general",
+"name": "Traslado del General",
+"type": "mando",
+"text": "Puedes mover al General de la unidad actual a otra que se encuentre a menos de 2 UD. Puedes activar ambas unidades."
+},
+{
+"id": "buen-augurio",
+"name": "Buen Augurio",
+"type": "moral",
+"text": "Todas tus unidades tienen +2 de moral durante tu turno para cualquier chequeo."
+},
+{
+"id": "mal-augurio",
+"name": "Mal Augurio",
+"type": "moral",
+"text": "Todas las unidades del enemigo tienen -2 de moral durante tu turno para cualquier chequeo que realicen."
+},
+{
+"id": "por-todos-los-dioses",
+"name": "¡Por todos los dioses!",
+"type": "act",
+"text": "Puedes activar todas las unidades. Además todas ellas tienen +1 de moral este turno."
+},
+{
+"id": "ordenes-del-general",
+"name": "¡Órdenes del General!",
+"type": "act",
+"text": "Puedes activar todas las unidades dentro del radio de Influencia de tu General."
+},
+{
+"id": "movilizacion-especial",
+"name": "Movilización Especial",
+"type": "act",
+"text": "Puedes activar 2 unidades que pueden mover el doble, NO pueden cargar y NO ponen el marcador de Marcha forzada."
+},
+{
+"id": "juntar-unidades",
+"name": "Juntar Unidades",
+"type": "salud",
+"text": "Activas 2 unidades a menos de 1 UD: la unidad de menor valor en puntos es eliminada y la otra se cura hasta 2 heridas."
+},
+{
+"id": "perdida-de-ordenes",
+"name": "Pérdida de Órdenes",
+"type": "mando",
+"text": "El enemigo se descarta de todas las cartas de su mano y roba el mismo número de cartas."
+},
+{
+"id": "movimiento-en-grupo",
+"name": "Movimiento en Grupo",
+"type": "act",
+"text": "Elige una unidad propia. Actívala y todas tus unidades cercanas a menos de 3 UD de ella."
+},
+{
+"id": "cuestion-de-suerte",
+"name": "Cuestión de Suerte",
+"type": "act",
+"text": "Puedes activar tantas unidades como indique el dado, ¡lánzalo!"
+}
+],
+"events": [
+{
+"id": "grito-de-batalla",
+"name": "Grito de Batalla",
+"text": "El enemigo chequea moral con -1 tras el combate (aunque no haya recibido heridas).",
+"icons": [
+"def",
+"att"
+]
+},
+{
+"id": "ataque-combinado",
+"name": "Ataque Combinado",
+"text": "Si tienes otra unidad atacando al mismo enemigo, puedes sumar ambos valores de ataque, pero no podrá participar en otro combate ese turno. El defensor decide a quién ataca.",
+"icons": [
+"att"
+]
+},
+{
+"id": "solicitar-apoyo",
+"name": "Solicitar Apoyo",
+"text": "Tanto atacante como defensor reciben una ayuda inesperada. En este combate ambos bandos añaden 2 dados para impactar.",
+"icons": [
+"def",
+"att"
+]
+},
+{
+"id": "resistid",
+"name": "¡¡Resistid!!",
+"text": "Defensa organizada y motivada, mejora +1/+1 de defensa y +2 de moral en ese turno en combate cuerpo a cuerpo.",
+"icons": [
+"def"
+]
+},
+{
+"id": "aguantad",
+"name": "¡¡Aguantad!!",
+"text": "Si tras el combate tienes que hacer chequeo de moral, lo pasas automáticamente.",
+"icons": [
+"def"
+]
+},
+{
+"id": "defensa-firme",
+"name": "Defensa Firme",
+"text": "El defensor sorprende al atacante con la entereza de la defensa en sus filas. No hay combate este turno.",
+"icons": [
+"def"
+]
+},
+{
+"id": "carniceria",
+"name": "Carnicería",
+"text": "Ambos bandos en combate cuerpo a cuerpo tienen +2/+2 de ataque.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "ataque-furioso",
+"name": "Ataque Furioso",
+"text": "La unidad recibe +2/+3 de ataque, pero -1/-1 de defensa.",
+"icons": [
+"att"
+]
+},
+{
+"id": "ataque-en-profundidad",
+"name": "Ataque en Profundidad",
+"text": "Si el defensor Huye o es destruido, el atacante podrá mover de nuevo la mitad de su movimiento e incluso cargar.",
+"icons": [
+"att"
+]
+},
+{
+"id": "emboscada",
+"name": "Emboscada",
+"text": "Si dos unidades están en contacto con un defensor, el defensor recibe 1 herida y se Rompe, antes del combate.",
+"icons": [
+"att"
+]
+},
+{
+"id": "heroes-en-la-unidad",
+"name": "Héroes en la Unidad",
+"text": "La unidad vencedora en un combate obtiene un marcador de Héroe, +1/+1 de defensa y +1 de moral. Si hay empate no tiene efecto.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "a-cubierto",
+"name": "¡A cubierto!",
+"text": "Antes de recibir un ataque de proyectiles, los soldados se ponen a cubierto, reciben +2/+2 de defensa en este ataque de proyectiles.",
+"icons": [
+"def"
+]
+},
+{
+"id": "cambia-el-viento",
+"name": "Cambia el Viento",
+"text": "El ataque de proyectiles falla y se desvía hacia la unidad amiga del atacante que elija el defensor a menos de 1 UD del objetivo (si la hay y está en alcance).",
+"icons": [
+"def",
+"bow"
+]
+},
+{
+"id": "lanzad-jabalinas",
+"name": "¡Lanzad Jabalinas!",
+"text": "Antes de una carga, permite lanzar Jabalinas a quien use esta carta (si tiene Jabalinas) a corta distancia (4 dados).",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "veteranos-y-elites",
+"name": "Veteranos y Élites",
+"text": "Permanente, tras victoria en un combate, asciende una unidad normal a Veterana o si ya era Veterana, asciéndela a Élite e indícalo con su marcador.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "bajas-de-oficiales",
+"name": "Bajas de Oficiales",
+"text": "Si produces 1 herida o más al enemigo, se coloca a la unidad el marcador de Sin oficiales.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "sin-cuartel",
+"name": "Sin Cuartel",
+"text": "Doble ronda de combate para atacante y defensor. Se chequea moral por cada ronda. No se juegan nuevos eventos.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "repetir-tirada",
+"name": "Repetir Tirada",
+"text": "Permite repetir una tirada completa de Impactar o Herir tras ver el resultado. Se utiliza el resultado de la segunda tirada.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "romper-linea",
+"name": "Romper Línea",
+"text": "El perdedor del combate hace un chequeo de moral con -2 de moral.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "apoyo-proyectiles",
+"name": "Apoyo Proyectiles",
+"text": "Atacante y defensor, si tienen una unidad amiga que pueda disparar al rival, le dispara aunque esté en combate. Primero se resuelven dichos disparos sin eventos adicionales.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "disparos-certeros",
+"name": "Disparos Certeros",
+"text": "Si hay ataque de proyectiles el mínimo de bajas producido será de 2 heridas, al margen de las tiradas de dados. El evento «Disparos imposibles» lo anula.",
+"icons": [
+"bow"
+]
+},
+{
+"id": "mala-vision",
+"name": "Mala Visión",
+"text": "La arena, el viento, la niebla o el sol dificultan la visión en el combate, -2 de ataque a distancia para atacante y defensor.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "recarga-rapida",
+"name": "Recarga Rápida",
+"text": "Doble ataque de proyectiles con chequeo de moral tras cada una de las 2 rondas, si hay bajas. No hay eventos adicionales en la 2ª ronda de disparo.",
+"icons": [
+"bow"
+]
+},
+{
+"id": "carga-terrible",
+"name": "Carga Terrible",
+"text": "Al realizar una carga, lo haces con gran velocidad y agresividad. Suma +1/+2 de ataque.",
+"icons": [
+"att"
+]
+},
+{
+"id": "disparos-imposibles",
+"name": "Disparos Imposibles",
+"text": "Los disparos no tienen efecto.",
+"icons": [
+"def",
+"bow"
+]
+},
+{
+"id": "picas-contra-monturas",
+"name": "Picas contra Monturas",
+"text": "El defensor recibe a la unidad montada con picas tras una carga. Las bajas son simultáneas y además el defensor obtiene +1/+1 de ataque y +1/+1 de defensa.",
+"icons": [
+"def"
+]
+},
+{
+"id": "trampas-en-el-terreno",
+"name": "Trampas en el Terreno",
+"text": "Ante una carga el defensor recibe al enemigo con trampas. +1/+1 de ataque y +2/+2 de defensa.",
+"icons": [
+"def"
+]
+},
+{
+"id": "general-herido",
+"name": "General Herido",
+"text": "Si la unidad contiene un General y recibe al menos 1 herida, el General cae herido (girar el marcador de General) y ve reducido su Liderazgo en 1.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "muchas-bajas",
+"name": "Muchas Bajas",
+"text": "Tu unidad causa el doble de daño.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "contraataque",
+"name": "Contraataque",
+"text": "El defensor combate con 2 dados adicionales.",
+"icons": [
+"def"
+]
+},
+{
+"id": "terreno-inestable",
+"name": "Terreno Inestable",
+"text": "Ambas unidades en combate quedan Rotas tras el chequeo de moral. Si ya lo estuvieran, no tiene efecto.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "a-favor-del-viento",
+"name": "A Favor del Viento",
+"text": "Añade 1 dado a tu tirada de disparo.",
+"icons": [
+"bow"
+]
+},
+{
+"id": "testudo",
+"name": "Testudo",
+"text": "Si tienes la habilidad de formación Muro de Escudos, lo activas si no lo estuviese ya y además recibe la mitad de daño, redondeando hacia abajo.",
+"icons": [
+"def"
+]
+},
+{
+"id": "quebrar-moral",
+"name": "Quebrar Moral",
+"text": "Si consigues hacer al menos 1 herida, la unidad enemiga quedará Rota antes del chequeo de moral.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "esperad",
+"name": "¡¡Esperad!!",
+"text": "El defensor puede evitar el combate este turno si suma 1 herida a su unidad. No hay chequeo de moral.",
+"icons": [
+"def"
+]
+},
+{
+"id": "bien-coordinados",
+"name": "Bien Coordinados",
+"text": "Tu unidad se comporta como Profesional en este combate o disparo a distancia.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "perros-de-guerra",
+"name": "Perros de Guerra",
+"text": "Soltamos perros de guerra causando el caos contra el enemigo. La unidad enemiga queda Rota antes del combate.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "sin-sorpresas",
+"name": "Sin Sorpresas",
+"text": "Se anulan e ignoran todos los eventos en este combate o disparo.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+},
+{
+"id": "arenga",
+"name": "Arenga",
+"text": "Las tropas reciben la arenga del oficial (debe haber oficial), +2/+2 de ataque y +1/+1 de defensa en este combate.",
+"icons": [
+"att",
+"def"
+]
+},
+{
+"id": "suerte",
+"name": "Suerte",
+"text": "Para Impactar tiras el doble de dados y eliges la mitad de ellos.",
+"icons": [
+"bow",
+"att",
+"def"
+]
+}
+],
+"deck": [
+[
+"avance-caballeria",
+"grito-de-batalla"
+],
+[
+"escaramuza",
+"grito-de-batalla"
+],
+[
+"movilizacion",
+"ataque-combinado"
+],
+[
+"movilizacion-general",
+"ataque-combinado"
+],
+[
+"movilizacion-total",
+"ataque-combinado"
+],
+[
+"movilizacion",
+"solicitar-apoyo"
+],
+[
+"movilizacion-general",
+"solicitar-apoyo"
+],
+[
+"escaramuza",
+"resistid"
+],
+[
+"tanteo",
+"resistid"
+],
+[
+"avance-caballeria",
+"resistid"
+],
+[
+"retirada-organizada",
+"aguantad"
+],
+[
+"escaramuza",
+"aguantad"
+],
+[
+"escaramuza",
+"defensa-firme"
+],
+[
+"tanteo",
+"defensa-firme"
+],
+[
+"movilizacion-total",
+"carniceria"
+],
+[
+"exploradores",
+"carniceria"
+],
+[
+"avance-caballeria",
+"ataque-furioso"
+],
+[
+"apunten-disparen",
+"ataque-furioso"
+],
+[
+"retirada-organizada",
+"ataque-en-profundidad"
+],
+[
+"apunten-disparen",
+"ataque-en-profundidad"
+],
+[
+"organizar-unidades",
+"emboscada"
+],
+[
+"movilizacion-general",
+"emboscada"
+],
+[
+"movilizacion-total",
+"emboscada"
+],
+[
+"tanteo",
+"heroes-en-la-unidad"
+],
+[
+"apunten-disparen",
+"heroes-en-la-unidad"
+],
+[
+"movilizacion-general",
+"heroes-en-la-unidad"
+],
+[
+"retirada-organizada",
+"a-cubierto"
+],
+[
+"tanteo",
+"a-cubierto"
+],
+[
+"avance-caballeria",
+"a-cubierto"
+],
+[
+"movilizacion-general",
+"a-cubierto"
+],
+[
+"tanteo",
+"cambia-el-viento"
+],
+[
+"apunten-disparen",
+"cambia-el-viento"
+],
+[
+"movilizacion",
+"cambia-el-viento"
+],
+[
+"reorganizacion",
+"lanzad-jabalinas"
+],
+[
+"medicos-de-campana",
+"lanzad-jabalinas"
+],
+[
+"movilizacion",
+"lanzad-jabalinas"
+],
+[
+"recuperar-oficiales",
+"lanzad-jabalinas"
+],
+[
+"movilizacion-general",
+"lanzad-jabalinas"
+],
+[
+"movilizacion",
+"veteranos-y-elites"
+],
+[
+"movilizacion-total",
+"veteranos-y-elites"
+],
+[
+"escaramuza",
+"bajas-de-oficiales"
+],
+[
+"tanteo",
+"bajas-de-oficiales"
+],
+[
+"avance-caballeria",
+"bajas-de-oficiales"
+],
+[
+"reforzar-unidad",
+"sin-cuartel"
+],
+[
+"escaramuza",
+"sin-cuartel"
+],
+[
+"reforzar-unidad",
+"repetir-tirada"
+],
+[
+"escaramuza",
+"repetir-tirada"
+],
+[
+"estampida",
+"romper-linea"
+],
+[
+"coordinar-oficiales",
+"romper-linea"
+],
+[
+"exploradores",
+"apoyo-proyectiles"
+],
+[
+"general-veterano",
+"apoyo-proyectiles"
+],
+[
+"reorganizacion",
+"disparos-certeros"
+],
+[
+"organizar-unidades",
+"disparos-certeros"
+],
+[
+"medicos-de-campana",
+"mala-vision"
+],
+[
+"estampida",
+"mala-vision"
+],
+[
+"reforzar-unidad",
+"recarga-rapida"
+],
+[
+"movilizacion-total",
+"recarga-rapida"
+],
+[
+"medicos-de-campana",
+"carga-terrible"
+],
+[
+"movilizacion",
+"carga-terrible"
+],
+[
+"paso-ligero",
+"disparos-imposibles"
+],
+[
+"coordinar-oficiales",
+"disparos-imposibles"
+],
+[
+"exploradores",
+"picas-contra-monturas"
+],
+[
+"traslado-del-general",
+"picas-contra-monturas"
+],
+[
+"movilizacion",
+"trampas-en-el-terreno"
+],
+[
+"traslado-del-general",
+"trampas-en-el-terreno"
+],
+[
+"organizar-unidades",
+"general-herido"
+],
+[
+"escaramuza",
+"general-herido"
+],
+[
+"organizar-unidades",
+"muchas-bajas"
+],
+[
+"reforzar-unidad",
+"muchas-bajas"
+],
+[
+"general-veterano",
+"muchas-bajas"
+],
+[
+"mal-augurio",
+"contraataque"
+],
+[
+"mal-augurio",
+"contraataque"
+],
+[
+"por-todos-los-dioses",
+"terreno-inestable"
+],
+[
+"por-todos-los-dioses",
+"terreno-inestable"
+],
+[
+"por-todos-los-dioses",
+"a-favor-del-viento"
+],
+[
+"ordenes-del-general",
+"testudo"
+],
+[
+"ordenes-del-general",
+"testudo"
+],
+[
+"ordenes-del-general",
+"testudo"
+],
+[
+"ordenes-del-general",
+"testudo"
+],
+[
+"ordenes-del-general",
+"testudo"
+],
+[
+"movilizacion-especial",
+"a-favor-del-viento"
+],
+[
+"movilizacion-especial",
+"quebrar-moral"
+],
+[
+"movilizacion-especial",
+"quebrar-moral"
+],
+[
+"juntar-unidades",
+"quebrar-moral"
+],
+[
+"juntar-unidades",
+"esperad"
+],
+[
+"juntar-unidades",
+"esperad"
+],
+[
+"traslado-del-general",
+"veteranos-y-elites"
+],
+[
+"traslado-del-general",
+"veteranos-y-elites"
+],
+[
+"perdida-de-ordenes",
+"bien-coordinados"
+],
+[
+"perdida-de-ordenes",
+"bien-coordinados"
+],
+[
+"movimiento-en-grupo",
+"perros-de-guerra"
+],
+[
+"movimiento-en-grupo",
+"perros-de-guerra"
+],
+[
+"cuestion-de-suerte",
+"sin-sorpresas"
+],
+[
+"recuperar-oficiales",
+"arenga"
+],
+[
+"paso-ligero",
+"arenga"
+],
+[
+"buen-augurio",
+"suerte"
+],
+[
+"buen-augurio",
+"suerte"
+]
+]
+}

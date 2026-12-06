@@ -1,0 +1,16 @@
+{
+ "adv": 1,
+ "charge": 1,
+ "flank": 0.6,
+ "shoot": 1,
+ "safety": 0.5,
+ "range": 0.6,
+ "genSafe": 0.8,
+ "keep": 0.5,
+ "aggr": 0.5,
+ "order": 1,
+ "form": 0.5,
+ "support": 0.4,
+ "retreat": 0.5,
+ "cardKeep": 0.5
+}

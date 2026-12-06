@@ -1,0 +1,728 @@
+id;ref;regla;estado;evidencia
+R-0001;270;Movimiento en UD (1 UD=5 cm), se puede mover cualquier distancia intermedia hasta el máximo;PARCIAL;moves.js moveOptions discretiza en pasos de 0,5 UD (step=0.5) y giros 30/45/60/90/135/180
+R-0002;275;Valor de unidad (pts) usado para elegir ejército y para contar bajas;OK;units.json cost, core.armyValue, turn.casualties
+R-0003;280;Secciones: 4 frente/retaguardia y 2 por lateral determinan cuántas están en contacto;OK;moves.slotsOf/addLink (l.na,l.nb), core.sectionsFront
+R-0004;295;Ataque: primer valor impactar y segundo herir;OK;core.attackStats, combat.attackRoll
+R-0005;299;Ataque a distancia: primer valor fuerza (impactar y herir) y segundo alcance;OK;core.attackStats (shooting A=H=rng[0]), combat.canShoot dist<=rng[1]
+R-0006;304;Defensa: primer valor esquiva y segundo armadura;OK;combat.attackRoll ok(r,A,Dd) / ok(r,H,E)
+R-0007;309;Fallar un chequeo de moral deja la unidad ROTA;OK;combat.applyMoral -> breakOrFlee
+R-0008;311;Unidad rota que falla otro chequeo de moral HUYE;OK;combat.breakOrFlee/startFlee
+R-0009;266;VIDA: heridas que soporta antes de ser destruida;OK;combat.wound (wounds>=life -> kill)
+R-0010;319;El General se sitúa en una de las unidades propias a elección;OK;turn.setGeneral
+R-0011;322;General ligado a su unidad: si es eliminada el general muere;OK;combat.kill (u.gen -> gstat dead, loseTeam)
+R-0012;324;Cartas de acción pueden afectar al general o desplazarlo a otra unidad;OK;turn.playOrder traslado-del-general, combat.hurtGeneral
+R-0013;326;Modificador de puntos del general: % sobre el valor del ejército;OK;core.armyValue/createGame (army), ui.setupValue
+R-0014;331;Cálculo inverso de puntos disponibles (1000/1,3);OK;ui.js limOf/setupValue comparan valor con pct incluido contra el límite
+R-0015;338;General muerto, herido o en huida: todas las unidades propias -1 a todas sus tiradas de moral;OK;core.moralValue (genDown) / genActive
+R-0016;348;Con general caído el Liderazgo baja en 1;OK;core.leadership (genDown -> -1)
+R-0017;349;Con general caído sus bonificaciones y habilidades dejan de surtir efecto;OK;core.genActive usado en attackStats/defStats/moralValue/hasAb
+R-0018;350;Si la unidad del general huye y se recupera las penalizaciones desaparecen;OK;core.gAct depende de u.st (no flee) y gstat
+R-0019;352;General herido o muerto no se recupera en el resto de la batalla;OK;combat.hurtGeneral gstat persistente
+R-0020;351;Modificadores del general: fuerza (cuerpo a cuerpo y distancia), defensa y moral a su unidad;OK;core.attackStats/defStats/moralValue (g.att,g.def,g.moral)
+R-0021;358;Radio de influencia: unidades propias dentro reciben +1 moral;OK;core.moralValue inRadius
+R-0022;360;Radio medido desde cualquier extremo de la carta del general hasta cualquier parte de la unidad;OK;core.inRadius, geom.distUnitToUnit
+R-0023;365;Liderazgo fija cartas iniciales y máximo de mano al final del turno;OK;turn.startSetup, turn.endTurn límite de mano
+R-0024;372;Cartas de acción con Orden (arriba) y Evento (abajo);OK;data/actions.json deck [orden,evento], combat.cardOrder/cardEvent
+R-0025;375;Tipos de orden: activación, mando, moral, salud;OK;actions.json orders, turn.playOrder
+R-0026;384;Las órdenes se juegan en la fase de Activación en el número que se desee;OK;turn.playOrder (throw si phase!=='activation')
+R-0027;387;Una unidad no puede recibir más de una orden en el mismo turno;OK;turn.orderTargets filtra u.ordered
+R-0028;400;En cada combate o disparo se roba una carta de acción y se lee su evento;OK;combat.startFight drawCard
+R-0029;403;Después pueden jugar evento de su mano el jugador activo y finalmente el contrario;OK;combat.respondEvent stage atk->def
+R-0030;406;Iconos del evento: aplicable al activo / al no activo / solo ataques a distancia;OK;combat.randSides, SHOOT_EVENTS, evTable
+R-0031;429;Los contrincantes eligen facción y tamaño del ejército en puntos;OK;ui.js setup (sv-pts 500-2000)
+R-0032;430;Se puede nivelar a un jugador novato con puntos adicionales;OK;ui.js novato +25% (limOf0)
+R-0033;435;Cada jugador elige general y unidades, puede incluir mercenarios;OK;ui.js setup, core.autoArmy
+R-0034;438;Valor de unidades más bono del general no puede superar el máximo del ejército;OK;ui.js:395 toast, ui.js pill bad
+R-0035;448;Victoria por bajas: bajas = unidades eliminadas o en huida;OK;turn.casualties (dead||flee)
+R-0036;449;Chequeo si bajas superan el 50% del valor inicial del ejército incluyendo al General;PARCIAL;turn.casualties usa suma de coste de unidades, no incluye bono % del general ni sobrecoste de veteranía
+R-0037;450;General muerto o herido: falla automáticamente y pierde;OK;turn.beginTurn gDown -> lose
+R-0038;451;Se tiran 2 dados: resultado <= Liderazgo siguen luchando;OK;turn.beginTurn d6+d6 vs leadership
+R-0039;453;El chequeo se repite cada turno mientras las bajas superen el 50%;OK;turn.beginTurn cada turno
+R-0040;455;Si el resultado supera el Liderazgo el ejército se retira y la partida acaba;OK;turn.beginTurn lose('El ejército se retira')
+R-0041;457;Aniquilación total: no concluye hasta que todas sus unidades huyan o sean eliminadas;OK;turn.beginTurn victory aniq
+R-0042;457;Rendición voluntaria de un bando;AUSENTE;no hay acción de rendirse en engine.apply ni botón en ui (solo rendición automática de campaña cfg.auto)
+R-0043;460;Muerte del General: partida termina con derrota de su bando;OK;combat.kill -> loseTeam
+R-0044;472;Despliegue en 15 cm (3 UD) desde el fondo y 8 UD libres entre ejércitos;OK;core.createGame H=18, turn.zoneOf (3 UD, huecos 2 UD)
+R-0045;476;Frente de juego 70 cm (14 UD) por cada 1000 puntos;OK;core.createGame W=14*pts/1000
+R-0046;481;Empieza a desplegar el jugador con más cartas de Unidad (azar en empate);OK;turn.startSetup (mx, cand)
+R-0047;482;Colocan una carta boca abajo alternando, si uno acaba el otro coloca el resto;OK;turn.nextDeployer/deployUnit hidden
+R-0048;483;Tras desplegar los jugadores descubren sus tropas;OK;turn.setGeneral/deployUnit (hidden=false salvo niebla)
+R-0049;484;Se puede poner formaciones especiales activadas (marcador azul) en el despliegue;OK;turn.deployUnit(form) canForm
+R-0050;484;Se pueden desplegar con secciones ampliadas;AUSENTE;deployUnit solo acepta form, ext no se fija en despliegue
+R-0051;486;Quien colocó la última unidad coloca primero su General y luego el contrario;OK;turn.skipDeploy genTurn=lastPlacer
+R-0052;511;Se baraja el mazo de acción y se reparte Liderazgo cartas a cada jugador;OK;core.createGame shuffle, turn.startSetup
+R-0053;514;Jugador inicial: el del escenario o 1d6+Liderazgo, empate repite;OK;turn.setGeneral (do-while) / cfg.first
+R-0054;520;Las fases se juegan en orden sin pasar a la siguiente hasta terminar la anterior;OK;turn.PHASES/nextPhase
+R-0055;525;Activación: se juegan órdenes y se marcan unidades activas;OK;turn.playOrder/activateUnit
+R-0056;531;Disparo: unidades activas con proyectiles pueden atacar a distancia;OK;turn.canShootNow (u.act)
+R-0057;533;Hostigadores usan puntos de movimiento no usados fraccionando antes y después de disparar;OK;turn.startPhase skirmish, doOption hostigadores frac
+R-0058;537;Combate: se resuelven todas las trabadas (activas o no) y el activo decide el orden;OK;turn.fightList/doFight(i)
+R-0059;540;Huida: unidades en huida de turnos anteriores chequean moral, si pasan se reorganizan;OK;turn.runFlightPhase
+R-0060;543;Fin de turno: roba cartas y verifica límite de mano;OK;turn.endTurn
+R-0061;546;Turnos alternos hasta fin de partida;OK;turn.advanceTurn
+R-0062;552;Condición de victoria por bajas se verifica en la activación del jugador activo;OK;turn.beginTurn
+R-0063;557;En activación solo cuentan las órdenes, los eventos se ignoran;OK;turn.playOrder usa cardOrder
+R-0064;560;Cartas de Mando, Moral y Salud aplican su efecto directamente;OK;turn.playOrder (buen/mal-augurio, medicos...)
+R-0065;562;Cartas de Activación activan las unidades indicadas con marcador de Unidad Activa;OK;turn.playOrder act()/activateUnit
+R-0066;565;Solo unidades activas pueden moverse, cambiar formación, disparar o cargar;OK;turn.unitOptions0 (u.act)
+R-0067;570;Unidades activas que no huyen se mueven y giran según su factor de movimiento sin obligación de agotarlo;OK;turn.unitOptions0 / moves.moveOptions
+R-0068;575;No se pueden atravesar (ni parcialmente) unidades enemigas;OK;moves.sweepOK (block isFoe)
+R-0069;579;Se pueden atravesar amigas salvo en formación especial activa;OK;moves.sweepOK (o.form && o.form!=='bravura')
+R-0070;583;La unidad que atraviesa no puede tener formación especial activa;OK;moves.sweepOK (u.form)
+R-0071;587;No se atraviesa amiga trabada en combate;OK;moves.sweepOK inLink
+R-0072;589;No se atraviesa unidad de elefantes en huida;OK;moves.sweepOK (o.st flee && ele)
+R-0073;591;Si la que atraviesa está normal la atravesada no se ve afectada;OK;moves.sweepOK sin efecto
+R-0074;593;Si la que atraviesa está en huida la atravesada se rompe;OK;combat.fleeMove broken set
+R-0075;593;Si la que atraviesa está rota (moviendo en fase de movimiento) la atravesada se rompe;AUSENTE;turn.doOption no marca rotas a unidades atravesadas (solo fleeMove)
+R-0076;599;Si la atravesada ya estaba rota o en huida no se ve afectada;OK;combat.fleeMove solo rompe st==='ok'
+R-0077;601;Una unidad que atraviesa una Unidad Rota pasa también a Rota;AUSENTE;no hay código: sweepOK/doOption no cambian el estado del que atraviesa
+R-0078;604;Al terminar el movimiento ninguna unidad encima de otra (amiga o enemiga);OK;moves.poseFree (unitsOverlap)
+R-0079;609;Si no es posible terminar sin solape la unidad se detiene antes;OK;moves.moveOptions solo ofrece poses libres
+R-0080;613;Solapamiento temporal permitido si ambas activadas y la segunda mueve fuera antes de acabar la fase;AUSENTE;poseFree rechaza cualquier pose solapada con unidad actual aunque sea temporal
+R-0081;590;Unidades trabadas no activadas combaten obligatoriamente pero no pueden moverse ni girar;OK;turn.fightList, unitOptions0 requiere u.act
+R-0082;598;Activar rota no trabada: puede hacer un chequeo de moral con modificadores;PARCIAL;turn.activateUnit siempre tira el chequeo (la regla dice 'podrá', sin opción de no hacerlo)
+R-0083;600;Si supera el chequeo se reorganiza: solo movimiento reducido y no carga;OK;turn.activateUnit (reduced, noCharge)
+R-0084;604;Si falla o no lo hizo sigue rota pero hace movimiento normal;OK;turn.activateUnit (u.st broken, mode libre)
+R-0085;608;Activar huida no trabada: chequeo inmediato de moral;OK;turn.activateUnit -> combat.recoverFlee
+R-0086;611;Si supera se recupera y se retiran marcadores de huida y rota;OK;combat.recoverFlee st='ok'
+R-0087;613;El jugador puede cambiar la orientación de la unidad recuperada;AUSENTE;recoverFlee/activateUnit no ofrecen reorientar (solo la orden Reorganización)
+R-0088;614;Tras recuperarse se retira el marcador de activa: no se mueve ni combate ese turno;OK;turn.activateUnit u.act=false
+R-0089;616;Sin penalización por fallar, podrá reintentar en la fase de huida;OK;turn.activateUnit/runFlightPhase
+R-0090;628;Movimiento normal: hasta el máximo de UD hacia adelante;OK;moves.moveOptions (avance recto hasta budget)
+R-0091;629;Giro hacia adelante hasta 90º usando como pivote una esquina, cada giro cuesta 1 UD;OK;moves.pivot/unitsTurn (ceil(ang/90º)), giros 30..180 sobre esquina frontal
+R-0092;637;Varios giros siempre hacia el mismo lado (sin zigzag);PARCIAL;moveOptions solo genera un bloque de giro (mismo lado) por movimiento: no admite giro-avance-giro-avance (varios giros separados)
+R-0093;647;Movimiento normal permite entrar en contacto (Cargar);OK;turn.unitOptions0 chargeOptions
+R-0094;653;Marcha forzada: hasta el doble de movimiento, anunciada antes de mover;OK;turn.unitOptions0 canForced (mv*2, id 'F:'), doOption mode forced
+R-0095;661;Unidad en marcha forzada no puede cargar ni disparar ese turno;OK;turn.unitOptions0 (u.mode!=='forced'), canShootNow
+R-0096;662;Unidades en formación especial no pueden marcha forzada salvo que la deshagan;OK;turn.unitOptions0 canForced requiere !u.form
+R-0097;663;Formación ampliada sí puede marcha forzada y las penalizaciones de moral se acumulan;OK;unitOptions0 (ext no bloquea), core.moralValue resta ext
+R-0098;665;Atacada en marcha forzada (c/c o disparo): -2/-2 de defensa como retaguardia no acumulable con flanco/retaguardia;OK;core.defStats pen=2 si u.forced (reemplaza sidePen)
+R-0099;665;Atacada en marcha forzada: -2 a la moral (como por retaguardia);BUG;core.moralValue: 'if (u.forced) {}' no resta nada y combat.resolveMelee/finishShot pasan sidePen sin considerar u.forced -> solo se aplica -2 defensa, falta -2 moral
+R-0100;668;La unidad mantiene marcador y penalización hasta que vuelva a activarse (se retira sin coste);OK;turn.activateUnit (u.forced=false)
+R-0101;678;Movimiento reducido = mitad del factor de movimiento (se admiten fracciones);OK;turn.mvBudget reduced mv/2
+R-0102;681;El movimiento reducido impide cargar salvo carta de Acción, Muro, Falange o terreno;OK;turn.unitOptions0 reducedOK (bigForm, paso, freeTurn, formChanged, host)
+R-0103;685;Hostigadores hacen maniobras especiales con todo su movimiento e incluso disparan (no disparar y cargar);OK;turn.mvBudget reduced=mv si hostigadores, chargeOptions excluida con u.shot, canShootNow
+R-0104;701;Mover en cualquier dirección (incluso atrás) manteniendo orientación, cualquier unidad no trabada;PARCIAL;moves.freeOptions solo 8 direcciones a 45º en un único tramo recto, no admite variar de dirección en cada paso ni combinar dos tramos
+R-0105;704;Movimiento en todas direcciones: reducido y sin cargar (aunque sea hostigador);OK;turn.unitOptions0 (noCharge:true en 'lateral')
+R-0106;698;Movimiento en todas direcciones no permitido en formación especial;OK;turn.unitOptions0 (if !u.form)
+R-0107;715;Hostigadoras usan todo su movimiento (4 UD) en movimiento en todas direcciones;OK;turn.unitOptions0 left=host?mv
+R-0108;725;Giro libre: al principio del movimiento girar 360º sobre el centro, mueve la mitad, puede cargar;OK;moves.freeOptions rots + turn.unitOptions0 ('T:')
+R-0109;730;Hostigadoras: giro libre al inicio, durante o al final del movimiento normal, gastando 1 UD, pueden cargar;PARCIAL;unitOptions0 solo ofrece 'free' si !modeNow||reduced: tras un movimiento normal en fase de movimiento ya no puede girar libre (sí en fase de hostigadores)
+R-0110;733;Romboidales: giro libre 360º al inicio/durante/final del movimiento normal sin gastar UD (una vez) y pueden cargar;OK;turn.unitOptions0 'R:' freeTurn
+R-0111;746;Ampliar formación con marcadores de sección a izquierda y/o derecha del frente;OK;turn.doOption kind ext (ext.l/ext.r<=1)
+R-0112;748;Acortar formación retirando 1 o 2 marcadores;OK;turn.unitOptions0 ext-
+R-0113;748;Unidad trabada no puede ampliar pero sí acortar recibiendo ataque gratuito (1 dado por sección retirada);OK;turn.doOption ext (engaged) + freeAttack
+R-0114;751;Cada sección ampliada reduce la moral en -1;OK;core.moralValue m -= ext.l+ext.r
+R-0115;754;Hostigadoras y Maniobrables amplían/acortan con movimiento normal;OK;turn.exemptReduced, doOption ext
+R-0116;741;Tras ampliar/acortar no se puede cargar salvo Maniobrables;OK;turn.doOption ext noCharge salvo maniobrables
+R-0117;756;Unidades en formación especial no pueden ampliarse;OK;turn.unitOptions0 (!u.form)
+R-0118;771;Unidades activas no huyendo adoptan/deshacen/cambian formación especial al inicio o final del movimiento reducido;OK;turn.unitOptions0 forms + doOption form
+R-0119;771;Una unidad rota puede adoptar formación especial;PARCIAL;turn.unitOptions0 excluye st==='broken' de las formaciones (la regla solo excluye las que huyen)
+R-0120;776;Cambiar formación: movimiento reducido (salvo Maniobrables y Hostigadores) y pueden cargar;OK;turn.doOption form (exempt/setMode reduced, charge allowed formChanged)
+R-0121;766;Tras adoptar formación no se puede disparar;OK;turn.doOption form noShoot=true
+R-0122;768;Bravura se activa con movimiento normal;OK;turn.unitOptions0 brav no cambia modo
+R-0123;787;Para atacar a distancia la unidad solo puede hacer movimiento reducido;OK;turn.canShootNow (mode normal -> false)
+R-0124;789;Movimiento normal retira marcador de activa para la fase de disparo;OK;turn.doOption noShoot
+R-0125;792;Hostigadores mueven normal/fraccionado y disparan, onagros, balistas y scorpiones solo disparan si no se mueven;OK;turn.canShootNow (art && moved>0)
+R-0126;798;Maniobras especiales combinables si se hacen antes o después del movimiento reducido;OK;turn.unitOptions0 permite encadenar form/ext/giro libre en modo reducido
+R-0127;807;La carga entra en contacto frontal con enemigo para combate c/c;OK;moves.chargeOptions
+R-0128;810;Carga con movimiento normal salvo Falange y Muro que cargan con reducido;OK;turn.unitOptions0 bigForm -> modeC reduced
+R-0129;813;El cargador puede girar para acercarse gastando UD y luego se alinea automática y gratuitamente por el lado que más le interese;PARCIAL;moves.chargeOptions cobra el giro y la distancia hasta la pose ya alineada (turns=ceil(|Δa|/90º)+dist a pose final) en lugar de hasta el primer contacto
+R-0130;820;Secciones deben enfrentarse totalmente (se ajusta la sección parcial);OK;moves.contactPose offsets en secciones enteras
+R-0131;826;Secciones libres del frente pueden envolver con marcadores si hay espacio libre;OK;moves.chargeOptions wrapRects/okw
+R-0132;828;Unidad ampliada puede envolver también con las secciones frontales añadidas;OK;core.sectionsFront incluye ext, contactPose S
+R-0133;839;Al envolver el enemigo no puede cambiar orientación ni moverse;OK;moves.isBlocked (toques left/right/back) -> engagedOptions vacío
+R-0134;839;Si el flanqueado huye o es destruido se retiran los marcadores de envolver si ya no está en contacto;OK;combat.checkUnlock, endFight (flee no bloqueada)
+R-0135;855;Cargar contra varias unidades: al tropezar con otra unidad la unidad cargadora se adapta para alinearse;PARCIAL;moves.chargeOptions descarta poses que solapan con otra unidad (poseFree ignore solo el objetivo), no hay adaptación ni contacto con 2 unidades
+R-0136;868;Cargar sobre marcador de sección ampliada por lateral/retaguardia: marcador eliminado y 1 herida automática por marcador;PARCIAL;turn.doOption charge: elimina todo t.ext[side] del lado cargado sin comprobar solape geométrico
+R-0137;868;Cargar sobre marcadores de envolver de otra unidad: eliminados y 1 herida por marcador;OK;turn.hitWrapMarkers (rectsOverlap con wrapRects)
+R-0138;869;También se elimina cualquier sección que quede separada de la carta tras el ataque;PARCIAL;turn.doOption charge/hitWrapMarkers solo marcadores solapados, no hay comprobación de secciones separadas
+R-0139;882;Cargar a una unidad ampliada frontalmente: se puede envolver sin eliminar su sección ampliada;OK;turn.doOption charge solo elimina si side left/right
+R-0140;888;Unidades trabadas combaten obligatoriamente aunque no activadas;OK;turn.fightList
+R-0141;890;El activo puede activar trabadas para envolver, orientarse o destrabarse si no se solapa ni atraviesa enemigos;OK;turn.engagedOptions
+R-0142;893;Solo si tiene capacidad de movimiento y no está bloqueada;OK;turn.engagedOptions (blocked -> solo bravura)
+R-0143;900;Envolver: al menos una sección frontal en contacto;OK;turn.engagedOptions ownLinkGeom
+R-0144;905;Envolver: al menos una sección frontal o ampliada libre;OK;turn.engagedOptions (S>used)
+R-0145;907;Se colocan marcadores como al cargar;PARCIAL;turn.engagedOptions solo ofrece envolver si la unidad tiene exactamente 1 enlace (links.length===1)
+R-0146;917;Activar para reducir ampliada o retirar marcador, sin penalización si la sección no está trabada;OK;turn.unitOptions0 ext-, doOption ext
+R-0147;919;Retirar marcador en contacto: ataque de 1 dado por marcador de la unidad enemiga en contacto, sin eventos;PARCIAL;turn.freeAttack tira 1 dado/sección sin eventos pero ignora Profesionales (repetir 1) y Mortal/críticos de habilidades
+R-0148;921;El daño del ataque gratuito no cuenta para el chequeo de moral del siguiente combate;OK;combat.resolveMelee woundsBefore se captura al inicio del combate
+R-0149;924;Unidad trabada no puede adoptar formación especial ni deshacer Muro o Cuadro;OK;turn.engagedOptions no ofrece form
+R-0150;925;Punta de Flecha se elimina automáticamente tras el primer combate;OK;combat.endFight (u.form==='punta' -> null)
+R-0151;941;Recolocación 90º: el enemigo mantiene las mismas secciones frontales en contacto (con nuevos marcadores de envolver si hace falta);PARCIAL;turn.engagedDo reloc: contacto = min(contacto,k) sin crear los marcadores de envolver necesarios para conservar los mismos puntos de contacto
+R-0152;944;Recolocación 90º: sin solapar unidades ni marcadores;PARCIAL;turn.engagedDo reloc comprueba poseFree de la carta pero no solape con marcadores de sección de otras unidades
+R-0153;938;Recolocar 90º/180º con la unidad trabada con un solo enemigo o varios;PARCIAL;turn.engagedOptions solo ofrece reloc si links.length===1, el motor elige el lado/posición (best) en vez del jugador
+R-0154;961;Recolocación 180º: misma posición, solo cambia la orientación;PARCIAL;turn.engagedDo reloc busca la pose de contacto (cp) que más se parezca, puede desplazar la carta en vez de rotarla sobre su sitio
+R-0155;962;Recolocación 180º: marcadores de sección propios trabados se retiran con 1 dado de ataque enemigo por marcador, sin eventos;PARCIAL;turn.engagedDo reloc: mk=max(0,sección en contacto-4) aproximación del nº de marcadores, ataque vía freeAttack
+R-0156;964;Recolocación 180º: los marcadores del enemigo quedan en su sitio;PARCIAL;turn.engagedDo reloc rehace el enlace con addLink/touch nuevo, no conserva los marcadores existentes
+R-0157;966;Tras recolocar 90/180 la unidad puede envolver;OK;turn.engagedOptions wrap sigue disponible tras reloc (S>used)
+R-0158;983;Replegarse: unidad activada y trabada frontalmente con movimiento de repliegue ordenado;OK;turn.engagedOptions 'fallback' (frontalOnly)
+R-0159;985;Repliegue: hasta la mitad de su movimiento hacia atrás sin giros y sin atravesar unidades;OK;turn.engagedOptions fbOK (mv/2, poseFree)
+R-0160;993;Replegarse no genera ataque de oportunidad;OK;turn.engagedDo fallback sin ataques
+R-0161;998;Enemigo mantiene la posición: marcadores de ambos se retiran y se destraba (incluso ampliados vuelven a normal);OK;turn.fallbackApply follow=false (ext 0, dropLink)
+R-0162;1002;Enemigo mantiene el contacto: se mueve siguiendo con el mismo encaramiento, conserva marcadores, sigue habiendo combate;OK;turn.fallbackApply follow=true, respondFollow
+R-0163;1002;Salvo que el enemigo esté trabado con otro enemigo (no puede seguir);OK;turn.fallbackNext (M.isBlocked(e) -> mantiene posición)
+R-0164;1006;Si el enemigo no alcanza la distancia del repliegue coloca su unidad a su máximo sin mantener contacto;OK;turn.fallbackApply (k=emv/d, dropLink)
+R-0165;1022;Retirarse: unidad activada no bloqueada puede retirarse del combate;OK;turn.engagedOptions 'retire' (solo si !blocked)
+R-0166;1022;Retirada: ataque sin réplica con tantos dados como secciones enemigas en contacto y sin eventos;PARCIAL;turn.engagedDo retire tira n dados por sección enemiga en contacto sin eventos, ignora Profesionales/Mortal
+R-0167;1026;Tras retirarse sin huir se retiran marcadores y la unidad queda desenganchada;OK;turn.engagedDo retire dropLink
+R-0168;1027;Tras retirarse puede moverse, girar..., movimiento hacia atrás reducido salvo hostigadores;PARCIAL;turn.engagedDo retire fija modo reducido y noCharge para cualquier dirección (la regla solo reduce el movimiento hacia atrás)
+R-0169;1030;Retirada con dos enemigos: ataque de oportunidad de ambos;OK;turn.engagedDo retire itera todos los links
+R-0170;1034;Ataque a distancia con valor de ataque a distancia mayor de 0;OK;core.makeData shooter = rng[0]>0
+R-0171;1042;Ni el que dispara ni el objetivo pueden estar trabados salvo carta que lo indique;OK;combat.canShoot (inLink), evento apoyo-proyectiles
+R-0172;1045;Objetivo dentro del alcance máximo;OK;combat.canShoot dist<=rng[1]
+R-0173;1047;Solo dispara si no se ha movido o hizo movimiento reducido;OK;turn.canShootNow
+R-0174;1059;Secuencia del ataque a distancia: objetivo, distancia/LdV, evento, dados, daño, huida;OK;turn.doShoot -> combat.startFight/resolveShoot/finishShot
+R-0175;1077;El jugador declara unidad y objetivo sin medir previamente, si no alcanza se pierde el ataque;PARCIAL;turn.shootTargets solo ofrece objetivos válidos y mide por el jugador: no existe declarar un blanco fuera de alcance ni perder el ataque
+R-0176;1078;Alcance medido desde el centro del borde frontal hasta cualquier parte del objetivo (incluidos marcadores ampliados);OK;combat.shootGeometry frontCenter/distPointToUnit (footprint con ext)
+R-0177;1080;Corta distancia si dista la mitad o menos del alcance;OK;combat.resolveShoot shortR dist<=rng/2
+R-0178;1086;LdV desde la mitad frontal en 180º hacia cualquier parte de la unidad enemiga;OK;combat.shootGeometry inFrontHalf (punto más cercano)
+R-0179;1087;LdV obstruida si atraviesa otra unidad (amiga o enemiga): -1/-1 independientemente del número;OK;combat.shootGeometry obstructed -> pen 1
+R-0180;1112;Evento aleatorio, luego el atacante puede jugar una sola carta de evento y después el defensor una;OK;combat.respondEvent (playedBy) / skipEventIfNone
+R-0181;1114;Preeminencia de eventos que anulan el combate o a otro evento;OK;combat.evTable (sin-sorpresas anula todo), buildEffects cancelShoot/cancel
+R-0182;1115;Eventos aplicables a distancia: icono arco y algunos con escudo;OK;combat.SHOOT_EVENTS, eventPlayable
+R-0183;1118;El evento aleatorio se aplica a atacante, defensor, ambos o ninguno, el de mano solo a favor de quien lo juega;OK;combat.randSides/evTable
+R-0184;1120;No pueden aplicarse eventos repetidos en un mismo ataque;PARCIAL;combat.evTable deduplica por id+lado, el mismo evento puede aplicarse a lados distintos o desde mano y aleatorio
+R-0185;1126;Disparo: 2 dados a larga distancia y 4 a corta;OK;combat.resolveShoot dice
+R-0186;1126;Solo el atacante causa daño en ataque a distancia;OK;combat.resolveShoot
+R-0187;1132;Impactar: dado + fuerza + modificadores supera la esquiva, sin impactos termina;OK;combat.attackRoll ok(r,A,Dd)
+R-0188;1136;Herir: solo con dados que impactaron, +fuerza + mods, supera armadura = herida;OK;combat.attackRoll
+R-0189;1147;Crítico: 6 siempre impacta/hiere;OK;combat.ok (r===6)
+R-0190;1150;Pifia: 1 siempre falla, Profesionales repiten cada 1 una vez;OK;combat.ok / successRolls (prof)
+R-0191;1156;Sin bajas no ocurre nada;OK;combat.finishShot (if !w return)
+R-0192;1158;Eliminación si heridas acumuladas >= vida;OK;combat.wound
+R-0193;1161;Con heridas en el ataque y sigue viva: chequeo de moral (1 siempre éxito, si supera la moral falla);OK;combat.finishShot applyMoral, core.moralCheck
+R-0194;1163;Rota falla -> huida inmediata (movimiento inmediato hacia la retaguardia);OK;combat.breakOrFlee/startFlee/fleeMove
+R-0195;1183;Ataque a distancia por flanco: defensa -1/-1 y moral -1;OK;combat.resolveShoot sidePen, finishShot sidePen en moral
+R-0196;1184;Ataque a distancia por retaguardia, marcha forzada o huida: -2/-2 y -2 moral;BUG;combat.finishShot: moral usa solo lado (tgeo.side), si target.forced no se resta el -2 de moral (en huida no hay chequeo)
+R-0197;1186;Lado de impacto: línea desde el centro del frente del atacante al punto más cercano, esquina -> lado más cercano, si igual decide el defensor;PARCIAL;combat.shootGeometry: en empate de esquina usa regla fija ('front' si lf>0) en vez de elegir el defensor el lado menos penalizado
+R-0198;1208;Hostigadores pueden usar en esta fase el movimiento no usado, nunca cargar si dispararon;OK;turn.startPhase skirmish, unitOptions0 (!u.shot)
+R-0199;1212;Movimiento usado se redondea por exceso a 1 UD o 0,5 UD;OK;turn.doOption hostigadores frac=ceil(moved*2)/2
+R-0200;1225;Fase de combate: combates por cargas de este turno y trabadas de turnos anteriores;OK;turn.fightList
+R-0201;1228;El activo elige el orden y siempre es el atacante;OK;turn.doFight(i) (atk = owner activo)
+R-0202;1231;Combates solo entre dos unidades: con varios enemigos un combate con cada uno, uno tras otro;OK;turn.fightList por enlace
+R-0203;1237;Secuencia combate: eventos, dados (atacante primero, luego defensor), daños simultáneos, chequeo moral, huidas;OK;combat.resolveMelee
+R-0204;1243;Daños simultáneos, si una o ambas alcanzan la vida son eliminadas y termina;OK;combat.resolveMelee apply('A'),apply('B') en modo sim
+R-0205;1245;Chequeo de moral de la unidad con más heridas en el combate, si igualan, las dos;OK;combat.resolveMelee chk (gotA/gotB)
+R-0206;1248;Si ambas huyen empieza huyendo el jugador activo;OK;combat.hasFirst
+R-0207;1250;Si ninguna huye ni es eliminada quedan trabadas;OK;combat.endFight (links se mantienen)
+R-0208;1261;Eventos en melé: aleatorio, atacante juega uno, defensor tras verlo puede jugar uno;OK;combat.startFight/respondEvent
+R-0209;1263;Sin eventos en combates fuera de la fase c/c (retirar marcadores, huida, elefantes);OK;turn.freeAttack, combat.trample sin startFight
+R-0210;1266;Icono espada favorece al atacante, escudo al defensor, ambos a ambos, el de mano solo a quien lo juega;OK;combat.randSides/evTable
+R-0211;1280;Combate simultáneo: heridas a la vez tras tirar ambos;OK;combat.resolveMelee mode sim
+R-0212;1284;Prioritario: ataca primero (aunque defensor), aplica heridas, chequeo si hay daño, después replica con penalización del primer ataque;OK;combat.resolveMelee mode prio (doAtk recalcula attackStats con heridas actuales)
+R-0213;1289;La no prioritaria puede pasar dos chequeos de moral en un combate;OK;combat.resolveMelee (chequeo tras 1er ataque y chequeo final)
+R-0214;1292;Único (sarissas): primer combate con falange activa ataca sin que el contrario ataque;OK;combat.resolveMelee prio=2 mode 'unico'
+R-0215;1294;Prioritario contra único: combate prioritario con la de ataque único actuando como prioritaria;OK;combat.resolveMelee (pA===2&&pB!==2 -> prio)
+R-0216;1292;En combate único la unidad atacada solo hace un chequeo de moral;BUG;combat.resolveMelee hace applyMoral tras el ataque único (línea r1.w) y luego de nuevo en el bloque 'chk' (gotB>gotA): doble chequeo
+R-0217;1300;Dados: una por sección frontal (carta y marcadores) en contacto, ambos tiran el mismo número;OK;combat.resolveMelee n=max(l.na,l.nb,1)
+R-0218;1315;Se tira primero impactar y con los éxitos herir, factor de impactar y herir pueden diferir;OK;combat.attackRoll
+R-0219;1318;Tira primero el atacante y luego el defensor con el mismo número de dados;OK;combat.resolveMelee (doAtk A/B)
+R-0220;1328;Heridas acumuladas >= vida: eliminada, ambas pueden ser eliminadas en el mismo combate;OK;combat.wound/apply en sim
+R-0221;1335;Cada herida reduce 1 la moral;OK;core.moralValue m-=wounds
+R-0222;1336;Cada 3 heridas -1/-1 a ataque c/c y a distancia, mínimo 1/1;OK;core.attackStats pen=floor(wounds/3), Math.max(1,..)
+R-0223;1345;Chequeo: más heridas en el combate previo (no total), empate ambas, ninguna heridas nadie;OK;combat.resolveMelee chk
+R-0224;1347;En chequeo de moral un 1 es éxito automático, si no, resultado superior a la moral falla;OK;core.moralCheck ok(r)
+R-0225;1356;Unidad rota: marcador -1/-1 a impactar/herir y -1 moral;OK;core.attackStats pen (st!=='ok'), moralValue
+R-0226;1356;Algunas circunstancias también pueden romper la unidad;OK;combat (preBreak, quebrar, terreno-inestable, arrollo, atravesar en huida)
+R-0227;1363;Al huir se quitan formación especial y marcadores de sección propios y se coloca marcador de huida;OK;combat.startFlee (form=null, brav=false, ext=0)
+R-0228;1364;Los marcadores de sección del enemigo se retiran, si la unidad huida está bloqueada los del enemigo se mantienen y sigue en combate;OK;combat.startFlee (dropLink si !blocked, blocked mantiene links)
+R-0229;1368;Si se desbloquea en el mismo turno por otro combate huye inmediatamente;PARCIAL;combat.endFight suelta el enlace de la unidad en huida desbloqueada pero no ejecuta su fleeMove inmediato (espera a la fase de huida)
+R-0230;1371;Movimiento inicial de huida inmediato tras el combate, con todo el movimiento, giros libres, hacia sus líneas;PARCIAL;combat.fleeMove avanza en línea recta hacia la retaguardia con desvío lateral máx. ±3 UD, no es el camino más corto con giros libres
+R-0231;1376;Al huir atraviesa obligatoriamente amigas no en formación especial y las rompe;OK;combat.fleeMove broken
+R-0232;1403;Huida voluntaria tras combate o disparo en el que haya sufrido al menos una herida;PARCIAL;engine.apply 'flee': exige owner===s.active y wounds total>=1 (no herida de ese ataque, ni en turno del rival)
+R-0233;1408;Balista, onagro y scorpiones no huyen: son destruidos;OK;combat.startFlee art -> kill
+R-0234;1413;Unidades en huida no mueven en movimiento, no formación ampliada/especial, no disparan;OK;turn.unitOptions0 (flee -> []), combat.startFlee, canShootNow
+R-0235;1414;Unidad en huida salvo bloqueada o atacada no combate en fase c/c;OK;turn.fightList solo enlaces, startFlee dropLink
+R-0236;1416;Unidad en huida que sale parcial o totalmente del campo es eliminada;OK;combat.fleeMove (corners fuera -> kill)
+R-0237;1419;Atacada en huida: se defiende con -2/-2 y no hace chequeo de moral;OK;core.defStats pen=2 flee, combat.applyMoral (flee skipped)
+R-0238;1422;Fase de huida: para cada unidad en huida (activada o no) que no haya iniciado su huida en este turno: chequeo y movimiento;BUG;turn.runFlightPhase: fledTurn solo se fija tras la primera fase de huida, así que la unidad que empezó a huir este mismo turno hace chequeo de recuperación y vuelve a mover en la misma fase de huida
+R-0239;1422;El jugador activo elige el orden de las unidades en huida;PARCIAL;turn.runFlightPhase recorre s.units en orden fijo
+R-0240;1432;Recuperación: chequeo de moral, si supera se queda con la orientación que desee su propietario;AUSENTE;combat.recoverFlee no permite elegir orientación (u.a se mantiene)
+R-0241;1434;Al recuperarse se quitan marcadores de huida y rota, mantiene heridas y otros marcadores;OK;combat.recoverFlee st='ok'
+R-0242;1437;En huida, trabadas y bloqueadas también chequean, si superan no se mueven ni giran pero retiran marcadores;BUG;turn.runFlightPhase: tras recuperar una unidad bloqueada ejecuta dropLink de todos sus enlaces (se destraba) en vez de seguir trabada
+R-0243;1440;Movimiento de huida a plena capacidad con todos los giros (como hostigadora) por la vía más corta a su línea de retaguardia;PARCIAL;combat.fleeMove (ver R-0230)
+R-0244;1444;En huida no atraviesan unidades rivales, ni propias en formación especial, ni elefantes en huida;OK;combat.fleeMove fleeBlock
+R-0245;1449;Atraviesan amigas si no terminan encima, si no, se detienen antes del contacto y continúan la siguiente fase;OK;combat.fleeMove lastFree
+R-0246;1454;Atravesar incluso por una esquina, amigas atravesadas quedan rotas, si ya rotas o en huida sin efecto;OK;combat.fleeMove broken (unitsOverlap 0.05, solo st==='ok')
+R-0247;1458;Elefantes en huida no bloqueados giran hacia su retaguardia y avanzan en línea recta;OK;combat.trample at(d) home angle
+R-0248;1463;Arrollo: no se desvían y arrollan cualquier unidad (de cualquier bando, con formación) que atraviesen totalmente, si no pueden se detienen antes;OK;combat.trample bestD (sin solape final)
+R-0249;1465;Arrollar: ataque sin eventos con tantos dados como secciones atraviesen y sin réplica;OK;combat.trample crossed secs, attackRoll
+R-0250;1467;Si la arrollada queda en huida hace su movimiento de huida inmediato tras el elefante;OK;combat.trample applyMoral -> startFlee tras fijar u.x
+R-0251;1468;Si sigue operativa tras el combate queda Rota, si ya rota o en huida nada más;OK;combat.trample (o.st==='ok' -> broken)
+R-0252;1475;Elefantes en huida: si la tirada de recuperación iguala exactamente la moral el jugador puede optar por que los conductores los maten (unidad destruida);AUSENTE;combat.recoverFlee solo contiene comentario vacío para ese caso
+R-0253;1486;Unidad a punto de ser arrollada (enemiga o aliada) puede optar por combatir al elefante (sin eventos, sin envolver, quedan trabados);PARCIAL;combat.trample 'wants' decide con preferencia global fightEle (always/never/auto con heurística) en vez de popup en el momento, combate sin eventos y enlace OK
+R-0254;1489;Tras combatir, si la defensora huye, se retira o muere el elefante prosigue su huida si no se recuperó;OK;combat.trample deja al elefante en u.fled y flee sigue en fases siguientes
+R-0255;1495;Turno con alguna orden jugada: roba 1 carta;OK;turn.endTurn (ordersPlayed>0 -> draw(1))
+R-0256;1497;Turno sin ordenes: elegir descarte (descarta las que quiera y roba lo mismo +1) o robar 3;OK;turn.endTurn choice.mode discard/draw3
+R-0257;1504;Jugadores del mismo bando pueden regalarse cartas de Acción;AUSENTE;sin acción de intercambio de cartas en engine/turn/ui
+R-0258;1505;Si la mano excede el liderazgo se descarta el exceso a elección del jugador;OK;turn.endTurn extraDiscard (elección), el resto automático solo si no se indica
+R-0259;1507;Fin de mazo: se baraja el descarte y se usa de nuevo (puede acabar la partida en escenarios);OK;combat.drawCard reshuffled, turn.beginTurn deckEnd
+R-0260;1519;Formación especial: debe haberse activado y hacerse en fase de movimiento;OK;turn.unitOptions0 forms (requiere u.act, fase movimiento)
+R-0261;1524;El turno en que se activa solo movimiento reducido (salvo Maniobrables, Hostigadores) y puede cargar;OK;turn.doOption form + unitOptions0 reducedOK(formChanged)
+R-0262;1525;En turnos posteriores puede desactivarse y mover normal;OK;turn.unitOptions0 form:none
+R-0263;1527;No debe estar trabada en combate para activar formación;OK;turn.engagedOptions sin form
+R-0264;1529;Una unidad solo puede tener una formación especial activa;OK;core/turn u.form único
+R-0265;1532;Beneficios de formaciones acumulables con habilidades;OK;core.attackStats/defStats suman formación y habilidades
+R-0266;1536;Se puede empezar con la formación activada tras mostrar la unidad en el despliegue;OK;turn.deployUnit(form)
+R-0267;1545;Muro de escudos: +1/+1 de defensa contra proyectiles y cuerpo a cuerpo;OK;core.defStats form muro
+R-0268;1547;Muro: movimiento reducido pero puede cargar;OK;turn.unitOptions0 bigForm
+R-0269;1550;Falange solo aplica si tiene secciones frontales en contacto;OK;core.attackStats (u.form==='falange' && ctx.contact)
+R-0270;1553;Falange tiene la habilidad Lanceros con modificadores acumulables contra montadas;PARCIAL;core.attackStats: (lanceros||sarissas||falange) concede un solo +1/+1 vs montadas, no se acumula si la unidad ya tiene Lanceros
+R-0271;1555;Falange suma +1/+1 de ataque contra cualquier enemigo;OK;core.attackStats falange && contact
+R-0272;1557;Primera vez en combate (atacando o defendiendo) combate prioritario;OK;combat.resolveMelee prio (falange && fresh && !fought0)
+R-0273;1560;Falange activa: movimiento reducido pero puede cargar;OK;turn.unitOptions0 bigForm
+R-0274;1562;Falange contra otra con prioridad: se anulan y combate simultáneo;OK;combat.resolveMelee (pA&&pB iguales -> sim)
+R-0275;1575;Cuadro: sin penalización de flanco/retaguardia;PARCIAL;core.defStats pen=0 para cuadro pero la moral sigue restando ctx.sidePen (core.moralValue, combat.resolveMelee/finishShot lo pasan sin considerar cuadro)
+R-0276;1577;Cuadro: +2/+2 de defensa contra unidades montadas;OK;core.defStats cuadro & isMounted(vs) (no proyectiles)
+R-0277;1579;Cuadro: -1/-1 de defensa contra proyectiles;OK;core.defStats cuadro & shooting
+R-0278;1581;Cuadro: no puede moverse;OK;turn.doOption form cuadro noMove, unitOptions0 solo deshacer
+R-0279;1585;Punta de flecha: +1/+1 al ataque solo cuando carga;OK;core.attackStats punta/romb & charging & firstFight
+R-0280;1587;Tras el primer combate tras la carga la Punta se pierde;OK;combat.endFight form punta -> null
+R-0281;1589;Punta de flecha se puede ejecutar en movimiento normal;OK;turn.doOption form exempt punta/romb
+R-0282;1591;Romboidales: como Punta de Flecha más giro libre gratuito una vez por turno;PARCIAL;combat.endFight solo retira 'punta': Romboidales no se pierde tras el primer combate (la regla dice mismas características que Punta, ambiguo), giro libre OK (turn.unitOptions0 'R:')
+R-0283;1599;Bravura: +1/+1 de ataque y -1/-1 de defensa mientras está activa;PARCIAL;core.attackStats/defStats aplican +1/+1 y -1/-1, pero el bonus de ataque también se suma al disparo (la regla habla de ataque)
+R-0284;1601;Bravura se pone o quita activando la unidad sin movimiento reducido, incluso trabada;OK;turn.engagedOptions/unitOptions0 'brav'
+R-0285;1614;Montaraces: sin penalizaciones de movimiento, posicionamiento o combate en bosque;AUSENTE;sin código: "montaraces" solo en lista ABIL y tooltip ui.js. terrain.js moveFactor/inForest no lo consulta
+R-0286;1617;Montañeses: sin penalizaciones en terrenos inclinados o montañosos;AUSENTE;sin código: "montañeses" solo en ABIL y tooltip. moves/terrain no lo consultan
+R-0287;1621;Anfibios: ríos como vados sin penalización al entrar, transitar y salir;AUSENTE;sin código: "anfibios" solo en ABIL y tooltip. terrain.riverBlocked no lo considera
+R-0288;1630;Atletas: +1 F al cargar;OK;moves.chargeOptions (budget+1)
+R-0289;1634;Embestir solo contra infantería y solo en el primer ataque de la carga;OK;core.attackStats embestir & charging & firstFight & isInf(vs)
+R-0290;1636;Embestir otorga +1/+1 de ataque;OK;core.attackStats
+R-0291;1638;Embestir: combate prioritario;OK;combat.resolveMelee prio embestir
+R-0292;1640;Si el defensor huye o muere tras embestir el atacante puede mover la mitad de su capacidad pero no volver a cargar;BUG;turn.pursue usa moves.chargeOptions (crea un nuevo enlace 'persigue y carga'): permite cargar de nuevo contra otro enemigo
+R-0293;1643;Embestir contra infantería con prioritario: se anulan y combate simultáneo;OK;combat.resolveMelee
+R-0294;1649;Hostigadores: maniobras especiales con movimiento normal y disparar con movimiento normal;OK;turn.mvBudget/canShootNow
+R-0295;1652;Hostigadores fraccionan movimiento antes y después del disparo hasta completar el máximo;OK;turn.startPhase skirmish
+R-0296;1660;Maniobrables: cambiar de formación (ampliar, reducir, otra) con movimiento normal;OK;turn.exemptReduced
+R-0297;1663;Maniobrables pueden cargar el turno en que adoptan o cambian de formación;OK;turn.doOption ext/form (noCharge salvo maniobrables)
+R-0298;1667;Profesionales repiten una vez cada 1 al impactar o herir (distancia y c/c);OK;combat.successRolls prof
+R-0299;1672;Terror: quienes luchan c/c contra ellos siempre chequean moral con -1 aunque no tengan daño;OK;combat.resolveMelee terrorOf (chk.push, mod -1)
+R-0300;1677;Firmeza: se rompen pero nunca huyen salvo que lo desee el jugador;OK;combat.breakOrFlee (firmeza) + engine 'flee' voluntaria
+R-0301;1682;Impetuosas cargan obligatoriamente en la fase de movimiento (activadas o no) contra cualquier enemigo a distancia de carga;OK;turn.startPhase movement impetuosas
+R-0302;1683;Impetuosas cargan con el máximo número de secciones;OK;turn.startPhase sort por dice desc
+R-0303;1685;Si hay varios enemigos a distancia de carga elige el jugador propietario;PARCIAL;turn.startPhase elige automáticamente (mayor nº de secciones, menor coste) sin preguntar
+R-0304;1687;Impetuosas no se aplican contra unidades dentro de estructuras;PARCIAL;moves.chargeOptions no excluye objetivos con garr, startPhase tampoco
+R-0305;1689;Jabalinas: permiten beneficiarse del evento Lanzad jabalinas en ataque o defensa;OK;combat.buildEffects lanzad-jabalinas
+R-0306;1695;Lanceros: +1/+1 de ataque en c/c contra caballería y otras monturas;OK;core.attackStats lanceros & isMounted(vs)
+R-0307;1699;Mortal: 2 heridas por cada 6 en la tirada de herir en cualquier c/c;OK;combat.attackRoll count (melee&&mortal)
+R-0308;1704;Precisión: solo si no se ha movido, cada 6 al herir hace doble daño;OK;combat.sideBuildSimple precision, attackRoll
+R-0309;1716;Sarissas: todos los beneficios de Lanceros;OK;core.attackStats sarissas
+R-0310;1718;Sarissas con Falange activa: ataque único sin réplica;OK;combat.resolveMelee prio=2 -> 'unico'
+R-0311;1721;Sarissas contra otra con prioritario: combate prioritario a favor de las sarissas;OK;combat.resolveMelee (pA===2&&pB!==2)
+R-0312;1727;Complementarias: pueden empezar apiladas en el despliegue (auxiliar debajo, principal encima);AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0313;1730;Complementarias: activar la principal activa ambas y pueden separarse moviéndolas;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0314;1733;Complementarias apiladas: +1 UD al movimiento de la principal;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0315;1735;Complementarias: en c/c se usan los valores de la principal, daños los reciben ambas mientras estén juntas;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0316;1739;Complementarias: la auxiliar puede disparar y usar Lanzad jabalinas desde debajo;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0317;1742;Complementarias: al separarse no pueden volver a unirse, conservan sus heridas;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+R-0318;1760;Flanqueo (distancia o c/c): defensor -1/-1 y -1 moral por flanco;OK;core.sidePenalty/defStats/moralValue
+R-0319;1763;Retaguardia: defensor -2/-2 y -2 moral;OK;core.sidePenalty back=2
+R-0320;1766;Marcha forzada o huida: todos los lados son retaguardia (-2/-2 y -2 moral), se ignora por dónde recibe el ataque;BUG;core.defStats aplica -2/-2 pero la moral no resta -2 por forced (ver R-0099), en huida no chequea
+R-0321;1769;Aliado en combate: -1/-1 y -1 moral al defensor por cada enemigo adicional que le ataca;OK;combat.resolveMelee alliesOnB/alliesOnA sumados a sidePen
+R-0322;1786;General aporta beneficios específicos a su unidad según su carta;OK;core.attackStats/defStats/moralValue/hasAb + generals.json fx
+R-0323;1789;Unidades aliadas en el radio de influencia +1 a la moral;OK;core.moralValue inRadius
+R-0324;1792;General huyendo, herido o muerto: -1 a los chequeos de moral de todo el ejército;OK;core.moralValue genDown
+R-0325;1797;Cada herida -1 a la moral;OK;core.moralValue
+R-0326;1799;Cada 3 heridas -1/-1 al ataque (c/c y distancia) con mínimo 1/1;OK;core.attackStats
+R-0327;1802;Formación ampliada: -1 moral por cada sección ampliada;OK;core.moralValue ext
+R-0328;1805;Héroe: +1/+1 defensa y +1 moral, solo un marcador por unidad;OK;core.defStats/moralValue hero (booleano)
+R-0329;1808;Sin Oficiales: -1/-1 ataque y defensa (c/c y distancia) y -1 moral, un solo marcador;OK;core.attackStats pen / defStats / moralValue noOff
+R-0330;1812;Unidad rota: -1/-1 al ataque y -1 a la moral, las que huyen sin penalización adicional;OK;core.attackStats pen (st!=='ok'), moralValue
+R-0331;1826;Veteranos y Élites: evento convierte en Veterana o Élite, sin modificadores de combate;OK;combat.buildEffects veteranos-y-elites -> u.vet
+R-0332;1829;Veterana: puede descartar el evento aleatorio y robar otro (se aplica el segundo);OK;combat.canRedraw/respondEvent redraw
+R-0333;1832;Élite: levantar un evento aleatorio adicional y elegir cuál se aplica (solo si el contrario no es Élite);OK;combat.eliteOptions extra / pick1,pick2
+R-0334;1838;Élite: o usar 2 eventos de su mano en vez de 1;OK;combat.respondEvent elite-two
+R-0335;1840;Unidades pueden empezar Veteranas (+30% coste) o Élites (+50%);OK;core.createGame vetOf coste*(1+0,3/0,5), ui.setupValue
+R-0336;1845;Emboscada: daño inmediato tras eventos y combate normal después, defensora rota sufre penalizaciones;OK;combat.resolveMelee ambush (wound + broken antes de los dados)
+R-0337;1846;La herida de Emboscada se considera hecha en el combate y computa para el chequeo de moral;BUG;combat.resolveMelee: woundsBefore se toma después de aplicar la herida de emboscada, por lo que no entra en gotA/gotB
+R-0338;1849;Lanzad jabalinas solo en combates originados por carga ese turno;OK;combat.resolveMelee info.jav && fresh
+R-0339;1851;Lanzad jabalinas aleatorio: ambas unidades con jabalinas atacan a corta distancia (4 dados) sin eventos y luego procede moral;OK;combat.resolveMelee jav (4 dados, applyMoral)
+R-0340;1855;Lanzad jabalinas jugado de mano favorece solo a quien lo juega;OK;combat.buildEffects info.jav por lado
+R-0341;1858;Cambia el viento: alcance referido al objetivo original (corta/larga aunque el nuevo esté fuera de alcance);OK;combat.resolveShoot shortR calculado con geo original
+R-0342;1860;Cambia el viento: si no hay unidad del jugador activo a <1 UD del objetivo original no hay ataque;OK;combat.resolveShoot cands vacío -> disparo perdido
+R-0343;1858;Cambia el viento: el defensor elige la unidad amiga del atacante a la que se desvía;PARCIAL;combat.resolveShoot elige automáticamente la de mayor coste (el defensor no elige)
+R-0344;1863;Estampida: activar una unidad propia, unidades con animales a <=4 UD de cualquier borde chequean moral;OK;turn.stampede (distUnitToUnit<=4)
+R-0345;1865;Estampida: montadas (incluye carros) sufren -2 moral;OK;turn.stampede mod -2 si isMounted
+R-0346;1867;Estampida: quien falla queda rota y en huida inmediatamente;OK;turn.stampede startFlee
+R-0347;1869;Estampida: la unidad activada puede mover y combatir normalmente;OK;turn.playOrder estampida act(u0)
+R-0348;1881;General novato: nivelar aumentando puntos del ejército;OK;ui.js novato +25% (valor no fijado por el reglamento)
+R-0349;1884;General siempre activado: la unidad del general siempre activa sin orden;OK;turn.beginTurn opts.alwaysActive
+R-0350;1886;Si el general ya activa su unidad siempre, la regla permite activar otra unidad adicional cada turno;AUSENTE;turn.beginTurn no concede activación extra
+R-0351;1890;Varios generales: el de mayor liderazgo es comandante en jefe y su liderazgo es el del ejército;OK;core.genUnit/leadership (chiefCard)
+R-0352;1891;En empate de liderazgo se elige comandante al inicio;PARCIAL;core.genUnit ordena por (activo, liderazgo) sin elección del jugador
+R-0353;1892;Si el jefe muere, es herido o huye asume el segundo, si se recupera vuelve a dirigir;OK;core.genUnit/gAct dinámico
+R-0354;1893;Penalización -1 moral por pérdida de general solo cuando no queda ninguno;OK;core.genDown (!genActive de ninguno)
+R-0355;1894;Fin de partida por muerte del general: deben morir o huir todos;PARCIAL;combat.kill loseTeam solo si todos muertos (genStatus dead), huir no cuenta
+R-0356;1895;Bonificaciones de moral por general cercano no se acumulan;OK;core.inRadius booleano
+R-0357;1898;Varias facciones: un general por facción en unidad de su facción, su liderazgo solo favorece a su facción y su muerte penaliza a su facción;AUSENTE;core.inRadius/genDown actúan por jugador, no por facción
+R-0358;1901;Asignar cada general a las tropas de una zona del despliegue;AUSENTE;sin asignación general-zona
+R-0359;1905;Valor del ejército suma el valor de los generales a las unidades que dirigen;OK;core.createGame army suma pct de todos los generales
+R-0360;1907;Jugar sin evento aleatorio, solo eventos de mano;OK;combat.startFight opts.noRandom
+R-0361;1911;Visibilidad limitada: disparos a más de 2 UD -1 al ataque, imposibles a más de 6 UD;OK;combat.resolveShoot pen vis, canShoot dist>6
+R-0362;1924;Niebla de guerra: todas las unidades comienzan boca abajo;OK;turn.setGeneral hidden = opts.fog
+R-0363;1926;Enemigos a más de N UD de cualquier unidad propia permanecen ocultas;OK;engine.fogUpdate
+R-0364;1930;Unidades ocultas mueven normal y se voltean al acercarse a menos de N UD incluso a mitad de movimiento;PARCIAL;engine.after/fogUpdate se ejecuta tras cada acción, no durante un movimiento
+R-0365;1933;Las unidades que se hacen visibles no vuelven a ocultarse;OK;engine.fogUpdate nunca pone hidden=true
+R-0366;1936;Unidad oculta que dispara se voltea;OK;combat.resolveShoot a.hidden=false
+R-0367;1938;Disparo contra unidad oculta: -1/-1 al ataque a distancia;AUSENTE;combat.resolveShoot no considera d.hidden
+R-0368;1940;Unidad oculta que recibe disparos solo se revela si recibe al menos un impacto;PARCIAL;combat.resolveShoot d.hidden=false siempre al disparar, haya impacto o no
+R-0369;1947;Flancos protegidos: ataque limitado al frente y amiga a <2 cm del flanco -> +1 moral por flanco;OK;core.moralValue opts.flancos
+R-0370;1959;Avance en línea: descartar 2 cartas para activar una línea de unidades no trabadas;OK;turn.lineAdvance/lineCheck
+R-0371;1963;Línea: mismo sentido de movimiento y tantas UD como la más lenta;PARCIAL;turn.lineAligned tolerancia 20º, cap = mín movimiento, pero no obliga a recorrer la misma distancia
+R-0372;1966;Las unidades de la línea pueden disparar o cargar si el movimiento permite contactar;OK;turn.unitOptions (charge dentro de lineAligned)
+R-0373;1972;Línea: cada unidad a <1 UD de su flanco al flanco de otra aliada, una conexión por flanco, extremos con una;OK;turn.lineCheck
+R-0374;1995;Se activa todo lo que se defina como línea (no se puede activar solo extremos no conectados);OK;turn.lineCheck conectividad exigida
+R-0375;2005;Dromedarios intimidantes: caballos enemigos trabados con camellos sufren Terror (-1 moral y chequeo obligatorio);OK;combat.terrorOf opts.dromedarios
+R-0376;2010;Unidades reforzadas: +2 vidas;OK;core.C reinf life+2
+R-0377;2016;4 o 6 jugadores: puntos repartidos entre aliados (total no supera lo pactado);OK;ui.limOf0 (reparto por equipo)
+R-0378;2020;Zona de despliegue por jugador (flancos/centro);OK;turn.zoneOf (tramos por aliado)
+R-0379;2034;Turno por bando: aliados juegan fase por fase;OK;turn.openTurn opts.faseAliada
+R-0380;2038;Turnos aliados: uno tras otro y luego el otro bando;OK;turn.setGeneral s.order por equipos
+R-0381;2041;Turnos alternos entre bandos;OK;turn.setGeneral opts.alternos
+R-0382;2048;3 o 5 jugadores: un jugador con 2 generales y 2 manos;OK;ui.js setup N jugadores por equipos (core.createGame players[])
+R-0383;2051;3 o 5 jugadores: todos contra todos;OK;ui.js S.ffa, core.loseTeam/sideOf
+R-0384;2061;No se puede activar una unidad más de una vez por turno;OK;turn.playOrder u.ordered
+R-0385;2070;Un combate tiene de 1 a 3 eventos (más con Élite);OK;combat.respondEvent (1 aleatorio + 1 por jugador)
+R-0386;2082;Modificadores iguales para todos los dados, valor mínimo 1;OK;core.attackStats max(1), defensa/moral sin mínimo pero sin efecto práctico (1 siempre falla/éxito)
+R-0387;2085;Chequeo de moral por combate simultáneo, y por ataque con daño en no simultáneos;OK;combat.resolveMelee
+R-0388;2091;Fases en orden y al final se roba;OK;turn.nextPhase/endTurn
+R-0389;2097;Cambios de formación solo al principio o al final del movimiento;PARCIAL;turn.unitOptions0 permite cambiar formación entre tramos de movimiento reducido
+R-0390;2099;No se atraviesan amigas con formación activa;OK;moves.sweepOK
+R-0391;2265;Moral: -1 por terror del atacante, flanco, retaguardia, otros enemigos, sección ampliada, herida, sin oficial, rota, + General/Héroe;OK;core.moralValue + combat.resolveMelee (terrorOf)
+R-0392;2264;Defensa c/c: Héroe +, Cuadro/Muro bonificaciones, flanco/retaguardia/otros enemigos/marcha forzada/huida -;OK;core.defStats
+R-0393;carta;ORDEN Avance Caballería: activa todas las unidades montadas;OK;turn.orderTargets avance-caballeria isMounted
+R-0394;carta;ORDEN Escaramuza: activa 1 unidad;OK;turn.actLimit escaramuza=1
+R-0395;carta;ORDEN Tanteo: activa 2 unidades;OK;turn.actLimit tanteo=2
+R-0396;carta;ORDEN Movilización: tantas unidades como liderazgo (3 si no hay general o en huida);OK;turn.actLimit movilizacion (genDown?3:ld)
+R-0397;carta;ORDEN Movilización general: la mitad redondeando abajo;OK;turn.actLimit floor(n/2)
+R-0398;carta;ORDEN Movilización total: todas las unidades;OK;turn.actLimit n
+R-0399;carta;ORDEN Retirada organizada: liderazgo unidades que solo mueven hacia atrás a su zona de despliegue;PARCIAL;turn.towardHome usa u.owner===0 en vez del lado físico (sideOf) y solo comprueba dirección en y
+R-0400;carta;ORDEN Exploradores: roba 1 carta al enemigo al azar y puede usarla;OK;turn.playOrder exploradores
+R-0401;carta;ORDEN Apunten Disparen: activa unidades con proyectiles (no jabalinas);OK;turn.orderTargets apunten-disparen
+R-0402;carta;ORDEN Organizar unidades: activa rotas o en huida para chequear con +1, si pasan dejan de estarlo;PARCIAL;turn.playOrder organizar-unidades solo chequea (+1) y marca ordered: no las activa (act) ni concede movimiento reducido a las rotas
+R-0403;carta;ORDEN Reorganización: unidad en huida deja de huir, se reorienta y se quitan marcadores;OK;turn.playOrder reorganizacion (params.angle)
+R-0404;carta;ORDEN Médicos de campaña: cura 1 herida, no puede estar en combate;OK;turn.playOrder medicos-de-campana
+R-0405;carta;ORDEN Recuperar oficiales: retira Sin oficiales;OK;turn.playOrder recuperar-oficiales
+R-0406;carta;ORDEN Paso ligero: combinada con otra de activar, esas unidades +1 UD e incluso cargar;PARCIAL;turn.playOrder paso-ligero afecta a todas las unidades activas propias, no solo a las de la orden combinada
+R-0407;carta;ORDEN Reforzar unidad: cura 2 heridas (1 si está en combate);OK;turn.playOrder reforzar-unidad
+R-0408;carta;ORDEN Estampida: activa 1 unidad y espanta fauna a <4 UD;OK;turn.stampede
+R-0409;carta;ORDEN Coordinar oficiales: al final del turno roba hasta el liderazgo;OK;turn.endTurn p.coord
+R-0410;carta;ORDEN General veterano: +1 liderazgo (no acumulable) toda la batalla;OK;turn.playOrder general-veterano leadBonus
+R-0411;carta;ORDEN Traslado del general: mover general a unidad a <2 UD, se pueden activar ambas;OK;turn.playOrder traslado-del-general
+R-0412;carta;ORDEN Buen augurio: +2 moral a todas tus unidades en tu turno;OK;core.moralValue p.buen*2
+R-0413;carta;ORDEN Mal augurio: -2 moral a las unidades enemigas durante tu turno;OK;core.moralValue op.mal*2
+R-0414;carta;ORDEN Por todos los dioses: activa todas y +1 moral este turno;OK;turn.playOrder por-todos-los-dioses, core.moralValue flags.dioses
+R-0415;carta;ORDEN Órdenes del general: activa unidades en el radio de influencia;OK;turn.orderTargets ordenes-del-general inRadius
+R-0416;carta;ORDEN Movilización especial: 2 unidades mueven el doble, no cargan, sin marcador de marcha forzada;OK;turn.mvBudget special, unitOptions0 (!u.special) cargas
+R-0417;carta;ORDEN Juntar unidades: 2 unidades a <1 UD, la de menor valor es eliminada y la otra cura hasta 2 heridas;OK;turn.playOrder juntar-unidades
+R-0418;carta;ORDEN Pérdida de órdenes: el enemigo descarta toda la mano y roba el mismo número;OK;turn.playOrder perdida-de-ordenes
+R-0419;carta;ORDEN Movimiento en grupo: activa una unidad y todas las cercanas a <3 UD;OK;turn.playOrder movimiento-en-grupo
+R-0420;carta;ORDEN Cuestión de suerte: activa tantas unidades como indique el dado;OK;turn.playOrder cuestion-de-suerte
+R-0421;carta;EVENTO Grito de batalla: el enemigo chequea moral -1 tras el combate aunque no tenga heridas;OK;combat.buildEffects forceCheck
+R-0422;carta;EVENTO Ataque combinado: sumar el ataque de otra unidad que ataque al mismo enemigo, que no puede participar en otro combate, el defensor decide a quién ataca;PARCIAL;combat.buildEffects: suma ataque de la primera unidad aliada trabada y marca fought=true pero doFight no impide que esa unidad combata otra vez, el defensor no elige
+R-0423;carta;EVENTO Solicitar apoyo: ambos añaden 2 dados para impactar;OK;combat.buildEffects hitDiceBonus
+R-0424;carta;EVENTO Resistid: +1/+1 defensa y +2 moral en c/c;OK;combat.buildEffects resistid
+R-0425;carta;EVENTO Aguantad: chequeo de moral posterior superado automáticamente;OK;combat.buildEffects autoPass
+R-0426;carta;EVENTO Defensa firme (defensor): no hay combate este turno;PARCIAL;combat.buildEffects cancel no comprueba que lo juegue el defensor (el atacante podría cancelar su propio ataque desde la mano)
+R-0427;carta;EVENTO Carnicería: ambos +2/+2 de ataque en c/c;OK;combat.buildEffects carniceria
+R-0428;carta;EVENTO Ataque furioso: +2/+3 de ataque y -1/-1 de defensa;OK;combat.buildEffects ataque-furioso
+R-0429;carta;EVENTO Ataque en profundidad: si el defensor huye o muere el atacante mueve de nuevo la mitad e incluso carga;OK;combat.endFight pursuit=0.5, turn.pursue
+R-0430;carta;EVENTO Emboscada: con 2 unidades en contacto el defensor recibe 1 herida y se rompe antes del combate;OK;combat.resolveMelee ambush (cnt>=2)
+R-0431;carta;EVENTO Héroes en la unidad: la vencedora obtiene Héroe, empate sin efecto;OK;combat.resolveMelee info.hero
+R-0432;carta;EVENTO A cubierto: +2/+2 defensa ante proyectiles;OK;combat.buildEffects a-cubierto
+R-0433;carta;EVENTO Cambia el viento: el disparo falla y se desvía a una unidad amiga del atacante a <1 UD;PARCIAL;ver R-0343 (el motor elige la víctima)
+R-0434;carta;EVENTO Lanzad jabalinas: jabalinas a corta distancia antes del combate;OK;combat.resolveMelee jav
+R-0435;carta;EVENTO Veteranos y élites: tras victoria asciende la unidad (normal->veterana->élite);OK;combat.resolveMelee promote (vet+1 si gana)
+R-0436;carta;EVENTO Bajas de oficiales: si produces >=1 herida el enemigo queda Sin oficiales;OK;combat.resolveMelee bajasOf, finishShot
+R-0437;carta;EVENTO Sin cuartel: doble ronda de combate con chequeo de moral por ronda sin nuevos eventos;OK;combat.resolveMelee rounds=2
+R-0438;carta;EVENTO Repetir tirada: repetir una tirada completa de impactar o herir tras ver el resultado;PARCIAL;combat.attackRoll repite automáticamente si hits<n/2 o w<hits/2 (heurística): el jugador no decide tras ver el resultado
+R-0439;carta;EVENTO Romper línea: el perdedor chequea moral con -2;OK;combat.resolveMelee rompeLinea
+R-0440;carta;EVENTO Apoyo de proyectiles: unidades amigas con proyectiles disparan al rival aunque esté en combate;OK;combat.resolveMelee info.supp / startFightSilent
+R-0441;carta;EVENTO Disparos certeros: mínimo 2 heridas en ataques a distancia;OK;combat.resolveShoot minWounds
+R-0442;carta;EVENTO Mala visión: -2 ataque a distancia;OK;combat.buildEffects mala-vision
+R-0443;carta;EVENTO Recarga rápida: doble ataque con chequeo tras cada ronda y sin eventos en la 2ª;OK;combat.resolveShoot rounds=2
+R-0444;carta;EVENTO Carga terrible: +1/+2 de ataque al cargar;OK;combat.buildEffects carga-terrible
+R-0445;carta;EVENTO Disparos imposibles: los disparos no tienen efecto;OK;combat.buildEffects cancelShoot
+R-0446;carta;EVENTO Picas contra monturas: defensor +1/+1 ataque y defensa, bajas simultáneas;OK;combat.buildEffects picas-contra-monturas
+R-0447;carta;EVENTO Trampas en el terreno: defensor +1/+1 ataque y +2/+2 defensa ante carga;OK;combat.buildEffects trampas-en-el-terreno
+R-0448;carta;EVENTO General herido: si la unidad contiene general y recibe herida el general cae herido;OK;combat.hurtGeneral
+R-0449;carta;EVENTO Muchas bajas: tu unidad causa doble daño;OK;combat.resolveMelee/Shoot dmgMul
+R-0450;carta;EVENTO Contraataque: el defensor combate con 2 dados adicionales;OK;combat.buildEffects extraDice
+R-0451;carta;EVENTO Terreno inestable: ambas quedan rotas tras el chequeo de moral;OK;combat.resolveMelee unstable
+R-0452;carta;EVENTO A favor del viento: +1 dado al disparo;OK;combat.buildEffects extraDice
+R-0453;carta;EVENTO Testudo: activa Muro si lo tiene y recibe la mitad de daño (abajo);OK;combat.buildEffects testudo halve
+R-0454;carta;EVENTO Quebrar moral: si haces >=1 herida el enemigo queda rota antes del chequeo;OK;combat.resolveMelee quebrar
+R-0455;carta;EVENTO Esperad: el defensor evita el combate sumando 1 herida y sin chequeo;PARCIAL;combat.resolveMelee lo aplica automáticamente también si sale como evento aleatorio (la regla dice 'puede')
+R-0456;carta;EVENTO Bien coordinados: se comporta como Profesional;OK;combat.buildEffects prof
+R-0457;carta;EVENTO Perros de guerra: la unidad enemiga queda rota antes del combate;OK;combat.resolveMelee preBreak
+R-0458;carta;EVENTO Sin sorpresas: se anulan todos los eventos;OK;combat.evTable
+R-0459;carta;EVENTO Arenga: +2/+2 de ataque y +1/+1 de defensa (requiere oficial);OK;combat.buildEffects arenga (!noOff)
+R-0460;carta;EVENTO Suerte: para impactar tira el doble de dados y elige la mitad;OK;combat.successRolls suerte
+T-0001;80;Altura en disparos: unidad a mayor altura +1B impactar y herir y +1 UD alcance a corta;AUSENTE;combat.js resolveShoot/canShoot no usan altura. core.attackStats solo onHill en melee (l.269). AUDIT.md lo da por hecho: falso
+T-0002;86;Ejemplo onagro en torre: alcance máx 8 UD, corta 5 UD vs menor altura;AUSENTE;sin bonus de alcance por altura (combat.js:372 shortR = rng/2)
+T-0003;93;Altura en melee: +1/+1A y daño prioritario contra quien trata de alcanzar su altura;PARCIAL;core.attackStats:269 onHill +1/+1 y combat.js:466 prio solo colinas y muralla garr. Vado/puente/zanja prio parcial
+T-0004;80;LdV con altura distinta: obstáculo que oculta por completo da -1B y solo arqueros/onagros;PARCIAL;combat.js:157-164 obstructed solo por bosque/montaña. Sin alturas ni unidades como obstáculo
+T-0005;102;Disparo parabólico desde mayor altura: obstáculo más cerca del atacante = sin penalización;AUSENTE;sin modelo de altura en LdV (combat.js geo)
+T-0006;108;Obstáculo más cerca del objetivo que del atacante = sin LdV y -1B;PARCIAL;combat.js:162-163 solo bosque >1 UD con parab: marca obstructed (-1B) pero no compara distancias
+T-0007;93;Terreno difícil: movimiento (incluso parcial) cuesta el doble;OK;terrain.moveFactor x2 forest/villa/ford/bridge/barricada/zanja/abrojos. moves.js:63
+T-0008;96;Terreno difícil: giros cuestan 1 UD pero solo hasta 45º;OK;moves.js:60-62 limita giro a 45º en forest/villa/abrojos
+T-0009;98;Terreno difícil no impide cargar;OK;moves.js chargeOptions usa moveFactor sin marcar reducido
+T-0010;100;Cambiar formación = reducido: ejemplo 3 UD mueve 1,5 UD;OK;turn.js unitOptions0 reduced=mitad
+T-0011;109;Movimiento limitado: máx mitad del movimiento y puede cargar;PARCIAL;terrain.moveFactor x2 en subida de colina/estructuras, equivalente a mitad. Sin figura M.L. explícita
+T-0012;111;Movimiento limitado: Hostigadores -1F;AUSENTE;sin penalización especial hostigadores en moveFactor/mvBudget
+T-0013;115;Mov. limitado permite disparar y cargar pero reducido previo anula carga;PARCIAL;turn.js reduced bloquea carga. Disparo tras limitado no distinguido
+T-0014;121;Caballería no puede asaltar edificios salvo elefantes contra madera;OK;fort.climbOptions excluye mounted/ele. structTargets melee ele solo madera/puerta
+T-0015;123;Montadas no pueden llevar ariete;OK;fort.ramOptions mounted/art/ele excluidos
+T-0016;125;Encararse a torre/muro/villa/río/zanja/barricada/puente sin coste y envolverla;PARCIAL;moves.js poseFree permite contacto. Encarar gratis solo en fort/ford. Sin envolver estructura
+T-0017;124;Asalto: cuerpo a cuerpo solo si mismo nivel. Sin proyectiles entonces;PARCIAL;fort.js links.fort. Excepción proyectiles recién encarado a muralla (l.391) no modelada
+T-0018;134;Solapamiento de unidades amigas dentro de fortaleza sin romperlas;AUSENTE;moves.poseFree rechaza cualquier solape. Sin solape temporal ni capas
+T-0019;139;Estructuras y flancos: unidades en torre/muralla/villa sin flancos si atacante exterior;PARCIAL;core.js:261 garr contacto. Flanco por muralla no revisado en villa
+T-0020;133;Bosque: movimiento por terreno difícil si cualquier parte sobre los árboles;OK;terrain.touches 3x3. moveFactor
+T-0021;139;Bosque: ejemplo Triarii 1 UD + 0,5 UD;OK;moveFactor por tramo moves.js:63
+T-0022;143;Bosque +1/+1C si el centro de la carta está dentro;OK;core.defStats:284 inForest(centro)
+T-0023;148;Bosque 1 altura para LdV. Se dispara si hay <=1 UD de bosque;OK;combat.js:162-170 forestDepth >1 impide no parabólicos
+T-0024;144;Bosque: tiro parabólico sobre bosque con -1B;OK;combat.js:163 obstructed. attackRoll -1
+T-0025;150;Montañas y lagos infranqueables incluso parcialmente;OK;moves.poseFree/terrain.touches lake/mountain
+T-0026;161;Montaña bloquea LdV para todas las alturas;OK;combat.js:161 mountainBlocks
+T-0027;167;Colina: sobre ella si el centro de la carta está en zona superior;PARCIAL;terrain.onHill usa rect completo, sin diferenciar ladera y cima
+T-0028;170;Subir a colina requiere movimiento limitado. Bajar/mover en lo alto sin penalización;PARCIAL;terrain.moveFactor x2 al ascender (no mitad exacta)
+T-0029;174;Colina: melee prioritario del que está arriba, el otro chequea moral antes de devolver;OK;combat.js:466 prio + moral previo. core:269 +1/+1
+T-0030;181;Colina: disparo a objetivo inferior +1 alcance y +1B corta;AUSENTE;ver T-0001. sin implementar
+T-0031;179;Ríos infranqueables salvo vados/puentes. Encararse sin coste;PARCIAL;terrain.riverBlocked OK. Encarar gratis no modelado
+T-0032;196;Vado: encararse sin coste, centrarse y mover como terreno difícil;PARCIAL;terrain.moveFactor ford x2. Centrado/encarar gratis no implementado
+T-0033;203;Vado: no girar dentro, solo línea recta;OK;moves.js:60 "vado: no se puede girar"
+T-0034;204;Vado: sin formaciones y se pierde Embestir;PARCIAL;turn.js:482 u.crossed pierde embestir. Formación en vado sin comprobar
+T-0035;208;Vado: defensor encarado a la orilla en altura, golpea antes y +1A;PARCIAL;combat.js prio ford solo si crossed. +1A no confirmado
+T-0036;213;Vado: enemigo no encarado, el atacante se encara igualmente sin ventaja;AUSENTE;sin lógica de encarar defensor al salir del vado
+T-0037;220;Puente: madera Dureza/Resistencia 6/7 y piedra 7/8 (tabla). El texto dice 7/7 y 8/8, contradictorio;OK;terrain.js:9 usa 6/7 y 7/8 (tabla resumen). Fuente ambigua
+T-0038;196;Puente dañado con unidad encima: daño colateral. Destruido: vuelve a la orilla;OK;fort.bridgeHit l.258-262
+T-0039;203;Cruzar puente: movimiento limitado;PARCIAL;moveFactor bridge x2 (mitad exacta no)
+T-0040;204;Contacto en puente: lucha con 1-2 secciones según ancho;PARCIAL;moves.js ancho puente restringe poses, links por secciones
+T-0041;209;Fichas de envolver al acabar en medio del puente;AUSENTE;sin marcador. Pose bloqueada por ancho
+T-0042;213;Al salir del puente se encara con todas sus secciones aunque solape al río;AUSENTE;sin solape permitido (poseFree)
+T-0043;236;Espacios estrechos: fichas de sección para puente/portón;PARCIAL;links con na/nb. Sin fichas separadas
+T-0044;241;Espacio estrecho sin defensor: movimiento limitado;PARCIAL;gate/bridge moveFactor, no limitado exacto
+T-0045;246;Espacio estrecho con defensor parcial: carga atravesando con M.L.;AUSENTE;chargeOptions rechaza solape con estructura
+T-0046;247;Atacante en estrecho con 2 defensores: encarar a uno obligatoriamente;AUSENTE;sin regla
+T-0047;253;Marcadores de unidad en torres/atalayas;N/A;componente físico, UI usa garr
+T-0048;259;Estructuras solo dañables por asedio, arietes, elefantes (madera) o incendiarios;OK;fort.structTargets l.63-75
+T-0049;270;Altura, dureza, resistencia de estructuras;OK;fort.js q.dur q.res heightOf
+T-0050;260;Villa: 1 altura LdV, incendiable, Dureza7/Resistencia7 por mitad;AUSENTE;terrain.js villa solo terreno. Sin dur/res, sin daño ni fuego (fort.allPieces solo fort+bridge)
+T-0051;263;Villa: entrar y salir con movimiento limitado, atravesar con M.T.D.;PARCIAL;moveFactor villa x2 (sin entrar/salir limitado)
+T-0052;271;Villa: ocupar al contactar, sin flancos ni retaguardia;AUSENTE;sin ocupar/colocar dentro de la marca. inVilla solo bonus
+T-0053;275;Villa: dos unidades no ocupan el mismo espacio, se puede pasar sobre propia sin romperla;AUSENTE;sin solape
+T-0054;282;Villa +1/+1C melee y +2/+2C contra proyectiles;OK;core.defStats:286 inVilla b=2/1
+T-0055;286;Dos enemigos en la villa: solo hay combate si el activo lo desea y sin bono;AUSENTE;sin regla
+T-0056;284;Fortaleza: unidades defensoras ocultas boca abajo hasta recibir disparo o mover a muralla/torre;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0057;288;Ocultas: disparo parabólico -1B/-1B;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0058;291;Ocultas siguen mientras muevan max 1 UD;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0059;294;Solapamiento: solo ataca/defiende la unidad encima, el jugador elige cuál;AUSENTE;sin solape
+T-0060;304;Defensores solapados: daño colateral a todas las unidades en contacto;AUSENTE;collateral() solo ocupante
+T-0061;311;Solapada solo dispara si tiene sección libre;AUSENTE;sin solape
+T-0062;314;Unidad de encima destruida o huye: combate inmediato con la de debajo;AUSENTE;sin solape
+T-0063;321;Ocupar torre/muralla con movimiento limitado automáticamente al contactar;OK;fort.enterOptions/doEnter l.286-298
+T-0064;324;Torre de fortaleza: se entra por el interior;OK;fort.enterOptions exige lado interior
+T-0065;326;Salir de torre: M.L. por interior, todo el movimiento por exterior;PARCIAL;fort.exitOptions/exitPoses l.300-310, coste no verificado
+T-0066;328;Ocupar o salir con M.L. permite disparar/atacar;PARCIAL;sin comprobar tras enter/exit
+T-0067;332;Montadas no ocupan defensas ni suben. Pueden atravesar murallas derrumbadas/puertas;OK;fort.enterOptions mounted excluido. blocksPose derrumbe
+T-0068;335;Montadas encaradas a estructura pueden incendiarla y recibir ataques;PARCIAL;fireTargets no excluye montadas. Recibir ataque defensor no revisado
+T-0069;312;Salir de estructura y atacar con fichas de envolver;AUSENTE;sin fichas de envolver estructura
+T-0070;339;Defensor huye en fortaleza: hacia su despliegue hasta muro no derrumbado;PARCIAL;combat.fleeMove usa blocksPose muros. Sin quedar inmóvil hasta reorganizar
+T-0071;344;Artillería que huye se retira/es destruida;OK;turn.js:264 kill máquina de asedio no puede huir
+T-0072;345;Unidad que huye sobre amiga la rompe en fortaleza;PARCIAL;ver R-0075 (rota no rompe amigas)
+T-0073;351;Muralla: 1 altura, +2/+0C al defensor;OK;core.defStats:288-291 b=2 en Dd
+T-0074;352;Muralla madera 6A/7B, piedra 7/8, incendiable solo madera;OK;fort.MAT wall + fireTargets mat madera
+T-0075;356;Encararse a muralla automático, ajustado a la marca;PARCIAL;turn encarar a pieza. Ajuste a marca no
+T-0076;359;Llegar a muralla por interior = arriba y abajo;AUSENTE;sin regla
+T-0077;361;Solape en muralla: defiende solo la de encima;AUSENTE;sin solape
+T-0078;363;Defender muralla vs escalador: +1/+1A y ataca primero;PARCIAL;core.attackStats:261 altura. prio fort en combat.js:466. +1/+1A por verificar
+T-0079;377;Defensores descienden descolgándose por el exterior (movimiento completo);AUSENTE;fort.exitOptions solo interior/torre. Sin descolgarse
+T-0080;391;Recién encarado a muralla puede disparar/recibir proyectiles;PARCIAL;structTargets contacto. Disparo entre unidades con muralla no restringido
+T-0081;397;Brecha parcial: atravesar y entrar con movimiento limitado;PARCIAL;blocksPose por pieza viva. Sin parciales
+T-0082;404;Muro con puerta destruida: Triarii entra parcialmente, anula bono y flanco;AUSENTE;sin entrada parcial ni flanco por brecha
+T-0083;397;Vencer al defensor: el atacante ocupa su espacio y entra en la fortaleza;OK;fort.afterFortFight l.152-157 putOn
+T-0084;402;Si hay otro defensor en el lateral, nuevo combate (ataque lateral);AUSENTE;sin combate adicional lateral
+T-0085;416;Ataque lateral: mover por la muralla lateralmente M.L. y cargar lateral;AUSENTE;sin carga lateral en muralla
+T-0086;422;Muro en esquina: ocupa una sección, defiende ambos lados sin flanco;AUSENTE;genBox no genera muros esquina separados, torres en esquina. Sin regla de no-flanco
+T-0087;439;Muro destruido: 1 daño por sección en contacto a defensores y chequeo moral;OK;fort.collateral l.159 + attackStruct
+T-0088;422;Torre: ancho 2 secciones, una unidad, sin flancos;PARCIAL;garr una unidad. Sin flancos exacto
+T-0089;443;Torre: 2 alturas, +2/+0C salvo asalto desde interior;OK;core.defStats:289-290
+T-0090;446;Torre madera 7A/8B, piedra 8/9, incendiable madera;OK;fort.MAT tower
+T-0091;436;Disparar desde torre: alcance medido desde la mitad del lateral más cercano;PARCIAL;fort.structDist. Medir desde torre no verificado en combat.geo
+T-0092;450;Torre: altura superior +1B y +1UD alcance a corta;AUSENTE;sin altura en disparos
+T-0093;455;Torre destruida: unidad dentro eliminada;OK;fort.collateral l.159-165 kill tower
+T-0094;460;Muro con puerta: disparo usa Dureza muralla 6/7, no se puede apuntar a puerta;OK;structTargets shoot gate continue
+T-0095;463;Melee elige muro o puerta;OK;structTargets melee incluye gate y wall
+T-0096;464;Puerta 5A/5B madera, 6/6 piedra;OK;fort.MAT gate [5,5] [6,6]
+T-0097;467;Puerta siempre madera: incendiable, ariete, elefante;PARCIAL;structTargets elefante madera or gate. fireTargets exige mat madera (puerta de piedra no arde)
+T-0098;471;Marcadores de daño comunes a muro y puerta. Puerta cae a 5 (6);PARCIAL;genFort/genBox piezas separadas gate y wall sin daño compartido
+T-0099;473;Superar Resistencia del muro: sección completa retirada;PARCIAL;pieza gate propia, no hay muro+puerta unidos en una sección
+T-0100;450;Defensores atraviesan puerta con M.L. y se cierra tras ellos;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0101;489;Hostigador abre puerta, dispara y vuelve;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0102;496;Atalayas: 2 alturas, como torres de madera, 1 unidad, sin flancos;OK;fort.genAtalayas l.269-285 t tower atal MAT madera
+T-0103;478;Atalayas: ocupables al empezar si están en la zona de despliegue;OK;fort.autoGarrison/enterOptions
+T-0104;492;Torre de asedio +2/0C, 2 alturas, 6A/7B, incendiable;OK;fort.js:26 dur 6 res 7. core garr b=2
+T-0105;497;Torre de asedio: se mueve si la ocupa una unidad y no acaba de ocuparse;PARCIAL;fort.siegeMoveOptions l.225 comprobar justo ocupada
+T-0106;499;Torre de asedio se mueve 2 UD y gira por cualquier esquina del marcador;PARCIAL;fort.doSiegeMove l.239 dist 2. Giro por esquina no
+T-0107;504;Torre de asedio: movimiento reducido 1 UD de lado, diagonal, atrás;PARCIAL;siegeMoveOptions solo avance/otros no confirmados
+T-0108;508;Artillería puede ir sobre torre de asedio fija. Otros suben/bajan con M.L.;PARCIAL;fort.assaultOptions. Artillería inicial sobre torre: sin comprobar
+T-0109;520;Torre de asedio no entra en bosque, colinas, ríos, puentes, barricadas, zanjas;OK;fort.siegeMoveOptions bloquea terreno
+T-0110;524;Torre de asedio atacada: no se mueve, se asalta como atalaya;OK;climbOptions q.t siege
+T-0111;530;Torre de asedio melee: 2 dados por lado, se encara a muralla como unidad;PARCIAL;fort.doAssault l.251
+T-0112;533;Torre de asedio vs muralla 1 altura: ocupantes +1/+1A y prioridad. Vs 2 alturas igualdad;OK;core.attackStats:261 alturas comparadas
+T-0113;509;Torre de asedio: disparo 4/2 dados si no movió, sin flancos;PARCIAL;core canShoot sin comprobar movimiento torre
+T-0114;536;Disparar a la base de la torre de asedio: sin altura;PARCIAL;structTargets sin base separada
+T-0115;541;Abrojos: daño si pasa por encima. Terreno difícil. 1 dado por sección, 6 = herida;OK;terrain.abrojosSections + turn.js apply
+T-0116;554;Abrojos: sin eventos, daño antes del combate, moral si hiere;PARCIAL;turn.js abrojos moral. Orden respecto al combate no verificado
+T-0117;557;Abrojos: daño de nuevo si acaba encima y vuelve a atravesar, no si no mueve;PARCIAL;sin verificar
+T-0118;560;Destruir abrojos: activar, sin combate ni otra acción;OK;turn.js clear abrojos (abrojosNear)
+T-0119;538;Zanjas y barricadas +1/+1C melee. Atravesar con M.L.;PARCIAL;core.defStats:285 nearDefense +1/+1. M.L. como x2
+T-0120;542;Embestir se pierde al cruzar zanja/barricada;OK;turn.js:482 u.crossed
+T-0121;543;Artillería no pasa zanjas ni barricadas;OK;moves.js:21 isArt rechaza touches
+T-0122;544;Limpiar zanja/barricada: siguiente turno, sin otra acción;OK;turn.js clear nearDefense
+T-0123;550;Envuelto a la vez: se anula ventaja del obstáculo;AUSENTE;sin comprobar por sección. nearDefense aplica a toda la unidad
+T-0124;558;Zanja: encararse sin cruzar (sin combate), el defensor puede cruzar sin modificadores;AUSENTE;sin opción encarar sin combate
+T-0125;567;Zanja: combate normal +1/+1C y el defensor daña antes;PARCIAL;prio nearDefense? combat.js:466. Falange simultáneo: sin comprobar
+T-0126;584;Barricada: sirve a ambos según el jugador activo. Atacar optativo;AUSENTE;nearDefense es del defensor, sin dependencia del turno activo ni optativo
+T-0127;591;Escalada: 1 turno por altura, defensor ataca sin activar;OK;fort.advanceClimbs l.138-151 lvl++
+T-0128;595;Marcadores Escalar/Escalado;N/A;componente físico. UI muestra
+T-0129;611;Al escalar no se puede envolver ni retirar marcadores;OK;startClimb ext, links
+T-0130;615;Al empezar asalto puede ampliar formación pero no formaciones específicas;PARCIAL;startClimb pone u.ext 0 y form null (no permite ampliar)
+T-0131;608;Escalador combate tras recibir ataque del enemigo, torre solo con 2 niveles;OK;advanceClimbs lvl>=heightOf
+T-0132;611;Unidad escalando no necesita activarse;OK;advanceClimbs al inicio del turno
+T-0133;613;Vencer defensor: ocupa su espacio o se queda;OK;afterFortFight
+T-0134;617;Torre atacada desde interior: sin escalar, defensor pierde +2/0C y daña antes;PARCIAL;core.js:290 pierde bono. Sin ataque directo/daña antes comprobado
+T-0135;623;Defensores en fortaleza +1 D acumulativo con el general;OK;core.defStats:287 garr +1
+T-0136;625;Defensor puede atacar al asaltante a su altura o disparar a encarados;PARCIAL;turn.js reacción defensiva no exacta
+T-0137;642;Defensor sin proyectiles lanza piedras 1(0)B contra los que ascienden;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0138;646;Piedras con +1/+1B por mayor altura salvo mismo nivel;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0139;627;Repliegue defendiendo muralla. Asaltante mismo nivel mantiene contacto;PARCIAL;turn.engagedDo retire/fallback. Específico muralla no
+T-0140;630;Defensores en murallas pueden ampliar formación, sin formaciones;PARCIAL;garr form no bloqueada explícitamente
+T-0141;634;Artillería que huye destruida y no vuelve;OK;turn.js:264 kill
+T-0142;638;Artillería en torre: fija, tiro 360º;PARCIAL;fort.js garr artillería. Sin comprobar 360
+T-0143;641;Artillería dentro de fortaleza no sube a torres;PARCIAL;fort.enterOptions excluye art? sin verificar
+T-0144;644;Artillería no encarada a muralla;AUSENTE;sin regla
+T-0145;647;Artillería no dispara si movió;OK;combat.canShoot art moved
+T-0146;651;Disparos a estructuras: tirada de impactar supera Dureza, repetir para daño;OK;fort.attackStruct l.76-90 ok(r,b) r+b>dur
+T-0147;661;Pifia: 1 repite si profesional, segundo 1: tirada contra amigos a <2 UD;OK;attackStruct fumbles
+T-0148;666;Pifia: elige el contrario entre varias amigas;PARCIAL;attackStruct elige la más cara (no elige el contrario)
+T-0149;669;Crítico: 6 = doble impacto y doble daño;OK;attackStruct
+T-0150;651;Disparo a estructuras: cualquier sección de muralla/torre/atalaya/villa/puente/torre de asedio;PARCIAL;structTargets: villa no existe como pieza
+T-0151;653;Disparo directo a unidades defensoras de estructura;OK;combat.resolveShoot unidades garr
+T-0152;651;Daños colaterales: por cada daño un dado vs defensa C de ocupante, sin eventos;OK;fort.collateral l.159-167 sin críticos
+T-0153;660;Colaterales sin críticos y sin importar incendiarios, chequeo moral;OK;collateral applyMoral
+T-0154;680;Artillería fija defiende dejando caer proyectiles con valor de disparo;PARCIAL;ver piedras: no implementado salvo artillería
+T-0155;690;Ariete al inicio: no montada ni artillería, -1F aunque hostigadores;PARCIAL;fort.assignRams l.168. -1F: moveFactor/mvBudget u.ram no verificado
+T-0156;692;Ariete: 4 dados impactar y dañar, ataque unidad +1/+1 máx 5/5;OK;structTargets ram 4 dados, attackStruct A+1 min 5
+T-0157;702;Unidad con ariete no puede disparar;OK;combat.canShoot u.ram
+T-0158;704;Elegir sección con ariete. Soltar para mover normal;OK;ramOptions/dropRam
+T-0159;680;Ariete soltado queda en el terreno, otra unidad lo recoge M.L.;OK;pickRam l.221 s.rams
+T-0160;684;Ariete golpea cada turno sin activar;OK;turn.js:694 (u.act o u.ram)
+T-0161;689;Con ariete sin formaciones. Ataque no incendiario;PARCIAL;fireTargets !u.ram. Formación con ariete no bloqueada
+T-0162;692;Ariete: resuelve como melee con evento aleatorio y del atacante;AUSENTE;attackStruct sin eventos
+T-0163;695;Defensor de estructura no juega eventos;OK;attackStruct no eventos
+T-0164;698;Movimiento reducido con ariete: mitad del movimiento con -1F;PARCIAL;sin verificar mvBudget
+T-0165;704;Elefantes cargan contra madera con sus valores de ataque;OK;structTargets c.ele madera
+T-0166;709;Incendiar: dados = secciones en contacto menos 1;OK;fort.fireTargets dice-1>=1
+T-0167;715;Una sección en contacto no basta. 2 secciones = ataca ambos muros -1 dado;PARCIAL;fireTargets dice-1 por pieza, no múltiple muros
+T-0168;727;Solo máquinas, arietes y elefantes dañan. Proyectiles incendiarios en madera;PARCIAL;fort.fireTargets solo melee. Disparo incendiario ausente
+T-0169;731;Disparo incendiario: 1 dado menos, marcador fuego no daño;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0170;709;Eventos: defensor sin evento, aleatorio solo si no referencia unidad;PARCIAL;attackStruct sin eventos nunca
+T-0171;713;No se escala sobre incendiadas. Escalador baja a suelo;OK;attackFire c.climb null y climbOptions fire excluido
+T-0172;716;Fuego: daño se aplica a final del turno siguiente, luego en cada turno de cada jugador;OK;fort.applyFire fireNew a fire
+T-0173;725;Daño por fuego acumulativo hasta Resistencia: destrucción;OK;applyFire q.dmg += q.fire
+T-0174;727;Destruida por fuego: efectos colaterales y chequeo moral a ocupantes;PARCIAL;applyFire torre mata ocupante, muro occ.garr=null sin colateral ni moral
+T-0175;733;Apagar: activar unidad en/contacto, 1 foco por turno, sin otra acción;OK;fort.douse l.208
+T-0176;743;Apagar en contacto cuerpo a cuerpo: recibe ataque y no devuelve;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0177;745;No combatir con unas secciones y apagar con otras;OK;douse u.fought
+T-0178;748;Destrucción de estructura: retirada y 1 daño por sección, moral;OK;fort.collateral
+T-0179;755;Torre o estructura cerrada destruida: unidad dentro destruida;PARCIAL;torre OK, villa no existe
+T-0180;757;Tramos destruidos delante: se pierde bono defensor y prioridad;PARCIAL;blocksPose y garr ligado a pieza, pero bono por sección parcial no
+T-0181;760;Fuego se propaga al derrumbarse a estructuras en contacto, a partes iguales;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0182;742;Campo de batalla según manual, mínimo 70x50 cm;OK;cfg W,H (14x10 UD = 70x50)
+T-0183;750;Atacante a partir de 40-45 cm de la muralla;PARCIAL;zones fortaleza def/atk aproximadas
+T-0184;753;Defensor compra fortaleza y marcadores. Máximo 2 artillería;PARCIAL;fortCost. Máximo 2 art no confirmado
+T-0185;758;Defensor despliega unidades boca abajo en interior;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+T-0186;760;Atacante despliega tras defensor boca arriba;OK;turn.js orden de despliegue
+T-0187;770;Victoria atacante: defensor falla liderazgo con bajas >=75% puntos;PARCIAL;turn.js checkVictory. umbral 75% con fort sin verificar
+T-0188;777;Atacante vence si no hay defensores dentro o huyen;PARCIAL;sin comprobar regla
+T-0189;781;Defensor vence agotando el mazo 2 veces (3 si >1500 pts);PARCIAL;turn.js deckLimit sin verificar
+T-0190;790;Defensor vence si el atacante falla liderazgo al perder >50%;PARCIAL;verificación escenario
+T-0191;794;Primer turno lo comienza el atacante;OK;cfg.first atacante en escenarios fort
+T-0192;796;Despliegue: fortaleza en un extremo o centro;OK;genFort/genBox
+T-0193;812;Todas las fortalezas tienen puerta;OK;genFort gx gate
+T-0194;817;Fortalezas de piedra cuestan el doble;OK;fort.fortCost
+T-0195;856;Costes: muralla 40, esquina 20, puerta 30, torre 80, atalaya 90, asedio 100, ariete 40;PARCIAL;fortCost sin muralla esquina 20/atalaya 90. Solo 40/30/80/100/40
+T-0196;856;Tabla: M.R. 1/2F sin cargar, M.L. 1/2F cargar, M.T.D. F doble;PARCIAL;ver filas de movimiento
+T-0197;878;Resumen: abrojos pequeño 20 grande 40, barricada 20, zanja 40, villa 100;PARCIAL;costes de terreno no aplicados en compra
+S-0001;25;Ejército IA: separar cartas en 4 mazos (distancia, ligera, pesada, montadas);OK;core.soloArmy kind() l.98 dist/mont/lig/pes
+S-0002;27;Distancia: B>=A y no cuentan unidades con icono especial;PARCIAL;core.soloArmy c.shooter && rng[0]>=att[0]. Exclusión por icono no comprobada
+S-0003;27;Ligera: coste <100 y A suma <7. Pesada: resto infantería. Montadas: resto montadas;OK;core.soloArmy kind(): lig cost<100 y att0+att1<7
+S-0004;30;Excluir máquinas de asedio salvo que el escenario lo indique;PARCIAL;kind() devuelve null para art. Sin excepción por escenario
+S-0005;32;Barajar mazos. Mercenarios mezclados en los mazos si se desea;OK;core.soloArmy shuffle + Mercenarios 50%
+S-0006;36;Tirar 1d6 por tipo: 1 menos una carta, 2-5 igual, 6 más una;OK;core.soloArmy l.104
+S-0007;40;Sumar valor del ejército IA y completar barajando los 4 mazos hasta alcanzar los puntos;OK;core.soloArmy l.105-106 (sin general del jugador exacto)
+S-0008;43;Total de puntos incluye al General del jugador;PARCIAL;soloArmy usa points del jugador, sin sumar coste del General
+S-0009;46;General IA: Sine Nomine o elegido o aleatorio, con +% de coste;PARCIAL;escenarios con general fijado. Elección aleatoria de general IA en UI sin verificar
+S-0010;52;Condiciones de victoria: 1d6 A-B 50% bajas, C-D aniquilación, E-F muerte del General;DISEÑO;victoria elegida por jugador en UI. Sin tirada de dado
+S-0011;57;Despliegue IA por secciones (centro, flancos) con mínimos por cada 500 puntos;DISEÑO;IA autoaprendida despliega con ai.js/turn.autoDeploy. No sigue tablas
+S-0012;65;Tirar 1d6 por tipo para sección de las cartas restantes (tabla);DISEÑO;sustituido por despliegue de la IA
+S-0013;75;Nº de líneas de profundidad y longitud por 1d6 (tabla);DISEÑO;sustituido por turn.autoDeploy
+S-0014;92;Unidades del mismo nombre juntas, distancias mínimas 1/4 UD y 1 UD entre secciones;DISEÑO;autoDeploy agrupa sin esta regla exacta
+S-0015;100;Despliegue del General IA por tirada de dado en el centro;DISEÑO;turn.autoDeploy coloca general por heurística
+S-0016;118;Eventos de la IA: 2 cartas, elige la mejor para su situación;PARCIAL;ai.respondEventAI evUtility elige evento con mano real (IA tiene cartas)
+S-0017;122;Nivel difícil: la IA siempre puede jugar un evento;DISEÑO;niveles easy/medium/hard distintos
+S-0018;127;Actitud IA: Liderazgo del General más modificadores por tramo de 250 pts, no operativas, aniquiladas;DISEÑO;sustituido por pesos W aprendidos
+S-0019;140;Si el General IA ha caído: 1d6 cada turno;DISEÑO;sin actitud
+S-0020;147;Tabla de Actitud: Repliegue/Defensa/Avance/Ataque/Ataque total y prioridades;DISEÑO;ai.actionActivation/actionMovement con pesos
+S-0021;160;Activación IA: roba 3 cartas de acción, usa 2: primera D (más activa), segunda B C A D;DISEÑO;ai.actionActivation elige orden por utilidad
+S-0022;165;La IA no tiene mano de cartas;DISEÑO;la IA del motor usa mano real
+S-0023;170;Prioridad por tipo y situación: carga, puntos, corto, línea;DISEÑO;ai.unitPriority
+S-0024;176;Movimiento IA: hostigadores, replegar con E<=3 salvo C>=A+3;DISEÑO;ai.engagedChoice
+S-0025;183;Disparo IA: prioridad a corto alcance, amenaza, etc.;DISEÑO;ai.actionShooting
+S-0026;190;Combate y huida IA (fases 4 y 5);DISEÑO;ai.actionCombat y flee automatizado
+C-0001;5;Campaña: ejército secreto inicial hasta límite de puntos (4000 general);PARCIAL;campaign.newCampaign/initialArmy. Secreto entre jugadores no aplica (IA)
+C-0002;5;Unidades iniciales todas normales, sin veteranas ni élite;OK;campaign.newCampaign vet 0
+C-0003;5;Límite de unidades: no más que las existentes en el juego o por escenario;PARCIAL;campaign.availMap/pickUids sin límite de mazo estricto
+C-0004;5;Sustituir unidades no usables por otras de igual o menor coste;AUSENTE;OK;implementado 1-dic-2026 (batch complementarias/fortalezas/decisiones)
+C-0005;8;Generales distintos de Sine Nomine suben el valor del ejército, ya incluido en puntos de batalla;OK;data/scenarios general coste en rules.json, engineCfg
+C-0006;8;Unidad obligatoria no disponible reduce el ejército y cambia victoria contraria;AUSENTE;battleAt lims fijos
+C-0007;8;Veterana/élite cuesta lo mismo de reclutar;OK;campaign.hurtCost/fullCost usan carta
+C-0008;9;Sin expansión de terreno: batalla campal con condiciones equivalentes;N/A;el motor incluye el terreno
+C-0009;9;Gestión de bajas en 3 montones (eliminadas, huidas fuera o 1-2 de vida, resto);OK;campaign.readBattle/settle piles dead fled low
+C-0010;9;Pérdidas = eliminadas + huidas fuera del tablero + con 1 o 2 de vida;OK;campaign.settle loss
+C-0011;9;Ganador +10 PV. Perdedor según diferencia de pérdidas (tabla);OK;campaign.settle LOSS_VP
+C-0012;9;Reemplazo: unidades huidas/diezmadas a medio coste redondeado a decenas;OK;campaign.hurtCost R10
+C-0013;9;Reemplazo: eliminadas y nuevas a coste completo. Puntos no acumulables;OK;fullCost, endReplacements descarta sobrantes
+C-0014;9;Ganador de cada batalla asciende 2 unidades (normal-veterana-élite);OK;campaign.settle promo l.71-75
+C-0015;9;General muerto no se reutiliza (Sine Nomine);OK;campaign.settle st.dead
+C-0016;5;Fin por rendición: sin puntos para desplegar = Victoria Total;OK;campaign.advance l.118 kind total, usa mín(lim,300)
+C-0017;5;Victoria Decisiva por ganar batallas esenciales;OK;campaign.advance essential
+C-0018;5;Final por puntos: >20 Táctica, si no Marginal. Empate por batallas y ejército;OK;campaign.finalByPoints
+C-0019;5;Hoja de registro de campaña y fases;N/A;equivalente digital st
+C-0020;CN;Diagramas de ramificación (Macedonia, Hispania, Gladiadores, etc.);PARCIAL;data/campaigns.json nextNode. CAMP_NOTES: Apulia/Silario ramas con dudas. Calcino/Calicino p.100 marcado REVISAR
+C-0021;CN;Reemplazos del libro (Macedónicas 600/300, otras en data);PARCIAL;data/campaigns.json repl. Púnica y otras: libro no da reemplazos, valores propios
+C-0022;CN;Betis p.29 (despliegue): sin texto del libro;PARCIAL;CAMP_NOTES: se usan valores del diagrama de campaña
+C-0023;CN;Baécula: colinas y atalaya para ambos bandos;PARCIAL;CAMP_NOTES: aproximación del motor
+C-0024;CN;Cinoscéfalas: número de colinas de Macedonia (3);PARCIAL;CAMP_NOTES: supuesto
+C-0025;CN;Posiciones exactas de despliegue de los diagramas del libro;AUSENTE;CAMP_NOTES: no se modelan
+C-0026;CN;IA coloca terreno y reservas con heurística propia;PARCIAL;CAMP_NOTES: no autoaprendida
+C-0027;CN;Hidaspes: río con máximo de vados + 2 puentes anchos;PARCIAL;data/scenarios río=3 (pendiente según CAMP_NOTES)
+C-0028;CN;Atenas 199: fortaleza decorativa con puerta, huida por puerta;PARCIAL;cfg.cityGate/fleeGate. Muralla solo decorativa
+C-0029;CN;Lamia: Roma/Etolia <=300 pts romanos. Elis: romanos <=50%;OK;cfg.maxOwnAbs/maxOwnPts
+C-0030;CN;Calcino (p.101-102): Mac 1000 Perseo, Roma 1000, victoria 60%/70%;PARCIAL;CAMP_NOTES: contrastar con libro
+C-0031;CN;Despliegues históricos opcionales (Gránico, Issos, Gaugamela, Erigón, Queronea);PARCIAL;data/hist.json solo escenarios libres y botón. Colocación automática izquierda-derecha
+C-0032;CN;Guerra de los Gladiadores: Rebelión armería (+2/+2 ataque, 0/+2 def al acabar turno sobre atalaya);PARCIAL;CAMP_NOTES. Sin verificar efecto en motor
+C-0033;CN;Gladiadores: esclavos 100 pts por unidad escapada, unidades conservadas aunque huyan;PARCIAL;cfg.refugeTo/escape. Sin verificar todos los casos
+C-0034;CN;Vesubio: Roma defensa 4/4 en todas, campamento espiral, unidad boca abajo;AUSENTE;sin regla especial de defensa fija
+C-0035;CN;Elefante romano de Pidna (extra, máx 1);OK;CAMP_NOTES extra/maxUnits
+C-0036;CN;Eventos de escenario: reserve, spawn, late, hidden;OK;turn.runEvents
+C-0037;CN;Trasimeno: columna de marcha romana boca abajo, lago, margen 2 UD;OK;cfg.march
+C-0038;CN;Maratón: 6 convierte hoplita espartano una vez;OK;cfg.events spawn once
+C-0039;CN;Trebia: 2 unidades ocultas no elefante a >4 UD;OK;cfg.events hidden
+C-0040;CN;Cartago Nova: 2d6>8 muralla norte, 2d6>=10 muralla sur, lago y puerto;OK;cfg.events reserve routes
+C-0041;CN;Sagunto: caballería hispana ocupa muros descabalgada;OK;cfg.dismWall
+C-0042;CN;Dado de terreno griego (Mantinea, Coronea, Leuctra);OK;placeTerrain dice
+C-0043;CN;Esfacteria y Nemea: Esparta coloca bosques/colinas/zanjas;OK;placeTerrain
+C-0044;CN;Mínimos de infantería pesada y límites por escenario (Gránico, Issos, Gaugamela, Pidna);OK;cfg.minHeavyPts/noHeavyOwn/maxUnits

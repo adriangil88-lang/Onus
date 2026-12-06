@@ -1,0 +1,880 @@
+[
+ {
+  "id": "libre",
+  "name": "Batalla campal (libre)",
+  "cat": "Básico",
+  "desc": "Los contrincantes eligen ejércitos y condiciones (Reglas, VI). Jugador inicial: tirada 1d6 + Liderazgo.",
+  "points": 1000
+ },
+ {
+  "id": "termopilas",
+  "name": "Las Termópilas (480 a.C.)",
+  "cat": "Históricas",
+  "desc": "Los espartanos de Leonidas sostienen el paso frente a la masa persa de Jerjes. Terreno accidentado con defensas; el persa ataca primero.",
+  "points": 1500,
+  "a": [
+   "Espartanos",
+   "leonidas"
+  ],
+  "b": [
+   "Persas",
+   "jerjes"
+  ],
+  "terrain": true,
+  "defenses": true,
+  "first": 1,
+  "victory": "bajas",
+  "novato": [
+   0,
+   0
+  ]
+ },
+ {
+  "id": "maraton",
+  "name": "Maratón (490 a.C.)",
+  "cat": "Históricas",
+  "desc": "Hoplitas atenienses contra el ejército persa en la llanura. Los griegos, menos numerosos, cargan primero.",
+  "points": 1000,
+  "a": [
+   "Atenienses",
+   "temistocles"
+  ],
+  "b": [
+   "Persas",
+   "mardonio"
+  ],
+  "first": 0
+ },
+ {
+  "id": "leuctra",
+  "name": "Leuctra (371 a.C.)",
+  "cat": "Históricas",
+  "desc": "Epaminondas concentra su fuerza contra la falange espartana de Agesilao.",
+  "points": 1000,
+  "a": [
+   "Griegos",
+   "epaminondas"
+  ],
+  "b": [
+   "Espartanos",
+   "agesilao-ii"
+  ],
+  "first": 0
+ },
+ {
+  "id": "gaugamela",
+  "name": "Gaugamela (331 a.C.)",
+  "cat": "Históricas",
+  "desc": "Alejandro Magno frente a Darío III en campo abierto. Gran batalla de 2000 puntos.",
+  "points": 2000,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 1
+ },
+ {
+  "id": "cinoscefalos",
+  "name": "Cinoscéfalos (197 a.C.)",
+  "cat": "Históricas",
+  "desc": "Legiones romanas contra la falange macedonia de Filipo V en terreno quebrado.",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "regulo"
+  ],
+  "b": [
+   "Macedonios",
+   "filipo-v"
+  ],
+  "terrain": true,
+  "first": 1
+ },
+ {
+  "id": "cannas",
+  "name": "Cannas (216 a.C.)",
+  "desc": "Aníbal envuelve al ejército romano. Admite 2 a 4 jugadores (se ajustan los generales).",
+  "points": 2000,
+  "a": [
+   "Cartagineses",
+   "anibal"
+  ],
+  "b": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "mul": [
+   1,
+   1.2
+  ],
+  "ra": {
+   "cav": 0.25,
+   "noEle": true
+  },
+  "rb": {
+   "cav": 0.2,
+   "noMerc": true
+  },
+  "notes": "Se recomienda el máximo de puntos. Cartagineses: hasta 1/4 de caballería, sin elefantes, mercenarios permitidos. Romanos: +20 % de puntos, hasta 1/5 de caballería, sin mercenarios. Se aplican las reglas de campaña.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "zama",
+  "name": "Zama (202 a.C.)",
+  "desc": "Escipión contra Aníbal en la batalla que decidió la Segunda Guerra Púnica.",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "escipion"
+  ],
+  "b": [
+   "Cartagineses",
+   "anibal"
+  ],
+  "ra": {
+   "mercOnly": [
+    "numida"
+   ]
+  },
+  "rb": {
+   "minEle": 1,
+   "maxShoot": 0.1
+  },
+  "notes": "Mínimo 1000 pts. Cartagineses: al menos 2 unidades de elefantes (el mazo solo tiene 1: se exige 1) y máx. 10 % de proyectiles. Romanos: sin mercenarios salvo caballería númida; los romanos pueden usar «Estampida» contra los elefantes. Se aplican las reglas de campaña.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "teutoburgo",
+  "name": "Bosque de Teutoburgo (9 d.C.)",
+  "cat": "Históricas",
+  "desc": "Emboscada germana a las legiones en bosques y colinas. Los germanos atacan primero.",
+  "points": 1000,
+  "a": [
+   "Germanos",
+   "ganna"
+  ],
+  "b": [
+   "Romanos",
+   "suetonius-paulinus"
+  ],
+  "terrain": true,
+  "first": 0
+ },
+ {
+  "id": "watling",
+  "name": "Watling Street (60 d.C.)",
+  "cat": "Históricas",
+  "desc": "Boadicea y las tribus celtas contra Suetonio Paulino, que elige el terreno.",
+  "points": 1000,
+  "a": [
+   "Celtas",
+   "boadicea"
+  ],
+  "b": [
+   "Romanos",
+   "suetonius-paulinus"
+  ],
+  "terrain": true,
+  "first": 0
+ },
+ {
+  "id": "graupio",
+  "name": "Mons Graupius (83 d.C.)",
+  "cat": "Históricas",
+  "desc": "Calgaco y las tribus caledonias frente a las legiones y auxiliares romanos.",
+  "points": 1500,
+  "a": [
+   "Celtas",
+   "calgacos"
+  ],
+  "b": [
+   "Romanos",
+   "laberius-maximus"
+  ],
+  "terrain": true,
+  "first": 1
+ },
+ {
+  "id": "tapae",
+  "name": "Tapae (101 d.C.)",
+  "cat": "Históricas",
+  "desc": "Primera guerra dacia: Trajano contra Decébalo en terreno accidentado.",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "traianus"
+  ],
+  "b": [
+   "Dacios",
+   "decebalus"
+  ],
+  "terrain": true,
+  "first": 0
+ },
+ {
+  "id": "carras",
+  "name": "Carras (53 a.C.)",
+  "cat": "Históricas",
+  "desc": "Los jinetes partos hostigan a las legiones en la llanura sin agua. Los partos empiezan.",
+  "points": 1500,
+  "a": [
+   "Partos",
+   "mebarsapes"
+  ],
+  "b": [
+   "Romanos",
+   "regulo"
+  ],
+  "first": 0
+ },
+ {
+  "id": "espartaco",
+  "name": "Revuelta de Espartaco (71 a.C.)",
+  "cat": "Históricas",
+  "desc": "El ejército de esclavos y mercenarios de Espartaco contra las legiones.",
+  "points": 1000,
+  "a": [
+   "Mercenarios",
+   "espartaco"
+  ],
+  "b": [
+   "Romanos",
+   "regulo"
+  ],
+  "first": 0
+ },
+ {
+  "id": "sarmatas",
+  "name": "Guerras sármatas (170 d.C.)",
+  "cat": "Históricas",
+  "desc": "Catafractos sármatas contra una legión romana en la estepa.",
+  "points": 1000,
+  "a": [
+   "Sármatas",
+   "inismeos"
+  ],
+  "b": [
+   "Romanos",
+   "marcius-turbo"
+  ],
+  "first": 0
+ },
+ {
+  "id": "partos_trajano",
+  "name": "Campaña parta de Trajano (115 d.C.)",
+  "cat": "Históricas",
+  "desc": "Romanos contra el Imperio parto con Osroes I.",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "lusius-quietus"
+  ],
+  "b": [
+   "Partos",
+   "osroes-i"
+  ],
+  "river": true,
+  "first": 0
+ },
+ {
+  "id": "betar",
+  "name": "Asedio de Betar (135 d.C.)",
+  "cat": "Asedios",
+  "desc": "Los romanos de Adriano asaltan la fortaleza de Bar Kojba. Fortaleza de piedra con torres y arietes; atacan primero.",
+  "points": 2000,
+  "a": [
+   "Romanos",
+   "hadrianus"
+  ],
+  "b": [
+   "Mercenarios",
+   "shimon-ben-koseba"
+  ],
+  "fort": {
+   "mat": "piedra",
+   "segs": 5,
+   "towers": 3,
+   "siege": true,
+   "rams": 2
+  },
+  "first": 0,
+  "victory": "bajas"
+ },
+ {
+  "id": "sarmizegetusa",
+  "name": "Asedio de Sarmizegetusa (106 d.C.)",
+  "cat": "Asedios",
+  "desc": "Trajano asalta la capital dacia. Fortaleza de madera, torres y máquinas de asedio.",
+  "points": 2000,
+  "a": [
+   "Romanos",
+   "traianus"
+  ],
+  "b": [
+   "Dacios",
+   "decebalus"
+  ],
+  "fort": {
+   "mat": "madera",
+   "segs": 7,
+   "towers": 4,
+   "siege": true,
+   "rams": 3
+  },
+  "first": 0
+ },
+ {
+  "id": "fortaleza_std",
+  "name": "Fortaleza recomendada (2000 pts)",
+  "cat": "Asedios",
+  "desc": "Según el manual de terrenos y fortalezas: unos 2000 puntos, fortaleza de 5×3 con 4 torres; el atacante empieza y se despliega a 40-45 cm de la muralla.",
+  "points": 2000,
+  "a": [
+   "Romanos",
+   "escipion"
+  ],
+  "b": [
+   "Cartagineses",
+   "amilcar"
+  ],
+  "fort": {
+   "mat": "madera",
+   "segs": 7,
+   "towers": 4,
+   "siege": true,
+   "rams": 2
+  },
+  "first": 0
+ },
+ {
+  "id": "fortin",
+  "name": "Pequeño fortín (1000 pts)",
+  "cat": "Asedios",
+  "desc": "Escaramuza de asedio rápida: una empalizada corta con dos torres y un ariete.",
+  "points": 1000,
+  "a": [
+   "Germanos",
+   "ganna"
+  ],
+  "b": [
+   "Romanos",
+   "laberius-maximus"
+  ],
+  "fort": {
+   "mat": "madera",
+   "segs": 4,
+   "towers": 2,
+   "siege": false,
+   "rams": 1
+  },
+  "first": 0
+ },
+ {
+  "id": "atalayas",
+  "name": "Escaramuza de atalayas",
+  "cat": "Variantes",
+  "desc": "Batalla campal con atalayas neutrales por el campo.",
+  "points": 1000,
+  "atalayas": true
+ },
+ {
+  "id": "rio",
+  "name": "Paso del río",
+  "cat": "Variantes",
+  "desc": "Río con vado y puente que divide el campo; el ataque debe forzar el paso.",
+  "points": 1000,
+  "river": true,
+  "terrain": true
+ },
+ {
+  "id": "campamento",
+  "name": "Campamento fortificado",
+  "cat": "Variantes",
+  "desc": "Zanjas, barricadas y abrojos protegen el despliegue.",
+  "points": 1000,
+  "defenses": true,
+  "terrain": true
+ },
+ {
+  "id": "trebia",
+  "name": "La Trebia (218 a.C.)",
+  "desc": "Aníbal atrae a las legiones romanas a cruzar el río helado y las embosca.",
+  "points": 1500,
+  "a": [
+   "Cartagineses",
+   "anibal"
+  ],
+  "b": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "first": 1,
+  "river": true,
+  "terrain": true,
+  "mul": [
+   1,
+   1.1
+  ],
+  "ra": {
+   "maxEle": 1
+  },
+  "rb": {
+   "cav": 0.34,
+   "noMerc": true
+  },
+  "notes": "Romanos +10 % de puntos y 1/3 máx. de caballería sin mercenarios. Cartagineses: hasta la mitad de elefantes y caballería. Empieza el romano. Automatizado: 2 unidades cartaginesas ocultas desde el turno 2 (no elefantes, a más de 4 UD del enemigo).",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true,
+  "eng": {
+   "side": [
+    0,
+    1
+   ],
+   "events": [
+    {
+     "side": 0,
+     "t": "reserve",
+     "n": 2,
+     "noEle": true,
+     "from": 2,
+     "minDist": 4,
+     "at": "any",
+     "label": "Emboscada cartaginesa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "baecula",
+  "name": "Baécula (208 a.C.)",
+  "desc": "Escipión asalta el campamento cartaginés en las colinas de Hispania (versión de 2 jugadores).",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "b": [
+   "Cartagineses",
+   "sine-nomine"
+  ],
+  "terrain": true,
+  "defenses": true,
+  "rb": {
+   "maxEle": 1
+  },
+  "notes": "1500-2000 pts. Cartagineses: como máximo una unidad de elefantes. Oficialmente 3-4 jugadores. Se aplican las reglas de campaña.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "ilipa",
+  "name": "Ilipa (206 a.C.)",
+  "cat": "Históricas",
+  "desc": "Obra maestra táctica de Escipión contra el ejército cartaginés en Hispania. (no oficial)",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "escipion"
+  ],
+  "b": [
+   "Cartagineses",
+   "amilcar"
+  ],
+  "first": 1
+ },
+ {
+  "id": "platea",
+  "name": "Platea (479 a.C.)",
+  "cat": "Históricas",
+  "desc": "La alianza griega contra el ejército de Mardonio.",
+  "points": 1500,
+  "a": [
+   "Atenienses",
+   "temistocles"
+  ],
+  "b": [
+   "Persas",
+   "mardonio"
+  ],
+  "first": 1,
+  "terrain": true
+ },
+ {
+  "id": "mantinea",
+  "name": "Mantinea (362 a.C.)",
+  "cat": "Históricas",
+  "desc": "Epaminondas contra espartanos y aliados en el Peloponeso.",
+  "points": 1500,
+  "a": [
+   "Griegos",
+   "epaminondas"
+  ],
+  "b": [
+   "Espartanos",
+   "agesilao-ii"
+  ],
+  "first": 0
+ },
+ {
+  "id": "queronea",
+  "name": "Queronea (338 a.C.)",
+  "cat": "Históricas",
+  "desc": "Filipo II y la caballería de su hijo Alejandro rompen la liga griega.",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "filipo-ii"
+  ],
+  "b": [
+   "Atenienses",
+   "demostenes"
+  ],
+  "first": 0
+ },
+ {
+  "id": "granico",
+  "name": "El Gránico (334 a.C.)",
+  "cat": "Históricas",
+  "desc": "Alejandro fuerza el paso del río defendido por los persas.",
+  "points": 1000,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 0,
+  "river": true,
+  "terrain": true
+ },
+ {
+  "id": "issos",
+  "name": "Issos (333 a.C.)",
+  "cat": "Históricas",
+  "desc": "Alejandro y Darío III se enfrentan entre el mar y las montañas.",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 0,
+  "river": true,
+  "terrain": true
+ },
+ {
+  "id": "pidna",
+  "name": "Pidna (168 a.C.)",
+  "cat": "Históricas",
+  "desc": "Las legiones rompen definitivamente la falange macedonia.",
+  "points": 1500,
+  "a": [
+   "Romanos",
+   "regulo"
+  ],
+  "b": [
+   "Macedonios",
+   "filipo-v"
+  ],
+  "first": 1
+ },
+ {
+  "id": "vesubio",
+  "name": "El Vesubio (73 a.C.)",
+  "cat": "Históricas",
+  "desc": "Espartaco y sus gladiadores descienden del volcán sobre las tropas romanas.",
+  "points": 1000,
+  "a": [
+   "Mercenarios",
+   "espartaco"
+  ],
+  "b": [
+   "Romanos",
+   "regulo"
+  ],
+  "first": 0,
+  "terrain": true
+ },
+ {
+  "id": "silario",
+  "name": "El Silario (71 a.C.)",
+  "cat": "Históricas",
+  "desc": "Batalla final de Espartaco contra Craso.",
+  "points": 1500,
+  "a": [
+   "Mercenarios",
+   "espartaco"
+  ],
+  "b": [
+   "Romanos",
+   "regulo"
+  ],
+  "first": 1
+ },
+ {
+  "id": "bagradas",
+  "name": "Llanos del Bagradas (255 a.C.)",
+  "desc": "Régulo contra Jantipo en la llanura: caballería y elefantes cartagineses contra la infantería romana. Se recomienda situar los elefantes delante; los romanos pueden formar en profundidad.",
+  "points": 1500,
+  "a": [
+   "Cartagineses",
+   "amilcar"
+  ],
+  "b": [
+   "Romanos",
+   "regulo"
+  ],
+  "first": 0,
+  "ra": {
+   "cav": 0.34
+  },
+  "rb": {
+   "cav": 0.1,
+   "noMerc": true
+  },
+  "notes": "Cartagineses: hasta un tercio de caballería y elefantes, resto infantería (mercenarios númidas permitidos). Romanos: máx. 1/10 de caballería y sin mercenarios. Empiezan los cartagineses. Puntos y generales no indicados en la fuente (1500 por defecto).",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "ercte",
+  "name": "Monte Ercte (247 a.C.)",
+  "desc": "Amílcar Barca, con tropas de élite, contra un ejército romano que llega por sorpresa. Propuesta de Strategos (foro La Armada).",
+  "points": 1000,
+  "a": [
+   "Cartagineses",
+   "amilcar"
+  ],
+  "b": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "first": 0,
+  "lims": [
+   1000,
+   900
+  ],
+  "notes": "Cartagineses 1000 pts (todas élite), romanos 900 pts. Empieza el cartaginés. Reglas del escenario no automatizadas: romano en el centro boca abajo y refuerzos 3d6×10 pts desde el turno 2 a ≥10 cm; las unidades que huyen cuentan como destruidas; victoria cartaginesa: matar al general romano en 6 turnos, sobrevivir Amílcar y 500+ pts enemigos destruidos o huidos.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "tesino",
+  "name": "Tesino (218 a.C.)",
+  "desc": "Primer choque de Aníbal con Roma: solo caballería cartaginesa frente a vélites, hastati y caballería romanos.",
+  "points": 1000,
+  "a": [
+   "Cartagineses",
+   "anibal"
+  ],
+  "b": [
+   "Romanos",
+   "escipion"
+  ],
+  "ra": {
+   "onlyKinds": [
+    "mont"
+   ],
+   "noEle": true,
+   "mercOnly": [
+    "numida",
+    "hispana"
+   ]
+  },
+  "rb": {
+   "only": [
+    "velites",
+    "hastati",
+    "equites"
+   ],
+   "noMerc": true
+  },
+  "notes": "500-1500 puntos. Cartagineses: solo caballería (incluida númida). Romanos: solo vélites, hastati y caballería. Se aplican las reglas de campaña.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "trasimeno",
+  "name": "Lago Trasimeno (217 a.C.)",
+  "desc": "Emboscada de Aníbal a la columna romana junto al lago.",
+  "points": 1500,
+  "a": [
+   "Cartagineses",
+   "anibal"
+  ],
+  "b": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "first": 0,
+  "mul": [
+   1,
+   1.2
+  ],
+  "ra": {
+   "noEle": true
+  },
+  "rb": {
+   "noMerc": true
+  },
+  "notes": "Romanos +20 % de puntos, sin mercenarios; cartagineses sin elefantes. Mueven primero los cartagineses. Automatizado: despliegue romano en columna junto al lago (boca abajo, Roma despliega primero); victoria romana si gana o cruza la línea cartaginesa con más del 50 % de sus unidades.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true,
+  "eng": {
+   "side": [
+    0,
+    1
+   ],
+   "march": 1,
+   "deploySeq": 1
+  }
+ },
+ {
+  "id": "dertosa",
+  "name": "Dertosa (215 a.C.)",
+  "desc": "Hispania: ejército cartaginés ligero e ibérico frente a Roma.",
+  "points": 1500,
+  "a": [
+   "Cartagineses",
+   "sine-nomine"
+  ],
+  "b": [
+   "Romanos",
+   "sine-nomine"
+  ],
+  "ra": {
+   "only": [
+    "lanceros-libios",
+    "honderos",
+    "infantes-iberos",
+    "caballeria"
+   ],
+   "mercOnly": [
+    "numida",
+    "hispana",
+    "honderos",
+    "infantes-iberos"
+   ]
+  },
+  "notes": "1000-2000 pts. Cartagineses: lanceros libios, caballería (númida, hispana o púnica), honderos baleares e infantes íberos. Se aplican las reglas de campaña.",
+  "cat": "Oficiales (Draco Ideas)",
+  "oficial": true
+ },
+ {
+  "id": "hist_erigon",
+  "name": "Erigón (358 a.C.) — despliegue histórico",
+  "cat": "Históricas",
+  "desc": "Despliegue histórico del libro: Macedonia 1.200 pts frente a los ilirios (1.440).",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "filipo-ii"
+  ],
+  "b": [
+   "Atenienses",
+   "sine-nomine"
+  ],
+  "first": 0,
+  "hist": "erigon"
+ },
+ {
+  "id": "hist_queronea",
+  "name": "Queronea (338 a.C.) — despliegue histórico",
+  "cat": "Históricas",
+  "desc": "Despliegue histórico del libro: Macedonia contra los aliados griegos. El río Cefiso es impasable.",
+  "points": 2200,
+  "a": [
+   "Macedonios",
+   "filipo-ii"
+  ],
+  "b": [
+   "Atenienses",
+   "demostenes"
+  ],
+  "first": 0,
+  "hist": "queronea"
+ },
+ {
+  "id": "hist_queronea_esparta",
+  "name": "Queronea (338 a.C.) — alternativo con Esparta",
+  "cat": "Históricas",
+  "desc": "Despliegue alternativo del libro: llegan dos unidades espartanas de hoplitas entre atenienses y tebanos.",
+  "points": 2200,
+  "a": [
+   "Macedonios",
+   "filipo-ii"
+  ],
+  "b": [
+   "Atenienses",
+   "demostenes"
+  ],
+  "first": 0,
+  "hist": "queronea_esparta"
+ },
+ {
+  "id": "hist_granico",
+  "name": "Gránico (334 a.C.) — despliegue histórico",
+  "cat": "Históricas",
+  "desc": "Despliegue histórico del libro: cada ejército ocupa un lado del río (todo vadeable).",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 0,
+  "river": true,
+  "terrain": true,
+  "hist": "granico"
+ },
+ {
+  "id": "hist_issos",
+  "name": "Issos (333 a.C.) — despliegue histórico",
+  "cat": "Históricas",
+  "desc": "Despliegue histórico del libro: río Pínaro vadeable, 1.500 pts por bando.",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 0,
+  "river": true,
+  "terrain": true,
+  "hist": "issos"
+ },
+ {
+  "id": "hist_gaugamela",
+  "name": "Gaugamela (331 a.C.) — despliegue histórico",
+  "cat": "Históricas",
+  "desc": "Despliegue histórico del libro: Macedonia 1.480 pts frente a 1.500 persas.",
+  "points": 1500,
+  "a": [
+   "Macedonios",
+   "alejandro"
+  ],
+  "b": [
+   "Persas",
+   "dario-iii"
+  ],
+  "first": 0,
+  "hist": "gaugamela"
+ }
+]

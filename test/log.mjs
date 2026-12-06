@@ -1,0 +1,10 @@
+import fs from 'fs';
+import * as E from '../js/engine.js';
+import * as AI from '../js/ai.js';
+const raw = { units: JSON.parse(fs.readFileSync('data/units.json')), generals: JSON.parse(fs.readFileSync('data/generals.json')), actions: JSON.parse(fs.readFileSync('data/actions.json')) };
+const D = E.makeData(raw);
+const seed = Number(process.argv[2] || 1), pts = Number(process.argv[3] || 1000);
+const tmp = { rng: seed };
+const mk = (fac, g) => ({ faction: fac, gen: g, units: E.autoArmy(D, tmp, fac, pts, g) });
+const s = AI.playGame(D, { points: pts, seed, players: [mk('Romanos', 'traianus'), mk('Dacios', 'decebalus')] }, ['medium', 'medium'], [AI.DEFAULT_W, AI.DEFAULT_W], 30);
+console.log(s.log.map(l=>l.msg).join('\n'));

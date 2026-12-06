@@ -1,0 +1,3709 @@
+[
+ {
+  "id": "partos-elefantes-indios",
+  "name": "Elefantes Indios",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 250,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   4,
+   3
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 8,
+  "life": 9,
+  "move": 4,
+  "abilities": [
+   "jabalinas",
+   "maniobrables",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s140:0"
+ },
+ {
+  "id": "partos-catafractos-de-choque",
+  "name": "Catafractos de Choque",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 250,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   8
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "mortal",
+   "profesionales",
+   "terror"
+  ],
+  "copies": 5,
+  "src": "s140:1"
+ },
+ {
+  "id": "partos-arqueros-nobles-a-caballo",
+  "name": "Arqueros Nobles a Caballo",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   3,
+   4
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s140:2"
+ },
+ {
+  "id": "partos-arqueros-a-caballo",
+  "name": "Arqueros a Caballo",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   2,
+   6
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "maniobrables"
+  ],
+  "copies": 7,
+  "src": "s140:3"
+ },
+ {
+  "id": "partos-caballeria-noble",
+  "name": "Caballería Noble",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 180,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "maniobrables",
+   "mortal",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s140:4"
+ },
+ {
+  "id": "partos-arqueros-de-elite",
+  "name": "Arqueros de Élite",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 180,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   8
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "precision",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s140:6"
+ },
+ {
+  "id": "romanos-guardia-pretoriana",
+  "name": "Guardia Pretoriana",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   8
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "atletas",
+   "jabalinas",
+   "mortal",
+   "profesionales"
+  ],
+  "copies": 4,
+  "src": "s140:7"
+ },
+ {
+  "id": "romanos-legionarios",
+  "name": "Legionarios",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "jabalinas",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 7,
+  "src": "s140:8"
+ },
+ {
+  "id": "romanos-evocati",
+  "name": "Evocati",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   8
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "jabalinas",
+   "mortal",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 5,
+  "src": "s140:9"
+ },
+ {
+  "id": "romanos-cataphractarii",
+  "name": "Cataphractarii",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 200,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   8
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "lanceros",
+   "profesionales",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s140:10"
+ },
+ {
+  "id": "romanos-equites-singulares-augusti",
+  "name": "Equites Singulares Augusti",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 230,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   6
+  ],
+  "moral": 9,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "mortal",
+   "profesionales",
+   "romboidales"
+  ],
+  "copies": 3,
+  "src": "s140:11"
+ },
+ {
+  "id": "romanos-carroballistae",
+  "name": "Carroballistae",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 170,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   5
+  ],
+  "def": [
+   6,
+   7
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s140:12"
+ },
+ {
+  "id": "auxiliares-romanos-equites",
+  "name": "Equites",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "jabalinas"
+  ],
+  "copies": 1,
+  "src": "s140:13"
+ },
+ {
+  "id": "auxiliares-romanos-funditores",
+  "name": "Funditores",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 70,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   4
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 1,
+  "src": "s140:14"
+ },
+ {
+  "id": "auxiliares-romanos-equites-maurorum",
+  "name": "Equites Maurorum",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s147:3"
+ },
+ {
+  "id": "auxiliares-romanos-cohors-cantabrorum",
+  "name": "Cohors Cantabrorum",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaneses"
+  ],
+  "copies": 3,
+  "src": "s140:16"
+ },
+ {
+  "id": "auxiliares-romanos-cohors-gallorum",
+  "name": "Cohors Gallorum",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 80,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 8,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "cuadro",
+   "muro"
+  ],
+  "copies": 2,
+  "src": "s140:17"
+ },
+ {
+  "id": "auxiliares-romanos-cohors-syrorum-sagittariorum",
+  "name": "Cohors Syrorum Sagittariorum",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "precision",
+   "profesionales"
+  ],
+  "copies": 4,
+  "src": "s140:19"
+ },
+ {
+  "id": "auxiliares-romanos-cohors-brittonum",
+  "name": "Cohors Brittonum",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 70,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaraces"
+  ],
+  "copies": 5,
+  "src": "s140:20"
+ },
+ {
+  "id": "mercenarios-gaesatai",
+  "name": "Gaesatai",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 70,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "embestir",
+   "impetuosas",
+   "terror"
+  ],
+  "copies": 4,
+  "src": "s140:21"
+ },
+ {
+  "id": "mercenarios-batavos",
+  "name": "Batavos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 75,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 8,
+  "move": 3,
+  "abilities": [
+   "anfibios",
+   "hostigadores",
+   "lanceros"
+  ],
+  "copies": 5,
+  "src": "s140:22"
+ },
+ {
+  "id": "mercenarios-longobardos",
+  "name": "Longobardos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 100,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "embestir",
+   "impetuosas",
+   "mortal"
+  ],
+  "copies": 2,
+  "src": "s140:23"
+ },
+ {
+  "id": "mercenarios-berserkir",
+  "name": "Berserkir",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 150,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   4
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 3,
+  "abilities": [
+   "embestir",
+   "firmeza",
+   "impetuosas",
+   "mortal",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s140:25"
+ },
+ {
+  "id": "mercenarios-bosforanos",
+  "name": "Bosforanos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 60,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 3,
+  "src": "s140:26"
+ },
+ {
+  "id": "mercenarios-catafractos-armenios",
+  "name": "Catafractos Armenios",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 130,
+  "att": [
+   5,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   8
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "montaneses"
+  ],
+  "copies": 3,
+  "src": "s140:27"
+ },
+ {
+  "id": "mercenarios-comagenos-y-oshroenos",
+  "name": "Comagenos y Oshroenos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 170,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   5
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 5,
+  "abilities": [
+   "maniobrables"
+  ],
+  "copies": 2,
+  "src": "s140:28"
+ },
+ {
+  "id": "mercenarios-judios",
+  "name": "Judíos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 100,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "firmeza",
+   "hostigadores",
+   "impetuosas",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s140:30"
+ },
+ {
+  "id": "mercenarios-nabateos",
+  "name": "Nabateos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 110,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 7,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 2,
+  "src": "s140:31"
+ },
+ {
+  "id": "mercenarios-scorpiones",
+  "name": "Scorpiones",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 150,
+  "att": [
+   1,
+   1
+  ],
+  "rng": [
+   3,
+   5
+  ],
+  "def": [
+   6,
+   7
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "mortal",
+   "profesionales"
+  ],
+  "copies": 4,
+  "src": "s140:33"
+ },
+ {
+  "id": "germanos-lanceros-germanos",
+  "name": "Lanceros Germanos",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 55,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "complementarias",
+   "falange",
+   "lanceros"
+  ],
+  "copies": 6,
+  "src": "s140:34"
+ },
+ {
+  "id": "germanos-garroteros-germanos",
+  "name": "Garroteros Germanos",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 55,
+  "att": [
+   2,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "bravura",
+   "embestir"
+  ],
+  "copies": 6,
+  "src": "s140:35"
+ },
+ {
+  "id": "germanos-hostigadores-con-framea",
+  "name": "Hostigadores con Framea",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 60,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "complementarias",
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 5,
+  "src": "s140:36"
+ },
+ {
+  "id": "germanos-cazadores",
+  "name": "Cazadores",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   7
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "precision"
+  ],
+  "copies": 3,
+  "src": "s140:37"
+ },
+ {
+  "id": "germanos-piqueros-montados-caninefates",
+  "name": "Piqueros Montados Caninefates",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 75,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "lanceros"
+  ],
+  "copies": 1,
+  "src": "s140:38"
+ },
+ {
+  "id": "dacios-legionarios-desertores",
+  "name": "Legionarios Desertores",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   2,
+   2
+  ],
+  "def": [
+   4,
+   7
+  ],
+  "moral": 7,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "jabalinas",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 1,
+  "src": "s140:39"
+ },
+ {
+  "id": "dacios-nobles-dacios",
+  "name": "Nobles Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "mortal",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s140:40"
+ },
+ {
+  "id": "dacios-guerreros-con-falx",
+  "name": "Guerreros con Falx",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 40,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "montaneses"
+  ],
+  "copies": 7,
+  "src": "s140:41"
+ },
+ {
+  "id": "dacios-elegidos-de-zalmoxis",
+  "name": "Elegidos de Zalmoxis",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 90,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 9,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "bravura",
+   "embestir",
+   "firmeza"
+  ],
+  "copies": 2,
+  "src": "s140:42"
+ },
+ {
+  "id": "dacios-jabalineros-pesados",
+  "name": "Jabalineros Pesados",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 85,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaneses"
+  ],
+  "copies": 4,
+  "src": "s140:44"
+ },
+ {
+  "id": "dacios-jabalineros-dacios",
+  "name": "Jabalineros Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 35,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   2,
+   2
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 6,
+  "src": "s140:45"
+ },
+ {
+  "id": "dacios-caballeria-noble-dacia",
+  "name": "Caballería Noble Dacia",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 140,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s140:46"
+ },
+ {
+  "id": "sarmatas-contarios-acorazados",
+  "name": "Contarios Acorazados",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 200,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   3,
+   4
+  ],
+  "def": [
+   7,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "lanceros",
+   "maniobrables",
+   "romboidales"
+  ],
+  "copies": 4,
+  "src": "s140:47"
+ },
+ {
+  "id": "sarmatas-contarios-sarmatas",
+  "name": "Contarios Sármatas",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 120,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   2,
+   6
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "lanceros",
+   "maniobrables"
+  ],
+  "copies": 7,
+  "src": "s140:48"
+ },
+ {
+  "id": "sarmatas-arqueros-a-caballo-esteparios",
+  "name": "Arqueros a Caballo Esteparios",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 180,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "maniobrables"
+  ],
+  "copies": 7,
+  "src": "s140:49"
+ },
+ {
+  "id": "sarmatas-infanteria-de-la-estepa",
+  "name": "Infantería de la Estepa",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 80,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "lanceros"
+  ],
+  "copies": 6,
+  "src": "s140:50"
+ },
+ {
+  "id": "sarmatas-nobles-bastarnos",
+  "name": "Nobles Bastarnos",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 115,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "bravura",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s140:51"
+ },
+ {
+  "id": "celtas-espadachines-celtas",
+  "name": "Espadachines Celtas",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 85,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "impetuosas"
+  ],
+  "copies": 1,
+  "src": "s140:52"
+ },
+ {
+  "id": "celtas-guerreros-pictos",
+  "name": "Guerreros Pictos",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 120,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 3,
+  "abilities": [
+   "cuadro",
+   "lanceros",
+   "montaraces"
+  ],
+  "copies": 5,
+  "src": "s140:53"
+ },
+ {
+  "id": "celtas-lanceros-celtas",
+  "name": "Lanceros Celtas",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 70,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 6,
+  "src": "s140:54"
+ },
+ {
+  "id": "celtas-jinetes-britanos",
+  "name": "Jinetes Britanos",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 160,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   7,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "maniobrables"
+  ],
+  "copies": 5,
+  "src": "s140:55"
+ },
+ {
+  "id": "mercenarios-balistas",
+  "name": "Balistas",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 170,
+  "att": [
+   1,
+   1
+  ],
+  "rng": [
+   3,
+   8
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 1,
+  "abilities": [
+   "profesionales"
+  ],
+  "copies": 7,
+  "src": "s140:56"
+ },
+ {
+  "id": "mercenarios-onagro",
+  "name": "Onagro",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 230,
+  "att": [
+   1,
+   1
+  ],
+  "rng": [
+   4,
+   8
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 1,
+  "abilities": [
+   "profesionales"
+  ],
+  "copies": 8,
+  "src": "s140:57"
+ },
+ {
+  "id": "mercenarios-caballeria-numida",
+  "name": "Caballería Númida",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 170,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "profesionales"
+  ],
+  "copies": 7,
+  "src": "s140:58"
+ },
+ {
+  "id": "mercenarios-germanos-frisios",
+  "name": "Germanos Frisios",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 80,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "bravura",
+   "impetuosas"
+  ],
+  "copies": 6,
+  "src": "s140:59"
+ },
+ {
+  "id": "persas-guardia-meloforos",
+  "name": "Guardia Melóforos",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 170,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   8
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "falange",
+   "lanceros",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s142:0"
+ },
+ {
+  "id": "persas-arqueros-sparabara",
+  "name": "Arqueros Sparabara",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 160,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   8
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 2,
+  "abilities": [
+   "precision"
+  ],
+  "copies": 4,
+  "src": "s142:3"
+ },
+ {
+  "id": "persas-mercenarios-takabara",
+  "name": "Mercenarios Takabara",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 70,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 5,
+  "src": "s142:7"
+ },
+ {
+  "id": "persas-arqueros-con-escudos",
+  "name": "Arqueros con Escudos",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 140,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 3,
+  "abilities": [],
+  "copies": 4,
+  "src": "s142:12"
+ },
+ {
+  "id": "persas-hoceros",
+  "name": "Hoceros",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 90,
+  "att": [
+   4,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   6
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 3,
+  "abilities": [],
+  "copies": 4,
+  "src": "s142:16"
+ },
+ {
+  "id": "persas-usubari-dromedarios",
+  "name": "Usubari Dromedarios",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 160,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 4,
+  "abilities": [],
+  "copies": 3,
+  "src": "s142:20"
+ },
+ {
+  "id": "persas-caballeria-asabari",
+  "name": "Caballería Asabari",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 140,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "maniobrables"
+  ],
+  "copies": 5,
+  "src": "s142:23"
+ },
+ {
+  "id": "persas-infanteria-pasti",
+  "name": "Infantería Pasti",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 30,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 5,
+  "src": "s142:28"
+ },
+ {
+  "id": "persas-carros-persas",
+  "name": "Carros Persas",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 250,
+  "att": [
+   3,
+   5
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "precision",
+   "profesionales",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s142:33"
+ },
+ {
+  "id": "persas-kardakes",
+  "name": "Kardakes",
+  "faction": "Persas",
+  "edition": "ONUS! Pack",
+  "cost": 140,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "falange",
+   "lanceros",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s142:36"
+ },
+ {
+  "id": "espartanos-caballeria-hippeis",
+  "name": "Caballería Hippeis",
+  "faction": "Espartanos",
+  "edition": "ONUS! Pack",
+  "cost": 170,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "maniobrables",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s142:38"
+ },
+ {
+  "id": "espartanos-hoplitas-espartanos",
+  "name": "Hoplitas Espartanos",
+  "faction": "Espartanos",
+  "edition": "ONUS! Pack",
+  "cost": 200,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "atletas",
+   "bravura",
+   "falange",
+   "firmeza",
+   "lanceros",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 5,
+  "src": "s142:42"
+ },
+ {
+  "id": "espartanos-infantes-ilotas",
+  "name": "Infantes Ilotas",
+  "faction": "Espartanos",
+  "edition": "ONUS! Pack",
+  "cost": 60,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 5,
+  "src": "s142:45"
+ },
+ {
+  "id": "espartanos-honderos-ilotas",
+  "name": "Honderos Ilotas",
+  "faction": "Espartanos",
+  "edition": "ONUS! Pack",
+  "cost": 70,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   4
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 3,
+  "src": "s142:50"
+ },
+ {
+  "id": "espartanos-caballeria-espartana",
+  "name": "Caballería Espartana",
+  "faction": "Espartanos",
+  "edition": "ONUS! Pack",
+  "cost": 80,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 8,
+  "life": 6,
+  "move": 6,
+  "abilities": [
+   "embestir"
+  ],
+  "copies": 2,
+  "src": "s142:53"
+ },
+ {
+  "id": "griegos-peripolos",
+  "name": "Peripolos",
+  "faction": "Griegos",
+  "edition": "ONUS! Pack",
+  "cost": 70,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s142:55"
+ },
+ {
+  "id": "griegos-arqueros-toxotas",
+  "name": "Arqueros Toxotas",
+  "faction": "Griegos",
+  "edition": "ONUS! Pack",
+  "cost": 100,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   7
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 1,
+  "src": "s142:59"
+ },
+ {
+  "id": "griegos-hoplitas-beocios",
+  "name": "Hoplitas Beocios",
+  "faction": "Griegos",
+  "edition": "ONUS! Pack",
+  "cost": 100,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 1,
+  "src": "s143:0"
+ },
+ {
+  "id": "griegos-arqueros-cretenses",
+  "name": "Arqueros Cretenses",
+  "faction": "Griegos",
+  "edition": "ONUS! Pack",
+  "cost": 180,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   8
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "precision",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s143:1"
+ },
+ {
+  "id": "griegos-caballeria-de-tesalia",
+  "name": "Caballería de Tesalia",
+  "faction": "Griegos",
+  "edition": "ONUS! Pack",
+  "cost": 170,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   5
+  ],
+  "moral": 7,
+  "life": 8,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "profesionales",
+   "romboidales"
+  ],
+  "copies": 2,
+  "src": "s143:4"
+ },
+ {
+  "id": "atenienses-hoplitas",
+  "name": "Hoplitas",
+  "faction": "Atenienses",
+  "edition": "ONUS! Pack",
+  "cost": 180,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   7
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "complementarias",
+   "falange",
+   "firmeza",
+   "lanceros",
+   "profesionales"
+  ],
+  "copies": 4,
+  "src": "s143:9"
+ },
+ {
+  "id": "atenienses-auxiliares-de-hoplitas",
+  "name": "Auxiliares de Hoplitas",
+  "faction": "Atenienses",
+  "edition": "ONUS! Pack",
+  "cost": 50,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 3,
+  "abilities": [
+   "complementarias",
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s143:10"
+ },
+ {
+  "id": "atenienses-arqueros-escitas",
+  "name": "Arqueros Escitas",
+  "faction": "Atenienses",
+  "edition": "ONUS! Pack",
+  "cost": 80,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 3,
+  "src": "s143:14"
+ },
+ {
+  "id": "atenienses-caballeria-ateniense",
+  "name": "Caballería Ateniense",
+  "faction": "Atenienses",
+  "edition": "ONUS! Pack",
+  "cost": 100,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "maniobrables"
+  ],
+  "copies": 3,
+  "src": "s143:17"
+ },
+ {
+  "id": "atenienses-peltastas",
+  "name": "Peltastas",
+  "faction": "Atenienses",
+  "edition": "ONUS! Pack",
+  "cost": 80,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s143:21"
+ },
+ {
+  "id": "macedonios-pezhetairoi",
+  "name": "Pezhetairoi",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 90,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "falange",
+   "lanceros",
+   "muro",
+   "sarissas"
+  ],
+  "copies": 5,
+  "src": "s143:27"
+ },
+ {
+  "id": "macedonios-hetairoi",
+  "name": "Hetairoi",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 230,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   7,
+   5
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "jabalinas",
+   "maniobrables",
+   "profesionales",
+   "romboidales"
+  ],
+  "copies": 2,
+  "src": "s143:29"
+ },
+ {
+  "id": "macedonios-prodromoi",
+  "name": "Prodromoi",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 120,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   4
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "maniobrables"
+  ],
+  "copies": 2,
+  "src": "s143:31"
+ },
+ {
+  "id": "macedonios-hipaspistas",
+  "name": "Hipaspistas",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 220,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "falange",
+   "lanceros",
+   "muro",
+   "profesionales",
+   "sarissas"
+  ],
+  "copies": 3,
+  "src": "s143:33"
+ },
+ {
+  "id": "macedonios-psilois",
+  "name": "Psilois",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 50,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 5,
+  "src": "s143:36"
+ },
+ {
+  "id": "macedonios-agrianos",
+  "name": "Agrianos",
+  "faction": "Macedonios",
+  "edition": "ONUS! Pack",
+  "cost": 150,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   4,
+   3
+  ],
+  "def": [
+   7,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s143:41"
+ },
+ {
+  "id": "romanos-triarii",
+  "name": "Triarii",
+  "faction": "Romanos",
+  "edition": "ONUS! Pack",
+  "cost": 180,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   8
+  ],
+  "moral": 9,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "cuadro",
+   "falange",
+   "lanceros",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s143:43"
+ },
+ {
+  "id": "romanos-principes",
+  "name": "Príncipes",
+  "faction": "Romanos",
+  "edition": "ONUS! Pack",
+  "cost": 120,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "jabalinas",
+   "muro"
+  ],
+  "copies": 4,
+  "src": "s143:46"
+ },
+ {
+  "id": "romanos-hastati",
+  "name": "Hastati",
+  "faction": "Romanos",
+  "edition": "ONUS! Pack",
+  "cost": 60,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "jabalinas"
+  ],
+  "copies": 5,
+  "src": "s143:50"
+ },
+ {
+  "id": "romanos-velites",
+  "name": "Velites",
+  "faction": "Romanos",
+  "edition": "ONUS! Pack",
+  "cost": 50,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 5,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s143:55"
+ },
+ {
+  "id": "romanos-equites",
+  "name": "Equites",
+  "faction": "Romanos",
+  "edition": "ONUS! Pack",
+  "cost": 110,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "punta"
+  ],
+  "copies": 3,
+  "src": "s144:0"
+ },
+ {
+  "id": "mercenarios-gladiadores",
+  "name": "Gladiadores",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 160,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "impetuosas",
+   "mortal",
+   "profesionales"
+  ],
+  "copies": 7,
+  "src": "s144:3"
+ },
+ {
+  "id": "mercenarios-catafractos-partos",
+  "name": "Catafractos Partos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 220,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   9
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "mortal",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s144:8"
+ },
+ {
+  "id": "mercenarios-caballeria-hispana",
+  "name": "Caballería Hispana",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 130,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 6,
+  "abilities": [
+   "embestir",
+   "lanceros"
+  ],
+  "copies": 6,
+  "src": "s144:10"
+ },
+ {
+  "id": "mercenarios-honderos-baleares",
+  "name": "Honderos Baleares",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 120,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   6
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 5,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "profesionales"
+  ],
+  "copies": 6,
+  "src": "s144:13"
+ },
+ {
+  "id": "mercenarios-infantes-celtiberos",
+  "name": "Infantes Celtíberos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 60,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 6,
+  "src": "s144:19"
+ },
+ {
+  "id": "mercenarios-infantes-iberos",
+  "name": "Infantes Íberos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 80,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 2,
+  "abilities": [],
+  "copies": 6,
+  "src": "s144:22"
+ },
+ {
+  "id": "mercenarios-infanteria-gala",
+  "name": "Infantería Gala",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 70,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [],
+  "copies": 6,
+  "src": "s144:25"
+ },
+ {
+  "id": "mercenarios-civiles-armados",
+  "name": "Civiles Armados",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 20,
+  "att": [
+   1,
+   1
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   4
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 3,
+  "abilities": [],
+  "copies": 5,
+  "src": "s144:28"
+ },
+ {
+  "id": "cartagineses-falange-punica",
+  "name": "Falange Púnica",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 160,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   8
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "falange",
+   "lanceros",
+   "profesionales"
+  ],
+  "copies": 4,
+  "src": "s144:38"
+ },
+ {
+  "id": "cartagineses-batallon-sagrado",
+  "name": "Batallón Sagrado",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 130,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 9,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 2,
+  "src": "s144:42"
+ },
+ {
+  "id": "cartagineses-infantes-lusitanos",
+  "name": "Infantes Lusitanos",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 50,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 4,
+  "src": "s144:44"
+ },
+ {
+  "id": "cartagineses-lanceros-libios",
+  "name": "Lanceros Libios",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 40,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 2,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 5,
+  "src": "s144:48"
+ },
+ {
+  "id": "cartagineses-civiles-armados",
+  "name": "Civiles Armados",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 20,
+  "att": [
+   1,
+   1
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   4
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 3,
+  "abilities": [],
+  "copies": 3,
+  "src": "s144:53"
+ },
+ {
+  "id": "cartagineses-arqueros-punicos",
+  "name": "Arqueros Púnicos",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 140,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   8
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 3,
+  "src": "s144:56"
+ },
+ {
+  "id": "cartagineses-elefantes",
+  "name": "Elefantes",
+  "faction": "Cartagineses",
+  "edition": "ONUS! Pack",
+  "cost": 250,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   7,
+   8
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "jabalinas",
+   "profesionales",
+   "terror"
+  ],
+  "copies": 1,
+  "src": "s144:59"
+ },
+ {
+  "id": "partos-catafractos-a-camello",
+  "name": "Catafractos a Camello",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 200,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   8
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 4,
+  "abilities": [
+   "embestir",
+   "profesionales",
+   "romboidales",
+   "terror"
+  ],
+  "copies": 2,
+  "src": "s146:2"
+ },
+ {
+  "id": "partos-arqueros-en-camello",
+  "name": "Arqueros en Camello",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 150,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   5
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "maniobrables",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s146:8"
+ },
+ {
+  "id": "partos-hostigadores-a-caballo",
+  "name": "Hostigadores a Caballo",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 120,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "maniobrables"
+  ],
+  "copies": 2,
+  "src": "s146:19"
+ },
+ {
+  "id": "partos-lanceros-orientales",
+  "name": "Lanceros Orientales",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 25,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 2,
+  "abilities": [],
+  "copies": 5,
+  "src": "s146:21"
+ },
+ {
+  "id": "partos-arqueros-partos",
+  "name": "Arqueros Partos",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   7
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 4,
+  "src": "s146:28"
+ },
+ {
+  "id": "partos-sogdianos-montaneses",
+  "name": "Sogdianos Montañeses",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   2,
+   2
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "atletas",
+   "embestir",
+   "jabalinas",
+   "montaneses"
+  ],
+  "copies": 2,
+  "src": "s146:32"
+ },
+ {
+  "id": "partos-espadachines-partos",
+  "name": "Espadachines Partos",
+  "faction": "Partos",
+  "edition": "Traianus",
+  "cost": 40,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 7,
+  "move": 2,
+  "abilities": [],
+  "copies": 3,
+  "src": "s146:34"
+ },
+ {
+  "id": "romanos-caballeria-pretoriana",
+  "name": "Caballería Pretoriana",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 200,
+  "att": [
+   4,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   6
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "mortal",
+   "profesionales",
+   "punta"
+  ],
+  "copies": 2,
+  "src": "s146:37"
+ },
+ {
+  "id": "romanos-contarii",
+  "name": "Contarii",
+  "faction": "Romanos",
+  "edition": "Traianus",
+  "cost": 130,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "lanceros",
+   "punta"
+  ],
+  "copies": 3,
+  "src": "s146:54"
+ },
+ {
+  "id": "auxiliares-romanos-equites-sagittarii",
+  "name": "Equites Sagittarii",
+  "faction": "Auxiliares Romanos",
+  "edition": "Traianus",
+  "cost": 90,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   2,
+   7
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 5,
+  "move": 5,
+  "abilities": [
+   "maniobrables"
+  ],
+  "copies": 1,
+  "src": "s147:0"
+ },
+ {
+  "id": "mercenarios-palmirenos",
+  "name": "Palmirenos",
+  "faction": "Mercenarios",
+  "edition": "Ambas",
+  "cost": 210,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   5
+  ],
+  "def": [
+   7,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "maniobrables",
+   "precision"
+  ],
+  "copies": 2,
+  "src": "s147:27"
+ },
+ {
+  "id": "germanos-nobles-juramentados",
+  "name": "Nobles Juramentados",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   3,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   7
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "atletas",
+   "muro",
+   "profesionales"
+  ],
+  "copies": 2,
+  "src": "s147:34"
+ },
+ {
+  "id": "germanos-emboscadores-nocturnos",
+  "name": "Emboscadores Nocturnos",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 35,
+  "att": [
+   3,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "lanceros",
+   "montaraces",
+   "terror"
+  ],
+  "copies": 3,
+  "src": "s147:41"
+ },
+ {
+  "id": "germanos-jabalineros-germanos",
+  "name": "Jabalineros Germanos",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 50,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   2
+  ],
+  "def": [
+   5,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaraces"
+  ],
+  "copies": 4,
+  "src": "s147:53"
+ },
+ {
+  "id": "germanos-jinetes-germanos",
+  "name": "Jinetes Germanos",
+  "faction": "Germanos",
+  "edition": "Traianus",
+  "cost": 110,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "jabalinas"
+  ],
+  "copies": 1,
+  "src": "s147:59"
+ },
+ {
+  "id": "dacios-espadachines-acorazados-dacios",
+  "name": "Espadachines Acorazados Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 90,
+  "att": [
+   4,
+   3
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   5,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 2,
+  "abilities": [
+   "atletas",
+   "profesionales"
+  ],
+  "copies": 3,
+  "src": "s148:1"
+ },
+ {
+  "id": "dacios-lanceros-pesados-dacios",
+  "name": "Lanceros Pesados Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 60,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   6
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "falange",
+   "lanceros"
+  ],
+  "copies": 2,
+  "src": "s148:10"
+ },
+ {
+  "id": "dacios-campesinos-lanceros-dacios",
+  "name": "Campesinos Lanceros Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 35,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   4,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 5,
+  "src": "s148:12"
+ },
+ {
+  "id": "dacios-arqueros-dacios",
+  "name": "Arqueros Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 75,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   2,
+   8
+  ],
+  "def": [
+   5,
+   5
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 3,
+  "src": "s148:17"
+ },
+ {
+  "id": "dacios-jinetes-acorazados-dacios",
+  "name": "Jinetes Acorazados Dacios",
+  "faction": "Dacios",
+  "edition": "Traianus",
+  "cost": 125,
+  "att": [
+   3,
+   2
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 5,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaraces"
+  ],
+  "copies": 3,
+  "src": "s148:28"
+ },
+ {
+  "id": "sarmatas-catafractos-nobles",
+  "name": "Catafractos Nobles",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 250,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   7
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 5,
+  "abilities": [
+   "embestir",
+   "lanceros",
+   "profesionales",
+   "romboidales"
+  ],
+  "copies": 2,
+  "src": "s148:33"
+ },
+ {
+  "id": "sarmatas-jinetes-nobles-sarmatas",
+  "name": "Jinetes Nobles Sármatas",
+  "faction": "Sármatas",
+  "edition": "Traianus",
+  "cost": 160,
+  "att": [
+   4,
+   4
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 8,
+  "life": 7,
+  "move": 6,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "maniobrables"
+  ],
+  "copies": 4,
+  "src": "s148:44"
+ },
+ {
+  "id": "celtas-campesinos-en-armas",
+  "name": "Campesinos en Armas",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 30,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 6,
+  "life": 6,
+  "move": 3,
+  "abilities": [],
+  "copies": 5,
+  "src": "s149:9"
+ },
+ {
+  "id": "celtas-jabalineros-celtas",
+  "name": "Jabalineros Celtas",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   2,
+   3
+  ],
+  "rng": [
+   3,
+   3
+  ],
+  "def": [
+   6,
+   5
+  ],
+  "moral": 7,
+  "life": 6,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "jabalinas",
+   "montaraces"
+  ],
+  "copies": 4,
+  "src": "s149:14"
+ },
+ {
+  "id": "celtas-honderos-celtas",
+  "name": "Honderos Celtas",
+  "faction": "Celtas",
+  "edition": "Traianus",
+  "cost": 100,
+  "att": [
+   2,
+   2
+  ],
+  "rng": [
+   3,
+   4
+  ],
+  "def": [
+   6,
+   4
+  ],
+  "moral": 7,
+  "life": 7,
+  "move": 3,
+  "abilities": [
+   "hostigadores",
+   "montaraces"
+  ],
+  "copies": 4,
+  "src": "s149:18"
+ },
+ {
+  "id": "griegos-batallon-sagrado-de-tebas",
+  "name": "Batallón Sagrado de Tebas",
+  "faction": "Griegos",
+  "edition": "ONUS Commander (app comunitaria)",
+  "cost": 240,
+  "att": [
+   5,
+   5
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   7,
+   7
+  ],
+  "moral": 9,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "bravura",
+   "falange",
+   "impetuosas",
+   "profesionales",
+   "sarissas"
+  ],
+  "copies": 2,
+  "src": "onus-commander"
+ },
+ {
+  "id": "griegos-toracitas",
+  "name": "Toracitas",
+  "faction": "Griegos",
+  "edition": "ONUS Commander (app comunitaria)",
+  "cost": 160,
+  "att": [
+   5,
+   4
+  ],
+  "rng": [
+   0,
+   0
+  ],
+  "def": [
+   6,
+   8
+  ],
+  "moral": 8,
+  "life": 8,
+  "move": 2,
+  "abilities": [
+   "lanceros"
+  ],
+  "copies": 2,
+  "src": "onus-commander"
+ }
+]

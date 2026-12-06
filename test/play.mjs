@@ -1,0 +1,13 @@
+import fs from 'fs';
+import * as E from '../js/engine.js';
+import * as AI from '../js/ai.js';
+const raw = { units: JSON.parse(fs.readFileSync('data/units.json')), generals: JSON.parse(fs.readFileSync('data/generals.json')), actions: JSON.parse(fs.readFileSync('data/actions.json')) };
+const D = E.makeData(raw);
+const seed = Number(process.argv[2] || 1), pts = Number(process.argv[3] || 800);
+const tmp = { rng: seed };
+const mk = (fac, g) => ({ faction: fac, gen: g, units: E.autoArmy(D, tmp, fac, pts, g) });
+const t0 = Date.now();
+let err = null;
+const s = AI.playGame(D, { points: pts, seed, players: [mk('Romanos', 'traianus'), mk('Dacios', 'decebalus')] }, ['medium', 'medium'], [AI.DEFAULT_W, AI.DEFAULT_W], 30, (e, a, s) => { if (!err) { err = e; console.log('ERR', e.message, JSON.stringify(a), s.phase, s.active); console.log(e.stack.split('\n').slice(0,4).join('\n')); } });
+console.log('turn', s.turn, 'over', s.over, 'ms', Date.now() - t0, 'units alive', [0,1].map(o=>s.units.filter(u=>u.owner===o&&u.st!=='dead').length), 'log', s.log.length);
+console.log(s.log.slice(-12).map(l=>l.msg).join('\n'));

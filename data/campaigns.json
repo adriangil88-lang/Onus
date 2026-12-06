@@ -1,0 +1,2765 @@
+[
+ {
+  "id": "primera",
+  "name": "Primera Guerra Púnica (oficial)",
+  "desc": "Los llanos del Bagradas y el monte Ercte.",
+  "hero": [
+   "Romanos",
+   "Cartagineses"
+  ],
+  "battles": [
+   "bagradas",
+   "ercte"
+  ],
+  "legacy": true
+ },
+ {
+  "id": "dacia",
+  "name": "Las guerras dacias (extra)",
+  "desc": "Trajano contra Decébalo: la batalla de Tapae y el asedio de la capital.",
+  "hero": [
+   "Romanos",
+   "Auxiliares Romanos"
+  ],
+  "battles": [
+   "tapae",
+   "sarmizegetusa"
+  ],
+  "legacy": true
+ },
+ {
+  "id": "oriente",
+  "name": "Roma en Oriente (extra)",
+  "desc": "Desde el desastre de Carras hasta las campañas de Trajano y las guerras sármatas.",
+  "hero": [
+   "Romanos"
+  ],
+  "battles": [
+   "carras",
+   "partos_trajano",
+   "sarmatas"
+  ],
+  "legacy": true
+ },
+ {
+  "id": "fronteras",
+  "name": "Las fronteras del Imperio (extra)",
+  "desc": "Teutoburgo, Watling Street, Mons Graupius y Betar contra germanos, celtas y rebeldes.",
+  "hero": [
+   "Romanos"
+  ],
+  "battles": [
+   "teutoburgo",
+   "watling",
+   "graupio",
+   "betar"
+  ],
+  "legacy": true
+ },
+ {
+  "id": "punica",
+  "name": "II Guerra Púnica (oficial)",
+  "desc": "Tesino, Trebia, Trasimeno, Cannas y Zama. Ejército secreto de 4000 pts por bando; las bajas, los ascensos y los héroes se arrastran de batalla en batalla.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Cartago",
+    "faction": "Cartagineses",
+    "factions": [
+     "Cartagineses",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Roma",
+    "faction": "Romanos",
+    "factions": [
+     "Romanos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   4000,
+   4000
+  ],
+  "battles": [
+   {
+    "id": "tesino",
+    "name": "Tesino (218 a.C.)",
+    "desc": "Escaramuza de caballerías junto al Tesino. Cada bando en un extremo; se puede elegir una batalla de 500 a 1000 puntos (1000 recomendado).",
+    "gens": [
+     "anibal",
+     "escipion"
+    ],
+    "gname": [
+     "Aníbal",
+     "P. C. Escipión"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "ra": {
+     "onlyKinds": [
+      "mont"
+     ],
+     "noEle": true
+    },
+    "rb": {
+     "only": [
+      "velites",
+      "hastati",
+      "equites"
+     ],
+     "noMerc": true,
+     "cavPts": 0.5
+    },
+    "choose": [
+     500,
+     1000
+    ],
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Cartago: todas las unidades deben ser caballería, incluida la númida. Roma: solo Velites, Hastati y caballería (máx. 50 % en puntos), sin mercenarios. Chequeo de liderazgo cada turno con 50 % de bajas y huidas."
+   },
+   {
+    "id": "trebia",
+    "name": "Trebia (218 a.C.)",
+    "desc": "Aníbal contra el general romano. Empieza el romano.",
+    "gens": [
+     "anibal",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Aníbal",
+     "Anónimo"
+    ],
+    "lims": [
+     1000,
+     1100
+    ],
+    "ra": {
+     "cav": 0.5
+    },
+    "rb": {
+     "noMerc": true,
+     "cav": 0.3333333333333333
+    },
+    "first": 1,
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "events": [
+     {
+      "side": 0,
+      "t": "reserve",
+      "n": 2,
+      "noEle": true,
+      "from": 2,
+      "minDist": 4,
+      "at": "any",
+      "label": "Emboscada cartaginesa"
+     }
+    ],
+    "notes": "Cartago: hasta la mitad de unidades de elefantes y caballería; el resto las que desee, incluidos mercenarios. Desde su turno 2 y antes de mover, 2 unidades (no elefantes) se colocan ocultas a más de 4 UD del enemigo más cercano (automático)."
+   },
+   {
+    "id": "trasimeno",
+    "name": "Trasimeno (217 a.C.)",
+    "desc": "Emboscada de Aníbal junto al lago. Los cartagineses mueven primero.",
+    "gens": [
+     "anibal",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Aníbal",
+     "Anónimo"
+    ],
+    "lims": [
+     1000,
+     1200
+    ],
+    "ra": {
+     "noEle": true
+    },
+    "rb": {
+     "noMerc": true
+    },
+    "first": 0,
+    "deploySeq": 1,
+    "march": 1,
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Roma despliega primero y boca abajo en columna de marcha pegada a su lado derecho con 10 cm (2 UD) de margen y el lago más allá (automático); Cartago despliega después en su extremo y en su flanco derecho a ≥4 UD (20 cm) de todo el recorrido de marcha romano. Roma también gana si atraviesa las líneas y escapa por su lado con más del 50 % de sus unidades."
+   },
+   {
+    "id": "cannas",
+    "name": "Cannas (216 a.C.)",
+    "desc": "La gran batalla de envolvimiento. Se recomienda el máximo de puntos posible.",
+    "gens": [
+     "anibal",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Aníbal",
+     "Anónimo"
+    ],
+    "lims": [
+     1800,
+     1800
+    ],
+    "ra": {
+     "cav": 0.25,
+     "noEle": true
+    },
+    "rb": {
+     "cav": 0.2,
+     "noMerc": true
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Cartago: una cuarta parte de caballería como máximo, sin elefantes, con mercenarios. Roma: una quinta parte de caballería, sin mercenarios. Con 2 jugadores por bando, el segundo usa a Sine nomine."
+   },
+   {
+    "id": "zama",
+    "name": "Zama (202 a.C.)",
+    "desc": "Escipión contra Aníbal en África.",
+    "gens": [
+     "anibal",
+     "escipion"
+    ],
+    "gname": [
+     "Aníbal",
+     "Escipión"
+    ],
+    "lims": [
+     1800,
+     1800
+    ],
+    "ra": {
+     "minEle": 2,
+     "maxShootN": 1,
+     "cavFrac": 0.15
+    },
+    "rb": {
+     "only": [
+      "triarii",
+      "hastati",
+      "principes",
+      "equites",
+      "sagittarii",
+      "numida"
+     ],
+     "mercOnly": [
+      "numida"
+     ],
+     "maxShootN": 1,
+     "minShare": {
+      "ids": [
+       "triarii",
+       "hastati",
+       "principes"
+      ],
+      "f": 0.6666666666666666
+     }
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Cartago: como mucho 1 unidad de arqueros u honderos, al menos 2 de elefantes y aproximadamente una décima parte de caballería; el resto infantería de las facciones indicadas. Roma: al menos dos tercios de Triarii, Hastati y Príncipes; el resto caballería y 1 unidad de arqueros; sin mercenarios salvo caballería númida."
+   }
+  ],
+  "note": "El libro no indica puntos de reemplazo en esta campaña: no hay reposición entre batallas."
+ },
+ {
+  "id": "hispania",
+  "name": "Hispania — II Guerra Púnica (oficial)",
+  "desc": "Sagunto, Cissa, Dertosa, Betis, Cartago Nova, Baécula, Ilipa y Guadalquivir. Escalera de ventaja Cartago/Roma. 2000 pts por bando.",
+  "official": true,
+  "mode": "ladder",
+  "sides": [
+   {
+    "name": "Cartago",
+    "faction": "Cartagineses",
+    "factions": [
+     "Cartagineses",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Roma",
+    "faction": "Romanos",
+    "factions": [
+     "Romanos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   2000,
+   2000
+  ],
+  "battles": [
+   {
+    "id": "sagunto",
+    "name": "Sagunto (218 a.C.)",
+    "desc": "Aníbal asedia la ciudad aliada de Roma. Cartago ataca con tropas a pie y armas de asedio.",
+    "gens": [
+     "anibal",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Aníbal",
+     "Sine nomine"
+    ],
+    "lims": [
+     1000,
+     600
+    ],
+    "ra": {
+     "onlyKinds": [
+      "inf",
+      "shoot"
+     ],
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "mercOnly": [
+      "iberos",
+      "celtiberos",
+      "caballeria-hispana",
+      "civiles-armados"
+     ],
+     "maxOwn": 2,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     400,
+     450
+    ],
+    "dismWall": true,
+    "repl": [
+     [
+      150,
+      300
+     ],
+     [
+      150,
+      300
+     ]
+    ],
+    "fort": {
+     "mat": "piedra",
+     "siege": true,
+     "rams": 2,
+     "box": {
+      "cols": 5,
+      "rows": 3,
+      "y": 1.0
+     }
+    },
+    "fortFree": true,
+    "first": 0,
+    "notes": "Ciudad de piedra de 5 x 3 secciones con 4 torres. Cartago: 1000 pts sin contar al General. La caballería hispana puede ocupar los muros y queda descabalgada (mov. 3, esquiva 4: automático)."
+   },
+   {
+    "id": "cissa",
+    "name": "Cissa (218 a.C.)",
+    "desc": "Primera batalla romana en Hispania: Cneo Escipión derrota a Hanón.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Hanón",
+     "Cneo"
+    ],
+    "lims": [
+     600,
+     1000
+    ],
+    "first": 0,
+    "deckEnd": {
+     "n": 1,
+     "side": 0
+    },
+    "ra": {
+     "maxCav": 1,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "maxCav": 2,
+     "propMerc": true,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     450,
+     400
+    ],
+    "deploySeq": 1,
+    "repl": [
+     [
+      150,
+      300
+     ],
+     [
+      150,
+      300
+     ]
+    ],
+    "col": {
+     "R": {
+      "lim": [
+       0,
+       200
+      ],
+      "cv": [
+       50,
+       0
+      ]
+     }
+    },
+    "notes": "Cartago empieza y despliega después de ver el despliegue boca arriba del romano (a mano). Termina al acabarse un mazo completo. Roma: misma cantidad de unidades romanas y mercenarias."
+   },
+   {
+    "id": "dertosa",
+    "name": "Dertosa (215 a.C.)",
+    "desc": "Asdrúbal Barca contra los Escipiones junto al Ebro.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Asdrúbal",
+     "Publio"
+    ],
+    "lims": [
+     1200,
+     1300
+    ],
+    "ra": {
+     "minEle": 1,
+     "maxEle": 1,
+     "cav": 0.5,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "mercOnly": [
+      "iberos",
+      "celtiberos",
+      "baleares",
+      "caballeria-hispana"
+     ],
+     "maxMerc": 2,
+     "maxCav": 2,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     600,
+     650
+    ],
+    "repl": [
+     [
+      250,
+      300
+     ],
+     [
+      250,
+      300
+     ]
+    ],
+    "col": {
+     "L": {
+      "lim": [
+       200,
+       0
+      ],
+      "cv": [
+       0,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "betis",
+    "name": "Betis Superior (211 a.C.)",
+    "desc": "Castulo e Ilorca: Cartago destruye a los dos Escipiones.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Asdrúbal y Magón",
+     "Publio y Cneo"
+    ],
+    "lims": [
+     1600,
+     1800
+    ],
+    "ra": {
+     "maxMerc": 6,
+     "maxCav": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "mercOnly": [
+      "celtiberos"
+     ],
+     "minMerc": 3,
+     "maxCav": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     800,
+     900
+    ],
+    "repl": [
+     [
+      300,
+      400
+     ],
+     [
+      500,
+      600
+     ]
+    ],
+    "col": {
+     "L": {
+      "lim": [
+       200,
+       0
+      ],
+      "cv": [
+       0,
+       100
+      ]
+     }
+    }
+   },
+   {
+    "id": "cartagena",
+    "name": "Cartago Nova (209 a.C.)",
+    "desc": "Escipión toma la capital cartaginesa de Hispania. Roma empieza el turno; Cartago despliega primero. Los refuerzos llegan si se agota dos veces el mazo.",
+    "gens": [
+     "sine-nomine",
+     "escipion"
+    ],
+    "gname": [
+     "Magón Barca",
+     "Escipión"
+    ],
+    "lims": [
+     600,
+     1000
+    ],
+    "ra": {
+     "minUnits": {
+      "civiles-armados": 3
+     },
+     "maxUnits": {
+      "balistas": 1,
+      "onagro": 1
+     },
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "maxCav": 0,
+     "maxUnits": {
+      "balistas": 1,
+      "onagro": 0
+     },
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "unitZone": {
+     "1": {
+      "balistas": 1
+     }
+    },
+    "auto": [
+     0.75,
+     null
+    ],
+    "lead": [
+     null,
+     0.5
+    ],
+    "deckEnd": {
+     "n": 2,
+     "side": 0
+    },
+    "events": [
+     {
+      "side": 1,
+      "t": "reserve",
+      "n": 4,
+      "from": 2,
+      "label": "Refuerzos romanos",
+      "groups": [
+       {
+        "n": 2,
+        "dice": 2,
+        "min": 9,
+        "at": "wallN",
+        "name": "el lago (muralla norte)"
+       },
+       {
+        "n": 2,
+        "dice": 2,
+        "min": 10,
+        "at": "wallS",
+        "name": "el mar (muralla sur)"
+       }
+      ]
+     }
+    ],
+    "dism": {
+     "0": true
+    },
+    "lakes": [
+     {
+      "x": 0,
+      "y": 0,
+      "w": 14,
+      "h": 4.5
+     },
+     {
+      "x": 0,
+      "y": 13.5,
+      "w": 14,
+      "h": 4.5
+     }
+    ],
+    "zones": {
+     "1": [
+      {
+       "x0": 0,
+       "x1": 4.0,
+       "y0": 4.5,
+       "y1": 13.5
+      },
+      {
+       "x0": 10.0,
+       "x1": 14,
+       "y0": 4.5,
+       "y1": 13.5
+      }
+     ]
+    },
+    "repl": [
+     [
+      300,
+      500
+     ],
+     [
+      400,
+      400
+     ]
+    ],
+    "fort": {
+     "mat": "piedra",
+     "siege": true,
+     "rams": 2,
+     "box": {
+      "cols": 3,
+      "rows": 4,
+      "y": 5.0,
+      "gate": null,
+      "right": [
+       "wall",
+       "gate"
+      ],
+      "atkAround": true
+     }
+    },
+    "fortFree": true,
+    "first": 0,
+    "order": [
+     1,
+     0
+    ],
+    "deploySeq": 0,
+    "col": {
+     "L": {
+      "lim": [
+       300,
+       0
+      ]
+     },
+     "R": {
+      "lim": [
+       0,
+       200
+      ]
+     }
+    },
+    "notes": "Cartago: 600 pts (900 con ventaja), al menos 3 Civiles Armados; puede usar 1 Onagro y 1 Balista. Roma: sin caballería, solo 1 Balista (zona este), puede gastar en Torres de Asedio y Arietes; Roma despliega al este y al oeste de la fortaleza (lago al norte y mar al sur, intransitables); 4 unidades quedan en 2 grupos de 2: desde su 2.º turno tira 2d6, con más de 8 el primer grupo aparece en la muralla norte y empieza a escalar; después, con 10 o más, el segundo en la muralla sur (automático; la Balista romana se despliega en la zona este). La caballería cartaginesa va descabalgada (mov. 3, esquiva 4: automático). Cartago se rinde automáticamente con el 75 % de pérdidas."
+   },
+   {
+    "id": "baecula",
+    "name": "Baécula (208 a.C.)",
+    "desc": "Escipión ataca por sorpresa a Asdrúbal Barca.",
+    "gens": [
+     "sine-nomine",
+     "escipion"
+    ],
+    "gname": [
+     "Asdrúbal Barca",
+     "Escipión"
+    ],
+    "lims": [
+     1000,
+     1500
+    ],
+    "ra": {
+     "maxMerc": 4,
+     "maxCav": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "maxMerc": 4,
+     "maxCav": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     600,
+     600
+    ],
+    "placeTerrain": [
+     {
+      "side": 0,
+      "kinds": [
+       "hill"
+      ],
+      "n": 5,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Cartago coloca las colinas que desee en su zona"
+     },
+     {
+      "side": 0,
+      "kinds": [
+       "atalaya"
+      ],
+      "n": 1,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Cartago puede colocar una atalaya en su zona"
+     }
+    ],
+    "deploySeq": 0,
+    "zones": {
+     "0": [
+      {
+       "y0": 7.5,
+       "y1": 10.5
+      }
+     ],
+     "1": [
+      {
+       "y0": 2,
+       "y1": 3.5
+      },
+      {
+       "y0": 14.5,
+       "y1": 16
+      }
+     ]
+    },
+    "notes": "Cartago despliega en la zona central (15 cm = 3 UD de fondo); Cartago coloca las colinas que desee y una atalaya en su zona; Roma, a ambos lados del despliegue enemigo a un mínimo de 20 cm (4 UD) (automático). Cartago puede huir por cualquier lado.",
+    "repl": [
+     [
+      100,
+      400
+     ],
+     [
+      200,
+      300
+     ]
+    ],
+    "onlyCols": [
+     "C",
+     "R"
+    ],
+    "endCol": {
+     "L": {
+      "winner": 0,
+      "why": "Fin de la campaña: Victoria Decisiva de Cartago"
+     }
+    }
+   },
+   {
+    "id": "ilipa",
+    "name": "Ilipa (206 a.C.)",
+    "desc": "Escipión destruye el último gran ejército cartaginés en Hispania.",
+    "gens": [
+     "sine-nomine",
+     "escipion"
+    ],
+    "gname": [
+     "Asdrúbal Giscón",
+     "Escipión"
+    ],
+    "lims": [
+     1500,
+     1000
+    ],
+    "ra": {
+     "minEle": 1,
+     "maxEle": 1,
+     "maxCav": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "mercOnly": [
+      "iberos",
+      "celtiberos"
+     ],
+     "minMerc": 2,
+     "maxCav": 3,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     0.5,
+     600
+    ],
+    "repl": [
+     [
+      100,
+      400
+     ],
+     [
+      200,
+      300
+     ]
+    ],
+    "col": {
+     "L": {
+      "lim": [
+       200,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "id": "guadalquivir",
+    "name": "Guadalquivir (206 a.C.)",
+    "desc": "Última batalla: Hanón contra Lucio Marcio Séptimo.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Hanón",
+     "Lucio Marcio S."
+    ],
+    "lims": [
+     500,
+     500
+    ],
+    "ra": {
+     "mercOnly": [
+      "celtiberos"
+     ],
+     "maxMerc": 4,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "rb": {
+     "maxCav": 1,
+     "ban": [
+      "mercenarios-infanteria-gala"
+     ]
+    },
+    "lead": [
+     400,
+     400
+    ],
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "onlyCols": [
+     "L",
+     "C"
+    ],
+    "endCol": {
+     "R": {
+      "winner": 1,
+      "why": "Fin de la campaña: Victoria Decisiva de Roma"
+     }
+    },
+    "col": {
+     "L": {
+      "lim": [
+       200,
+       0
+      ],
+      "cv": [
+       0,
+       150
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "medicas",
+  "name": "Guerras Médicas (oficial)",
+  "desc": "Eretria, Maratón, Termópilas, Mícala y Platea (dos escenarios). Grecia 1800 pts, Persia 2500. Ganar Maratón y Platea = victoria decisiva.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Persia",
+    "faction": "Persas",
+    "factions": [
+     "Persas",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Grecia",
+    "faction": "Atenienses",
+    "factions": [
+     "Atenienses",
+     "Espartanos",
+     "Griegos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   2500,
+   1800
+  ],
+  "battles": [
+   {
+    "id": "eretria",
+    "name": "Sitio de Eretria (490 a.C.)",
+    "desc": "Persia asedia la ciudad de piedra; Eretria solo lucha con sus muros. Se juega hasta que se acabe una vez el mazo.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Artafernes",
+     "Desconocido"
+    ],
+    "lims": [
+     1200,
+     400
+    ],
+    "ra": {
+     "onlyKinds": [
+      "inf",
+      "shoot",
+      "mount"
+     ]
+    },
+    "rb": {
+     "onlyKinds": [
+      "shoot"
+     ],
+     "only": [
+      "atenienses",
+      "civiles-armados",
+      "griegos"
+     ]
+    },
+    "order": [
+     0,
+     1
+    ],
+    "lead": [
+     99999,
+     99999
+    ],
+    "auto": [
+     500,
+     null
+    ],
+    "deckEnd": {
+     "n": 1,
+     "side": 1
+    },
+    "fort": {
+     "mat": "piedra",
+     "segs": 5,
+     "towers": 2,
+     "siege": true,
+     "rams": 2
+    },
+    "fortFree": true,
+    "first": 0,
+    "repl": [
+     [
+      0,
+      150
+     ],
+     [
+      100,
+      200
+     ]
+    ],
+    "notes": "Persia: máx. 2 balistas y 2 onagros (arietes y torres suman sus puntos). Las tropas de Eretria no salen de los muros. Eretria gana si causa 500 pts de bajas, mata al General o aguanta."
+   },
+   {
+    "id": "maraton",
+    "name": "Maratón (490 a.C.)",
+    "desc": "Atenas aplasta a la infantería persa (fin de la Primera Guerra Médica).",
+    "gens": [
+     "sine-nomine",
+     "temistocles"
+    ],
+    "gname": [
+     "Artafernes",
+     "Temístocles"
+    ],
+    "lims": [
+     1200,
+     400
+    ],
+    "ra": {
+     "noEle": true,
+     "maxCav": 1
+    },
+    "rb": {
+     "only": [
+      "atenienses"
+     ],
+     "onlyKinds": [
+      "inf",
+      "shoot"
+     ]
+    },
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      450
+     ]
+    ],
+    "first": 1,
+    "events": [
+     {
+      "side": 1,
+      "t": "spawn",
+      "once": true,
+      "from": 2,
+      "dice": 1,
+      "min": 6,
+      "card": "espartanos-hoplitas-espartanos",
+      "at": "zone",
+      "label": "Llegada espartana"
+     }
+    ],
+    "notes": "Si Grecia ganó Eretria, 2 hoplitas veteranos (a mano). Desde el 2.º turno de Atenas, 1d6: con 6 aparece 1 hoplita espartano (automático, una sola vez)."
+   },
+   {
+    "id": "termopilas",
+    "name": "Termópilas (480 a.C.)",
+    "desc": "Leónidas bloquea el paso. Campo de 4 UD de ancho y 10 de fondo.",
+    "gens": [
+     "jerjes",
+     "leonidas"
+    ],
+    "gname": [
+     "Jerjes",
+     "Leónidas"
+    ],
+    "lims": [
+     2000,
+     700
+    ],
+    "rb": {
+     "only": [
+      "espartanos"
+     ],
+     "onlyKinds": [
+      "inf"
+     ]
+    },
+    "lead": [
+     null,
+     99999
+    ],
+    "deckEnd": {
+     "n": 2,
+     "side": 1
+    },
+    "repl": [
+     [
+      0,
+      100
+     ],
+     [
+      100,
+      300
+     ]
+    ],
+    "notes": "Sin embestir; las tropas griegas no huyen (pero pueden romperse); Persia gana eliminando a todos los griegos. Si Grecia ganó antes, Leónidas +1 liderazgo; si Persia ganó antes, sin chequeos persas (a mano)."
+   },
+   {
+    "id": "micala",
+    "name": "Mícala (479 a.C.)",
+    "desc": "La alianza helena derrota a los persas en Anatolia. Grecia empieza; zona entre despliegues de solo 4 UD.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Artaíntes",
+     "Leotíquidas II"
+    ],
+    "lims": [
+     1000,
+     700
+    ],
+    "ra": {
+     "maxCav": 1
+    },
+    "rb": {
+     "onlyKinds": [
+      "inf",
+      "shoot"
+     ],
+     "only": [
+      "atenienses",
+      "espartanos",
+      "griegos"
+     ]
+    },
+    "lead": [
+     300,
+     null
+    ],
+    "first": 1,
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "notes": "Persia aplica -1 a todos sus chequeos de moral (a mano). Grecia: al menos 50 % de hoplitas."
+   },
+   {
+    "id": "platea1",
+    "name": "Platea (479 a.C.) — campo abierto",
+    "desc": "Escenario 1: Mardonio sale de su fortaleza con 800 puntos; los otros 400 quedan dentro. 15 PV a quien venza en los dos escenarios.",
+    "gens": [
+     "mardonio",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Mardonio",
+     "Pausanias"
+    ],
+    "lims": [
+     800,
+     800
+    ],
+    "ra": {
+     "maxCav": 1
+    },
+    "rb": {
+     "only": [
+      "espartanos",
+      "atenienses",
+      "griegos"
+     ]
+    },
+    "lead": [
+     400,
+     500
+    ],
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "vpDefer": "platea1",
+    "refugeTo": "platea2",
+    "refugeSide": 0,
+    "notes": "Pausanias: Sine nomine con liderazgo 7 (a mano). Los persas que huyan se refugian en la fortaleza (pasan al escenario 2)."
+   },
+   {
+    "id": "platea2",
+    "name": "Platea (479 a.C.) — asalto a la fortaleza",
+    "desc": "Escenario 2: los griegos asaltan la fortaleza de madera. Los persas no tienen General.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Sin general",
+     "Pausanias"
+    ],
+    "lims": [
+     400,
+     800
+    ],
+    "order": [
+     1,
+     0
+    ],
+    "lead": [
+     99999,
+     400
+    ],
+    "ra": {
+     "noEle": true
+    },
+    "rb": {
+     "only": [
+      "espartanos",
+      "atenienses",
+      "griegos"
+     ]
+    },
+    "fort": {
+     "mat": "madera",
+     "segs": 5,
+     "towers": 2,
+     "siege": false,
+     "rams": 0
+    },
+    "fortFree": true,
+    "first": 0,
+    "vpPair": "platea1",
+    "fresh": [
+     400,
+     null
+    ],
+    "refugeFrom": "platea1",
+    "refugeSide": 0,
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Persia suma los 400 puntos de dentro más las unidades que huyeron en el escenario 1 (automático). Quien gane ambos escenarios obtiene 15 PV; si no, Persia 7 PV y Grecia 0."
+   }
+  ],
+  "essential": [
+   "maraton",
+   "platea2"
+  ]
+ },
+ {
+  "id": "griegas",
+  "name": "Guerras Griegas (oficial)",
+  "desc": "De Esfacteria a Mantinea (425-362 a.C.). Atenas/Tebas contra Esparta, 2000 pts. Sin puntos de victoria: gana quien venza la última batalla.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Atenas/Tebas",
+    "faction": "Atenienses",
+    "factions": [
+     "Atenienses",
+     "Griegos",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Esparta",
+    "faction": "Espartanos",
+    "factions": [
+     "Espartanos",
+     "Griegos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   2000,
+   2000
+  ],
+  "battles": [
+   {
+    "id": "esfacteria",
+    "name": "Esfacteria (425 a.C.)",
+    "desc": "Atenas: infantería ligera contra los hoplitas espartanos aislados. Esparta nunca hace chequeos de liderazgo.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Cleón",
+     "Epitadas"
+    ],
+    "lims": [
+     800,
+     450
+    ],
+    "ra": {
+     "only": [
+      "auxiliares",
+      "arqueros-escitas",
+      "peltastas",
+      "peripolos"
+     ]
+    },
+    "rb": {
+     "only": [
+      "hoplitas-espartanos",
+      "infantes-ilotas"
+     ],
+     "maxOwn": 3
+    },
+    "lead": [
+     null,
+     99999
+    ],
+    "auto": [
+     400,
+     null
+    ],
+    "first": 0,
+    "placeTerrain": [
+     {
+      "side": 1,
+      "kinds": [
+       "forest",
+       "hill"
+      ],
+      "n": 6,
+      "upTo": true,
+      "reg": "any",
+      "label": "Esparta coloca hasta 6 bosques/colinas"
+     },
+     {
+      "side": 1,
+      "kinds": [
+       "zanja",
+       "barricada"
+      ],
+      "n": 6,
+      "upTo": true,
+      "reg": "any",
+      "label": "Esparta coloca zanjas y barricadas (las que desee)"
+     }
+    ],
+    "repl": [
+     [
+      150,
+      150
+     ],
+     [
+      200,
+      200
+     ]
+    ],
+    "next": [
+     1,
+     2
+    ],
+    "notes": "Esparta: 2 hoplitas y 1 ilotas infantes; sus hoplitas deben morir en batalla. Esparta coloca hasta 6 elementos de terreno (colinas y bosques) y las zanjas/barricadas que desee; Atenas despliega primero mostrando tropas y General. Atenas gana destruyendo a Esparta o si los espartanos huyen. El vencedor puede ascender 2 unidades."
+   },
+   {
+    "id": "delio",
+    "name": "Delio (424 a.C.)",
+    "desc": "Atenienses contra tebanos y beocios. Torrentes helados en las alas (frente máx. 70 cm) y una atalaya que Atenas debe mantener ocupada.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Hipócrates",
+     "Pagondas"
+    ],
+    "lims": [
+     1000,
+     1300
+    ],
+    "ra": {
+     "only": [
+      "atenienses"
+     ]
+    },
+    "rb": {
+     "ban": [
+      "batallon-sagrado"
+     ]
+    },
+    "lead": [
+     null,
+     null
+    ],
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "next": [
+     2,
+     2
+    ],
+    "notes": "Atenas: al menos 1/5 de caballería y 2 unidades de hoplitas; Hipócrates liderazgo 7. Comienzo aleatorio."
+   },
+   {
+    "id": "mantinea418",
+    "name": "Mantinea (418 a.C.)",
+    "desc": "Esparta y aliados contra Atenas y Argos.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Desconocido",
+     "Agis II"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "ra": {
+     "only": [
+      "atenienses",
+      "peripolos"
+     ]
+    },
+    "placeTerrain": [
+     {
+      "dice": true,
+      "label": "Terreno aleatorio (campaña griega)"
+     }
+    ],
+    "first": 0,
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "next": [
+     3,
+     3
+    ]
+   },
+   {
+    "id": "nemea",
+    "name": "Nemea (394 a.C.)",
+    "desc": "Esparta contra la alianza de Atenas, Argos, Corinto y Tebas en un río seco.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Aristodemo",
+     "Trasíbulo"
+    ],
+    "lims": [
+     1200,
+     1000
+    ],
+    "ra": {
+     "maxOwn": 99
+    },
+    "rb": {
+     "maxCav": 2,
+     "only": [
+      "espartanos"
+     ]
+    },
+    "placeTerrain": [
+     {
+      "side": 1,
+      "kinds": [
+       "forest"
+      ],
+      "n": 2,
+      "reg": "zone",
+      "label": "Esparta coloca 2 bosques en su zona"
+     }
+    ],
+    "first": 1,
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "replDyn": 1,
+    "next": [
+     5,
+     4
+    ],
+    "notes": "Atenas: unidades atenienses (menos de 400 pts) y mercenarios griegos. Si Esparta vence, la siguiente es Coronea; si no, Leuctra. Esparta vencedora: tantos puntos de reemplazo como bajas haya infligido (la mitad por las que huían). 2 unidades espartanas extra ascienden (a mano)."
+   },
+   {
+    "id": "coronea",
+    "name": "Coronea (394 a.C.)",
+    "desc": "Agesilao contra la liga aliada junto al monte Helicón.",
+    "gens": [
+     "sine-nomine",
+     "agesilao-ii"
+    ],
+    "gname": [
+     "Sine nomine",
+     "Agesilao II"
+    ],
+    "lims": [
+     1000,
+     850
+    ],
+    "ra": {},
+    "rb": {
+     "only": [
+      "espartanos"
+     ],
+     "ban": [
+      "mercenarios"
+     ]
+    },
+    "placeTerrain": [
+     {
+      "dice": true,
+      "label": "Terreno aleatorio (campaña griega)"
+     }
+    ],
+    "first": 1,
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "next": [
+     5,
+     5
+    ],
+    "notes": "Esparta: 850 pts sin contar al General."
+   },
+   {
+    "id": "leuctra",
+    "name": "Leuctra (371 a.C.)",
+    "desc": "Epaminondas revoluciona la táctica con su flanco izquierdo profundo.",
+    "gens": [
+     "epaminondas",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Epaminondas",
+     "Cleómbroto I"
+    ],
+    "lims": [
+     800,
+     1000
+    ],
+    "rb": {
+     "only": [
+      "espartanos"
+     ]
+    },
+    "placeTerrain": [
+     {
+      "dice": true,
+      "label": "Terreno aleatorio (campaña griega)"
+     }
+    ],
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "next": [
+     6,
+     6
+    ],
+    "events": [
+     {
+      "side": 0,
+      "t": "late",
+      "from": 4,
+      "label": "Segundo despliegue tebano"
+     },
+     {
+      "side": 1,
+      "t": "late",
+      "from": 4,
+      "label": "Segundo despliegue espartano"
+     }
+    ],
+    "notes": "Dos despliegues: caballería e hostigadores primero y el resto al final del 3.er turno de cada bando (automático, zona propia)."
+   },
+   {
+    "id": "mantinea362",
+    "name": "Mantinea (362 a.C.)",
+    "desc": "La última batalla: quien venza gana la campaña. Si muere Epaminondas, los espartanos pueden decidir que haya empate.",
+    "gens": [
+     "epaminondas",
+     "agesilao-ii"
+    ],
+    "gname": [
+     "Epaminondas",
+     "Agesilao II"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "ra": {
+     "minUnits": {
+      "batallon-sagrado-de-tebas": 2
+     }
+    },
+    "rb": {
+     "only": [
+      "espartanos"
+     ]
+    },
+    "placeTerrain": [
+     {
+      "dice": true,
+      "label": "Terreno aleatorio (campaña griega)"
+     }
+    ],
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "next": [
+     -1,
+     -1
+    ],
+    "notes": "Tebas debe usar 2 unidades de Batallón Sagrado de Tebas (carta con datos de ONUS Commander; el mod de Steam no la incluye)."
+   }
+  ],
+  "winLast": true
+ },
+ {
+  "id": "macedonia",
+  "name": "El auge de Macedonia (oficial)",
+  "desc": "Erigón, Queronea, Gránico, Issos, Gaugamela e Hidaspes. 4000 pts por bando.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Macedonia",
+    "faction": "Macedonios",
+    "factions": [
+     "Macedonios",
+     "Atenienses",
+     "Espartanos",
+     "Griegos",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Adversarios",
+    "faction": "Persas",
+    "factions": [
+     "Persas",
+     "Atenienses",
+     "Espartanos",
+     "Griegos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   4000,
+   4000
+  ],
+  "battles": [
+   {
+    "id": "erigon",
+    "name": "Valle de Erigón (358 a.C.)",
+    "desc": "Filipo II estrena la falange macedonia contra el rey ilirio Bardilis.",
+    "gens": [
+     "filipo-ii",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo II",
+     "Bardilis"
+    ],
+    "lims": [
+     1200,
+     1500
+    ],
+    "ra": {
+     "ban": [
+      "prodromoi"
+     ],
+     "cav": 0.2
+    },
+    "rb": {
+     "only": [
+      "atenienses",
+      "mercenarios"
+     ],
+     "cav": 0.2
+    },
+    "hist": [
+     "erigon"
+    ],
+    "lead": [
+     600,
+     600
+    ],
+    "repl": [
+     [
+      200,
+      400
+     ],
+     [
+      200,
+      400
+     ]
+    ],
+    "notes": "Muerte de Filipo = derrota. Si Iliria causa 50 % de bajas o hace huir a Macedonia, los espartanos podrán reclutarse en Queronea (a mano)."
+   },
+   {
+    "id": "queronea",
+    "name": "Queronea (338 a.C.)",
+    "desc": "Filipo y Alejandro contra la liga de Atenas y Tebas. El río Cefiso es impasable.",
+    "gens": [
+     "filipo-ii",
+     "demostenes"
+    ],
+    "gname": [
+     "Filipo II",
+     "Demóstenes"
+    ],
+    "lims": [
+     2000,
+     2200
+    ],
+    "ra": {
+     "ban": [
+      "prodromoi"
+     ]
+    },
+    "rb": {
+     "maxCav": 0,
+     "ban": [
+      "tesalia"
+     ]
+    },
+    "hist": [
+     "queronea",
+     "queronea_esparta"
+    ],
+    "lead": [
+     1000,
+     880
+    ],
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Muerte de Filipo = derrota. Macedonia: ≥60 % infantería pesada e hispapistas."
+   },
+   {
+    "id": "granico",
+    "name": "Río Gránico (334 a.C.)",
+    "desc": "Alejandro cruza el río contra la caballería persa. Todo el río es vadeable.",
+    "gens": [
+     "alejandro",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Alejandro",
+     "Desconocido"
+    ],
+    "lims": [
+     1500,
+     1500
+    ],
+    "ra": {
+     "minHeavyPts": 0.6
+    },
+    "rb": {
+     "ban": [
+      "tesalia"
+     ],
+     "noHeavyOwn": true
+    },
+    "hist": [
+     "granico"
+    ],
+    "lead": [
+     750,
+     600
+    ],
+    "river": true,
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Persia: salvo infantería ligera, solo caballería y mercenarios (menos Tesalia). Muerte de Alejandro = derrota."
+   },
+   {
+    "id": "issos",
+    "name": "Issos (333 a.C.)",
+    "desc": "Darío III intenta batir a los macedonios con sus propias técnicas. Río Pínaro vadeable.",
+    "gens": [
+     "alejandro",
+     "dario-iii"
+    ],
+    "gname": [
+     "Alejandro",
+     "Darío III"
+    ],
+    "lims": [
+     1500,
+     1500
+    ],
+    "ra": {},
+    "rb": {
+     "maxUnits": {
+      "hoplitas-beocios": 2
+     }
+    },
+    "hist": [
+     "issos"
+    ],
+    "lead": [
+     750,
+     600
+    ],
+    "river": true,
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Muerte o huida de Darío = derrota persa. Muerte de Alejandro = derrota macedonia."
+   },
+   {
+    "id": "gaugamela",
+    "name": "Gaugamela (331 a.C.)",
+    "desc": "Alejandro contra el vasto ejército persa.",
+    "gens": [
+     "alejandro",
+     "dario-iii"
+    ],
+    "gname": [
+     "Alejandro",
+     "Darío III"
+    ],
+    "lims": [
+     1500,
+     1500
+    ],
+    "ra": {
+     "minHeavyPts": 0.5
+    },
+    "rb": {
+     "minCavPts": 0.5,
+     "maxUnits": {
+      "hoplitas-beocios": 2
+     }
+    },
+    "hist": [
+     "gaugamela"
+    ],
+    "lead": [
+     750,
+     600
+    ],
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Mac: ≥50 % infantería pesada/Hispapistas. Persia: ≥50 % caballería; hasta 2 hoplitas beocios. Muerte o huida de Darío = derrota persa."
+   },
+   {
+    "id": "hidaspes",
+    "name": "Hidaspes (326 a.C.)",
+    "desc": "Alejandro cruza el río contra el rey Poros y sus elefantes.",
+    "gens": [
+     "alejandro",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Alejandro",
+     "Poros"
+    ],
+    "lims": [
+     1500,
+     1500
+    ],
+    "rb": {
+     "cav": 0.3
+    },
+    "lead": [
+     750,
+     600
+    ],
+    "river": 3,
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Indios: elefantes cartagineses, solo infantería ligera y caballería ≤30 %. Río en el centro con el máximo de vados posibles (todo el cauce salvo los 2 puentes anchos)."
+   }
+  ]
+ },
+ {
+  "id": "macedonicas",
+  "name": "Guerras Macedónicas (oficial)",
+  "desc": "De Apolonia a Pidna (214-168 a.C.). 2500 pts por bando. Datos de Calcino por confirmar.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Macedonia",
+    "faction": "Macedonios",
+    "factions": [
+     "Macedonios",
+     "Atenienses",
+     "Griegos",
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Roma y aliados",
+    "faction": "Romanos",
+    "factions": [
+     "Romanos",
+     "Auxiliares Romanos",
+     "Atenienses",
+     "Griegos",
+     "Mercenarios"
+    ]
+   }
+  ],
+  "start": [
+   2500,
+   2500
+  ],
+  "battles": [
+   {
+    "id": "apolonia",
+    "name": "Apolonia (214 a.C.)",
+    "desc": "Roma y Apolonia asaltan el campamento de Filipo V.",
+    "gens": [
+     "filipo-v",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo V",
+     "Sine nomine"
+    ],
+    "lims": [
+     600,
+     800
+    ],
+    "ra": {
+     "only": [
+      "psilois",
+      "agrianos",
+      "peltastas",
+      "pezhetairoi"
+     ]
+    },
+    "rb": {
+     "maxCav": 0
+    },
+    "order": [
+     1,
+     0
+    ],
+    "placeTerrain": [
+     {
+      "side": 0,
+      "kinds": [
+       "atalaya"
+      ],
+      "n": 2,
+      "reg": "zone",
+      "label": "Macedonia coloca 2 atalayas sin murallas en su campamento"
+     },
+     {
+      "side": 0,
+      "kinds": [
+       "zanja",
+       "barricada"
+      ],
+      "n": 8,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Macedonia coloca barricadas y zanjas"
+     }
+    ],
+    "first": 0,
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Defensor: 2 atalayas, barricadas y zanjas. Roma empieza y juega a ≥3 UD. Turno 4: 2 Pezhetairoi a la barricada."
+   },
+   {
+    "id": "lamia",
+    "name": "Lamia (209 a.C.)",
+    "desc": "Filipo V contra Roma y la liga etolia.",
+    "gens": [
+     "filipo-v",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo V",
+     "Sine nomine"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "rb": {
+     "ban": [
+      "triarii",
+      "principes"
+     ],
+     "maxOwnAbs": 300
+    },
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Roma y Etolia: 300 pts romanos y el resto atenienses."
+   },
+   {
+    "id": "elis",
+    "name": "Elis (208 a.C.)",
+    "desc": "Filipo V contra la liga romano-ateniense.",
+    "gens": [
+     "filipo-v",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo V",
+     "Sine nomine"
+    ],
+    "lims": [
+     1000,
+     1100
+    ],
+    "rb": {
+     "maxCav": 0,
+     "maxOwnPts": 0.5
+    },
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Roma y Apolonia: cualquier unidad ateniense y como máximo la mitad de los puntos romanos; sin caballería romana."
+   },
+   {
+    "id": "atenas",
+    "name": "Atenas (199 a.C.)",
+    "desc": "Filipo V ante Atenas.",
+    "gens": [
+     "filipo-v",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo V",
+     "Sine nomine"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "ra": {
+     "maxCav": 1,
+     "minHeavyPts": 0.5
+    },
+    "rb": {
+     "only": [
+      "atenienses"
+     ],
+     "maxCav": 0,
+     "minHeavyPts": 0.3
+    },
+    "cityGate": 1,
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Mac: ≥50 % infantería pesada; Atenas ≥30 % pesadas. Fortaleza decorativa del lado ateniense con la puerta en el centro de su borde: las unidades atenienses que huyen se dirigen a la puerta y no vuelven a la batalla."
+   },
+   {
+    "id": "cinoscefalas",
+    "name": "Cinoscéfalas (197 a.C.)",
+    "desc": "Flaminino y Filipo V se enfrentan en las colinas.",
+    "gens": [
+     "filipo-v",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Filipo V",
+     "Flaminino"
+    ],
+    "lims": [
+     1500,
+     1500
+    ],
+    "rb": {
+     "maxEle": 1
+    },
+    "extra": [
+     [],
+     [
+      "cartagineses-elefantes"
+     ]
+    ],
+    "placeTerrain": [
+     {
+      "side": 0,
+      "kinds": [
+       "hill"
+      ],
+      "n": 5,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Macedonia coloca las colinas que desee en su zona"
+     }
+    ],
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Macedonia coloca las colinas que desee en su zona. La falange pierde sus ventajas al bajar la colina."
+   },
+   {
+    "id": "corinto",
+    "name": "Corinto (197 a.C.)",
+    "desc": "Asedio al campamento macedonio por las fuerzas griegas.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Andróstenes",
+     "Nicóstrato"
+    ],
+    "lims": [
+     1100,
+     1000
+    ],
+    "ra": {
+     "maxHeavy": 1,
+     "noKinds": [
+      "mont"
+     ]
+    },
+    "rb": {
+     "only": [
+      "griegos",
+      "atenienses",
+      "mercenarios"
+     ],
+     "maxCav": 1
+    },
+    "order": [
+     1,
+     0
+    ],
+    "placeTerrain": [
+     {
+      "side": 0,
+      "kinds": [
+       "atalaya"
+      ],
+      "n": 2,
+      "reg": "zone",
+      "label": "Macedonia coloca 2 atalayas sin murallas en su campamento"
+     },
+     {
+      "side": 0,
+      "kinds": [
+       "zanja",
+       "barricada"
+      ],
+      "n": 8,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Macedonia coloca barricadas y zanjas"
+     }
+    ],
+    "deploySeq": 0,
+    "first": 0,
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Asedio a un campamento: barricadas, zanjas y 2 atalayas sin murallas. Macedonia (1100 pts) solo puede tener 1 unidad de infantería pesada, el resto ligera. Griegos (1000 pts): cualquier unidad griega, incluidos mercenarios griegos, aproximadamente mitad pesada y mitad ligera, máx. 1 de caballería. Macedonia coloca sus unidades en el centro boca abajo; el atacante a ≥3 UD de ellas y empieza el turno."
+   },
+   {
+    "id": "calcino",
+    "name": "Calcino (171 a.C.)",
+    "desc": "Perseo contra Roma y aliados griegos.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Perseo",
+     "Sine nomine"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "rb": {
+     "onlyOr": {
+      "ids": [
+       "hastati",
+       "velites"
+      ],
+      "mount": true,
+      "noMerc": true
+     }
+    },
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "lead": [
+     0.7,
+     0.6
+    ],
+    "notes": "Roma y Apolonia: caballería romana, Hastati, Velites y caballería de griegos aliados, Tesalia y Grecia. Macedonia chequea al perder el 70 % de sus tropas y Roma al perder el 60 % (o muere Perseo)."
+   },
+   {
+    "id": "pidna",
+    "name": "Pidna (168 a.C.)",
+    "desc": "Emilio Paulo destruye la falange de Perseo.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Perseo",
+     "L. Emilio Paulo"
+    ],
+    "lims": [
+     2000,
+     1800
+    ],
+    "ra": {
+     "minHeavyPts": 0.7
+    },
+    "rb": {
+     "minHeavyPts": 0.6,
+     "maxEle": 1
+    },
+    "extra": [
+     [],
+     [
+      "cartagineses-elefantes"
+     ]
+    ],
+    "placeTerrain": [
+     {
+      "side": 1,
+      "kinds": [
+       "hill"
+      ],
+      "n": 3,
+      "upTo": true,
+      "reg": "zone",
+      "label": "Roma coloca hasta 3 colinas"
+     }
+    ],
+    "lead": [
+     0.6,
+     0.7
+    ],
+    "repl": [
+     [
+      300,
+      600
+     ],
+     [
+      300,
+      600
+     ]
+    ],
+    "notes": "Roma puede llevar 1 unidad de elefantes de Cartago (opcional) y puede poner hasta 3 colinas en su zona."
+   }
+  ]
+ },
+ {
+  "id": "gladiadores",
+  "name": "Guerra de los Gladiadores (oficial)",
+  "desc": "De la rebelión del Ludus al Silario. Sin ejército inicial: cada batalla fija sus fuerzas; los esclavos arrastran a sus supervivientes.",
+  "official": true,
+  "mode": "linear",
+  "sides": [
+   {
+    "name": "Esclavos",
+    "faction": "Mercenarios",
+    "factions": [
+     "Mercenarios"
+    ]
+   },
+   {
+    "name": "Roma",
+    "faction": "Romanos",
+    "factions": [
+     "Romanos",
+     "Auxiliares Romanos"
+    ]
+   }
+  ],
+  "start": null,
+  "noPoints": true,
+  "battles": [
+   {
+    "id": "rebelion",
+    "name": "Rebelión del Ludus (73 a.C.)",
+    "desc": "Los gladiadores se arman y escapan de la escuela de Léntulo Batiato.",
+    "gens": [
+     "espartaco",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Espartaco",
+     "Batiato"
+    ],
+    "lims": [
+     0,
+     0
+    ],
+    "give": [
+     [
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados",
+      "mercenarios-civiles-armados"
+     ],
+     [
+      "romanos-principes",
+      "romanos-principes",
+      "romanos-principes",
+      "romanos-principes"
+     ]
+    ],
+    "endIf": {
+     "1": "Roma aplasta la rebelión: fin de la campaña"
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "lead": [
+     99999,
+     99999
+    ],
+    "notes": "Salida de 15 cm; la atalaya es la armería (+2/+2 ataque, 0/+2 defensa a quien acabe el turno encima). Esclavos ganan si matan o hacen huir a los guardias o sacan ≥3 unidades; Espartaco debe sobrevivir."
+   },
+   {
+    "id": "escaramuzas",
+    "name": "Escaramuzas (73 a.C.)",
+    "desc": "Los esclavos saquean la región.",
+    "gens": [
+     "espartaco",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Espartaco",
+     "Centurión"
+    ],
+    "lims": [
+     0,
+     500
+    ],
+    "grow": [
+     300,
+     null
+    ],
+    "endIf": {
+     "1": "Roma vence: fin de la rebelión"
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "+100 pts por cada unidad escapada del Ludus (se suponen 3)."
+   },
+   {
+    "id": "vesubio",
+    "name": "Vesubio (73 a.C.)",
+    "desc": "Espartaco descuelga a sus hombres por el volcán y sorprende al pretor Glabro.",
+    "gens": [
+     "espartaco",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Espartaco",
+     "Glabro"
+    ],
+    "lims": [
+     0,
+     2000
+    ],
+    "grow": [
+     200,
+     null
+    ],
+    "endIf": {
+     "1": "Roma vence: fin de la rebelión"
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Todas las unidades de Roma con defensa 4/4 (a mano)."
+   },
+   {
+    "id": "varinio",
+    "name": "Varinio (72 a.C.)",
+    "desc": "Espartaco debe sobrevivir y ganar para continuar.",
+    "gens": [
+     "espartaco",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Espartaco",
+     "Varinio"
+    ],
+    "lims": [
+     0,
+     1300
+    ],
+    "grow": [
+     500,
+     null
+    ],
+    "endIf": {
+     "1": "Roma vence: fin de la rebelión"
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Comienza Espartaco. Roma chequea al 25 % por número de unidades."
+   },
+   {
+    "id": "apulia",
+    "name": "Apulia (72 a.C.)",
+    "desc": "Crixus se separa de Espartaco y es derrotado por Publícola en el monte Gárgano. 1000 pts de esclavos a elegir entre Civiles Armados, Íberos, Galos, Celtíberos, Germanos, caballería hispana y Gladiadores.",
+    "gens": [
+     "sine-nomine",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Crixus",
+     "Publícola"
+    ],
+    "lims": [
+     1000,
+     1000
+    ],
+    "fresh": [
+     1000,
+     null
+    ],
+    "ra": {
+     "only": [
+      "civiles-armados",
+      "iberos",
+      "gala",
+      "celtiberos",
+      "germanos",
+      "caballeria-hispana",
+      "gladiadores"
+     ]
+    },
+    "setCol": true,
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Las unidades veteranas, élite o con héroe usadas aquí no podrán usarse en Silario, se gane o se pierda. Gana quien gana, se pasa a Silario (Roma gana → 1500 pts romanos)."
+   },
+   {
+    "id": "silario",
+    "name": "Silario (71 a.C.)",
+    "desc": "Craso contra Espartaco: si vencen los esclavos, huyen hacia el norte; si vence Roma, acaba la revuelta.",
+    "gens": [
+     "espartaco",
+     "sine-nomine"
+    ],
+    "gname": [
+     "Espartaco",
+     "Craso"
+    ],
+    "lims": [
+     1000,
+     1200
+    ],
+    "fresh": [
+     1000,
+     null
+    ],
+    "ra": {
+     "only": [
+      "civiles-armados",
+      "iberos",
+      "gala",
+      "celtiberos",
+      "germanos",
+      "caballeria-hispana",
+      "gladiadores"
+     ]
+    },
+    "endIf": {
+     "1": "Craso aplasta a Espartaco: fin de la rebelión"
+    },
+    "col": {
+     "R": {
+      "lim": [
+       0,
+       300
+      ]
+     }
+    },
+    "repl": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "notes": "Roma 1200 pts (1500 si ganó en Apulia). Condiciones normales, chequeo 50 %. Si vencen los esclavos y no muere Espartaco, huyen al norte."
+   }
+  ],
+  "winLast": true
+ }
+]

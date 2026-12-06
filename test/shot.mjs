@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const [,, name='menu', w='1280', h='800', hash='', wait='1500'] = process.argv;
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1, hasTouch: +w < 900, isMobile: +w < 700 });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('CONSOLE ' + m.text()); });
+await p.goto('http://localhost:8765/index.html' + hash); await p.waitForTimeout(+wait);
+await p.screenshot({ path: `/tmp/claude-0/-home-claude/8b23523f-a892-5e75-b493-d60bb1a1d55e/scratchpad/${name}.png` });
+console.log(errs.join('\n') || 'no errors');
+await b.close();
