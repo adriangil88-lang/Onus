@@ -169,7 +169,7 @@ function actionActivation(D, s, who, lv, W, m) {
     switch (o.type) {
       case 'act': {
         const lim = Math.min(eligible.length, ({ 'escaramuza': 1, 'tanteo': 2 })[o.id] ?? (o.id === 'movilizacion' ? leadership(D, s, who) : o.id === 'movilizacion-general' ? Math.floor(my.length / 2) : o.id === 'movilizacion-especial' ? 2 : eligible.length));
-        if (o.id === 'paso-ligero') { if (activeCount && m.orders >= 1) { u8 = 1.5; targets = []; } break; }
+        if (o.id === 'paso-ligero') { if (my.some(u => u.ordered && u.act) && m.orders >= 1) { u8 = 1.5; targets = []; } break; }
         if (o.id === 'retirada-organizada') { const risky = my.filter(u => u.st === 'broken'); if (risky.length > 1) { u8 = 2; targets = pri(eligible.filter(u => u.st !== 'ok')).slice(0, lim).map(u => u.id); } break; }
         if (o.id === 'estampida' || o.id === 'cuestion-de-suerte' || o.id === 'movimiento-en-grupo') { const t = pri(eligible.slice()); if (!t.length) break; u8 = 1 + (o.id === 'movimiento-en-grupo' ? 1.5 : 0); targets = o.id === 'estampida' ? [bestStampedeTarget(D, s, who, eligible)?.id].filter(Boolean) : o.id === 'movimiento-en-grupo' ? [t[0].id] : t.slice(0, 3).map(u => u.id); if (o.id === 'estampida' && !targets.length) u8 = 0; break; }
         const left = Math.max(0, want - activeCount); const t = pri(eligible.slice()).slice(0, lim); const useful = t.filter(u => unitPriority(D, s, u, W) > 1.4);

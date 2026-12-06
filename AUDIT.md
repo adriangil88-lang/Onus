@@ -100,3 +100,10 @@ Pendiente: posiciones exactas de los diagramas de despliegue de campaña (C-0025
 - Layout vertical móvil: fila de botones inferior, menú ⋯, panel acoplado, cartas más anchas, objetivos táctiles 44px, texto grande opcional, cinta de acciones de la IA.
 - Rendirse movido al menú Partida. Páginas de PDF (docs/*.jpg) fuera de la precaché (caché perezosa).
 - Regresión: smoke, decide, UI new2/new3/ux2 sin errores.
+
+## Auditoría por autojuego (2026-12-06)
+- 60 partidas IA vs IA (2-6 jugadores, fortaleza/terreno/río/opciones variadas, `test/audit.mjs 60 2000`): 27.861 acciones, determinismo 12/12, ida y vuelta JSON 12/12; fuzz 40/40 sin fallos.
+- Corregido: escalador de fortaleza se trababa con una unidad aliada que ya ocupaba la estructura (ahora cancela la escalada con aviso). Corregido: la IA jugaba «Paso ligero» sin una activación ordenada previa (3 acciones ilegales → 0).
+- Falsos positivos de la auditoría (pares Complementarias apiladas y unidades cubiertas en fortaleza) ahora exentos.
+- 18/60 partidas alcanzan el tope del arnés (40+8·jugadores turnos) sin final: la IA no siempre cierra la batalla; no es incumplimiento de reglas.
+- Autoaprendizaje corto (12 it × 6 partidas): ningún campeón supera el 60 % de validación (16/32) → se mantienen los pesos por defecto.

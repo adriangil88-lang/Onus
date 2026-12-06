@@ -172,6 +172,7 @@ export function advanceClimbs(D, s, owner) {
     if (u.climb.lvl >= heightOf(q)) {
       const occ = occupantOf(s, q.id);
       if (!occ) { putOn(D, s, u, q); q.boardTurn = s.turn; log(s, `${C(D, u).name} ocupa la estructura`, { kind: 'climb', u: u.id }); }
+      else if (teamOf(s, u.owner) === teamOf(s, occ.owner)) { u.climb = null; log(s, `${C(D, u).name} no puede ocupar la estructura: ya la ocupa una unidad aliada`, { kind: 'climb', u: u.id }); }
       else { const n = Math.max(1, Math.min(4, Math.ceil(Math.min(G.UNIT_W, q.w) / 0.5 - 1e-9)));
         s.links.push({ a: u.id, b: occ.id, tb: { front: n, back: 0, left: 0, right: 0 }, ta: { front: n, back: 0, left: 0, right: 0 }, na: n, nb: n, init: u.id, fresh: true, fort: true, piece: q.id }); }
     }
