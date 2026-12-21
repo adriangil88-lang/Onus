@@ -112,3 +112,8 @@ Pendiente: posiciones exactas de los diagramas de despliegue de campaña (C-0025
 - Autoaprendizaje largo (40 it × 12 partidas): validación 14/32 → no se adoptan pesos; se mantienen los de defecto.
 - Cambio estructural en js/ai.js: la impaciencia arranca a los 2 turnos sin combate (antes 4), rebaja más la seguridad/mantenimiento, baja el umbral de carga y activa también unidades de baja prioridad cuando nadie combate.
 - Comparación 20 partidas hard vs hard (semillas 3000+): turnos medios 38,5 → 31,4; sin final 4 → 5 (ruido); 0 ilegales, 0 violaciones.
+
+## Segundo oráculo independiente (2026-12-21)
+Informe completo en tools/RULESAUDIT.md. `audit/oracle.mjs` recalcula desde el TEXTO del libro (data/*.json + p.52 «Resumen de Modificadores») y no importa el motor; `audit/run_oracle.mjs` (PLAIN/RAND/NOEV/SKIPORD/WORLD), `audit/oracle_probe.mjs` (17 sondas) y `audit/mutate.py` (14 mutantes).
+- Fallos reales del motor corregidos (6): mano inicial 1 carta corta; «otros enemigos atacando» −1 contado por atacante y mezclado con forzada/huida; Movilización con General herido daba 3 (es Liderazgo−1); evento aleatorio con dos iconos duplicaba el efecto; fuego de apoyo desde unidades en huida/marcha forzada; dados de melé mostrados sin la bonificación.
+- Resultado: 0 violaciones en ~100 partidas (PLAIN/RAND/SKIPORD y 14 mundos variados WORLD=1), SLOW 0; sondas 17/17; regresión completa y test/audit.mjs sin fallos.

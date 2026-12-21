@@ -313,7 +313,7 @@ export function defStats(D, s, u, ctx = {}) {
   if (u.form === 'cuadro') { if (ctx.vs && isMounted(D, ctx.vs) && !ctx.shooting) { Dd += 2; E += 2; } if (ctx.shooting) { Dd -= 1; E -= 1; } }
   // flanco/retaguardia
   let pen = 0;
-  if (u.forced || u.st === 'flee') pen = 2;
+  if (u.forced || u.st === 'flee') pen = 2 + (ctx.others ? 1 : 0); // p.15: forzada/huida = como retaguardia (−2), no acumulable con flanco/retaguardia; «otros enemigos atacando» (−1) es aparte
   else if (u.form === 'cuadro') pen = 0;
   else pen = ctx.sidePen || 0;
   Dd -= pen; E -= pen;
@@ -336,7 +336,7 @@ export function moralValue(D, s, u, ctx = {}) {
       m += sides.size; }
   }
   if (genDown(s, u.owner)) m -= 1;
-  { let sp = ctx.sidePen || 0; if (ctx.sidePen !== undefined && (u.forced || u.st === 'flee')) sp = Math.max(sp, 2); else if (u.form === 'cuadro') sp = 0; m -= sp; } // marcha forzada / huida: todos los lados son retaguardia (-2 moral)
+  { let sp = ctx.sidePen || 0; if (ctx.sidePen !== undefined && (u.forced || u.st === 'flee')) sp = 2 + (ctx.others ? 1 : 0); else if (u.form === 'cuadro') sp = 0; m -= sp; } // marcha forzada / huida: todos los lados son retaguardia (-2 moral)
   if (u.ext.l + u.ext.r) { }
   const op = s.players[s.active];
   if (s.active === u.owner) m += p.buen * 2 + (s.flags.dioses === u.owner ? 1 : 0);

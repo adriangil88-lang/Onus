@@ -188,7 +188,9 @@ function applyMods(sd, ev, which, v) { }
 function buildEffects(D, s, f, atkSd, defSd, evs, type, extra = {}) {
   const A = atkSd, B = defSd; const info = { cancel: false, cancelShoot: false, preBreak: [], pre: [], post: [], twoRounds: false, divert: null, minWounds: 0, forceCheck: [], ambush: false, jav: [], supp: [], promote: [], hero: false, rompeLinea: [], quebrar: [], bajasOf: [], genHerido: [] };
   const side = (x) => x === 'att' ? A : B; const opp = (x) => x === 'att' ? B : A;
+  const symDone = new Set(); // eventos que ya afectan a ambos bandos por su texto: un evento aleatorio con escudo y espada genera dos entradas y no debe aplicarse dos veces (p.29)
   for (const e of evs) {
+    if (e.id === 'solicitar-apoyo' || e.id === 'carniceria' || e.id === 'mala-vision') { if (symDone.has(e.id)) continue; symDone.add(e.id); }
     const me = side(e.side), en = opp(e.side);
     switch (e.id) {
       case 'grito-de-batalla': info.forceCheck.push({ sd: en, mod: -1 }); break;
@@ -461,8 +463,8 @@ export function resolveMelee(D, s, f) {
     }
     if (aU.st === 'dead' || dU.st === 'dead') return endFight(D, s, f, l);
   }
-  if (info.supp.length) {
-    for (const sd of info.supp) { const mine = s.units.filter(o => sameTeam(s, o.owner, sd.u.owner) && o !== sd.u && o.st !== 'dead' && C(D, o).shooter && !M.inLink(s, o)); const en = sd === A ? dU : aU; const sh = mine.find(o => { const g = shootGeometry(D, s, o, en); return g.dist <= C(D, o).rng[1] && g.inFront; }); if (sh) { const sp = startFightSilent(D, s, sh, en); } }
+  if (info.supp.length) { // «que pueda disparar»: no en huida (p.33) ni en marcha forzada (p.15)
+    for (const sd of info.supp) { const mine = s.units.filter(o => sameTeam(s, o.owner, sd.u.owner) && o !== sd.u && o.st !== 'dead' && o.st !== 'flee' && !o.forced && C(D, o).shooter && !M.inLink(s, o)); const en = sd === A ? dU : aU; const sh = mine.find(o => { const g = shootGeometry(D, s, o, en); return g.dist <= C(D, o).rng[1] && g.inFront; }); if (sh) { const sp = startFightSilent(D, s, sh, en); } }
     if (aU.st === 'dead' || dU.st === 'dead') return endFight(D, s, f, l);
   }
   // dados
@@ -475,11 +477,11 @@ export function resolveMelee(D, s, f) {
   };
   const sdA = A, sdB = B;
   const attA = base(A, B, 'att'), attB = base(B, A, 'def');
-  const alliesOnB = Math.max(0, M.unitLinks(s, dU.id).filter(x => { const o = U(s, x.a === dU.id ? x.b : x.a); return o && o !== aU && sameTeam(s, o.owner, aU.owner); }).length);
-  const alliesOnA = Math.max(0, M.unitLinks(s, aU.id).filter(x => { const o = U(s, x.a === aU.id ? x.b : x.a); return o && o !== dU && sameTeam(s, o.owner, dU.owner); }).length);
+  const alliesOnB = Math.min(1, M.unitLinks(s, dU.id).filter(x => { const o = U(s, x.a === dU.id ? x.b : x.a); return o && o !== aU && sameTeam(s, o.owner, aU.owner); }).length); // p.52: «−1 si hay otros enemigos atacando a la unidad» (una sola vez, no por atacante)
+  const alliesOnA = Math.min(1, M.unitLinks(s, aU.id).filter(x => { const o = U(s, x.a === aU.id ? x.b : x.a); return o && o !== dU && sameTeam(s, o.owner, dU.owner); }).length);
   // penalizadores de lado y aliados (se aplican sobre la defensa y moral del que los sufre)
   const penB = sidePenOf(D, s, dU, M.touchedOn(l, dU.id)) + alliesOnB; const penA = sidePenOf(D, s, aU, M.touchedOn(l, aU.id)) + alliesOnA;
-  const defA = defStats(D, s, aU, { vs: dU, sidePen: penA, atk: true }), defB = defStats(D, s, dU, { vs: aU, sidePen: penB });
+  const defA = defStats(D, s, aU, { vs: dU, sidePen: penA, atk: true, others: alliesOnA }), defB = defStats(D, s, dU, { vs: aU, sidePen: penB, others: alliesOnB });
   const mk = (att, def, sd) => ({ who: sd.u?.owner, att: [Math.max(1, att[0] + sd.att[0]), Math.max(1, att[1] + sd.att[1])], prof: sd.prof, mortal: sd.mortal, rrHit: sd.rrHit, rrWound: sd.rrWound, suerte: sd.suerte });
   const SA = mk(attA, defA, A), SB = mk(attB, defB, B);
   const DA = { def: [defA[0] + A.def[0], defA[1] + A.def[1]] }, DB = { def: [defB[0] + B.def[0], defB[1] + B.def[1]] };
@@ -505,7 +507,7 @@ export function resolveMelee(D, s, f) {
       // recalcula ataque con heridas actuales (prioritario)
       const att0 = attackStats(D, s, live, { charging: charging(live), firstFight: fresh, vs: target, contact: true });
       const sdn = { ...sd, att: [Math.max(1, att0[0] + me.att[0]), Math.max(1, att0[1] + me.att[1])] };
-      const defn = defStats(D, s, target, { vs: live, sidePen: who === 'A' ? penB : penA }); const o = who === 'A' ? B : A;
+      const defn = defStats(D, s, target, { vs: live, sidePen: who === 'A' ? penB : penA, others: who === 'A' ? alliesOnB : alliesOnA }); const o = who === 'A' ? B : A;
       const det = attackRoll(D, s, sdn, { def: [defn[0] + o.def[0], defn[1] + o.def[1]] }, dice + (me.hitDiceBonus || 0), 'melee');
       let w = det.wounds * me.dmgMul; if (o.halve) w = Math.floor(w / 2);
       return { w, det };
@@ -513,7 +515,7 @@ export function resolveMelee(D, s, f) {
     const apply = (who, w) => { const t = who === 'A' ? dU : aU; wound(D, s, t, w); };
     if (mode === 'sim') {
       const ra = doAtk('A'), rb = doAtk('B');
-      log(s, `Combate: ${C(D, aU).name} (${nA}d) ${ra.det.hits} imp./${ra.w} her. — ${C(D, dU).name} (${nB}d) ${rb.det.hits} imp./${rb.w} her.`, { kind: 'melee', atk: aU.id, def: dU.id, wa: ra.w, wb: rb.w, ra: ra.det, rb: rb.det });
+      log(s, `Combate: ${C(D, aU).name} (${nA + hitA}d) ${ra.det.hits} imp./${ra.w} her. — ${C(D, dU).name} (${nB + hitB}d) ${rb.det.hits} imp./${rb.w} her.`, { kind: 'melee', atk: aU.id, def: dU.id, wa: ra.w, wb: rb.w, ra: ra.det, rb: rb.det });
       apply('A', ra.w); apply('B', rb.w); wA += ra.w; wB += rb.w;
     } else {
       const f1 = first, f2 = first === 'A' ? 'B' : 'A';
@@ -521,7 +523,7 @@ export function resolveMelee(D, s, f) {
       apply(f1, r1.w); if (f1 === 'A') wA += r1.w; else wB += r1.w;
       log(s, `Combate prioritario: ${C(D, f1 === 'A' ? aU : dU).name} ataca primero: ${r1.w} heridas`, { kind: 'melee', atk: aU.id, def: dU.id, prio: f1 });
       const second = f2 === 'A' ? aU : dU, firstU = f1 === 'A' ? aU : dU;
-      if (r1.w && second.st !== 'dead' && second.st !== 'flee') { earlyChk.add(second); applyMoral(D, s, second, { sidePen: f2 === 'A' ? penA : penB, mod: (f2 === 'A' ? A : B).moralMod }, { auto: (f2 === 'A' ? A : B).autoPass }); }
+      if (r1.w && second.st !== 'dead' && second.st !== 'flee') { earlyChk.add(second); applyMoral(D, s, second, { sidePen: f2 === 'A' ? penA : penB, others: f2 === 'A' ? alliesOnA : alliesOnB, mod: (f2 === 'A' ? A : B).moralMod }, { auto: (f2 === 'A' ? A : B).autoPass }); }
       if (mode !== 'unico' && second.st !== 'dead' && second.st !== 'flee') {
         const r2 = doAtk(f2); apply(f2, r2.w); if (f2 === 'A') wA += r2.w; else wB += r2.w;
         log(s, `${C(D, second).name} replica: ${r2.w} heridas`, {});
@@ -545,7 +547,7 @@ export function resolveMelee(D, s, f) {
       if (terrorOf(D, s, u === aU ? dU : aU, u)) mod -= 1;
       if (info.rompeLinea.length && ((u === aU && gotA > gotB) || (u === dU && gotB > gotA))) mod -= 2;
       const pen = u === aU ? penA : penB;
-      applyMoral(D, s, u, { sidePen: pen, mod }, { auto: sd.autoPass });
+      applyMoral(D, s, u, { sidePen: pen, others: u === aU ? alliesOnA : alliesOnB, mod }, { auto: sd.autoPass });
     }
     if (info.unstable) for (const u of [aU, dU]) if (u.st === 'ok') { u.st = 'broken'; }
     if (info.genHerido.length) { for (const e of info.genHerido) if (e.u.gen && e.u.wounds > (e.u === aU ? woundsBefore[0] : woundsBefore[1])) hurtGeneral(D, s, e.u); }

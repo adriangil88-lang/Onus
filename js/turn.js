@@ -26,7 +26,7 @@ export function startSetup(D, s) {
   // free units de generales (simplificado): ver applyFreeUnits
   const NP = s.players.length;
   for (let o = 0; o < NP; o++) applyFreeUnits(D, s, o);
-  for (let o = 0; o < NP; o++) { const n = leadership(D, s, o); s.players[o].hand = []; for (let i = 0; i < n; i++) { const c = K.drawCard(D, s); if (c != null) s.players[o].hand.push(c); } }
+  for (let o = 0; o < NP; o++) { const n = Math.max(1, genOf(D, s, o).leadership + s.players[o].leadBonus); s.players[o].hand = []; /* p.11: tantas cartas como Liderazgo; el General aún no está colocado y no cuenta como «caído» */ for (let i = 0; i < n; i++) { const c = K.drawCard(D, s); if (c != null) s.players[o].hand.push(c); } }
   for (const e of s.cfg.events || []) if (e.t === 'reserve' && e.n) { const l = s.deployLeft[e.owner]; const k = Math.min(e.n, Math.max(0, l.length - 1)); for (let i = 0; i < k; i++) { let j = l.length - 1; if (e.noEle) { while (j > 0 && D.units[U(s, l[j]).card].ele) j--; if (D.units[U(s, l[j]).card].ele) break; } const id = l.splice(j, 1)[0]; U(s, id).reserve = true; } }
   for (const e of s.cfg.events || []) if (e.t === 'late') { const l = s.deployLeft[e.owner]; for (const id of l.slice()) { const u = U(s, id), c = D.units[u.card]; const first = c.mounted || c.ele || (c.abilities || []).includes('hostigadores'); if (!first) { u.reserve = true; u.late = true; l.splice(l.indexOf(id), 1); } } if (!l.length) { const held = s.units.filter(u => u.owner === e.owner && u.late); const u = held.sort((a, b) => D.units[b.card].cost - D.units[a.card].cost)[0]; if (u) { u.reserve = false; u.late = false; l.push(u.id); } } }
   if (s.cfg.march != null) { marchDeploy(D, s, s.cfg.march); log(s, `${s.players[s.cfg.march].name} despliega en columna de marcha junto al lago (boca abajo)`, {}); }
@@ -376,7 +376,7 @@ export function orderLimit(D, s, o, ord) { return actLimit(D, s, o, ord); }
 function actLimit(D, s, o, ord) {
   const n = alive(s, o).length; const ld = leadership(D, s, o);
   switch (ord.id) {
-    case 'escaramuza': return 1; case 'tanteo': return 2; case 'movilizacion': return genDown(s, o) ? 3 : ld; case 'movilizacion-general': return Math.floor(n / 2);
+    case 'escaramuza': return 1; case 'tanteo': return 2; case 'movilizacion': { const gu = genUnit(s, o, D); return !gu || gu.st === 'flee' ? 3 : ld; } /* p.18: sin General o en Huida → 3; herido: su Liderazgo ya baja 1 */ case 'movilizacion-general': return Math.floor(n / 2);
     case 'movilizacion-total': case 'por-todos-los-dioses': return n; case 'retirada-organizada': return ld; case 'movilizacion-especial': return 2; case 'estampida': return 1; case 'movimiento-en-grupo': return 1; case 'ordenes-del-general': return n;
     case 'avance-caballeria': case 'apunten-disparen': return n; case 'cuestion-de-suerte': return 6;
   }
