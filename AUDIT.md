@@ -126,3 +126,6 @@ Cubre ahora fortalezas (daño a estructuras, fuego, escalada, colateral), puente
 
 ## Oráculo 3 (2026-12-22)
 Tercer oráculo independiente (invariantes, monotonía, repetición determinista y simetrías giro 180°/espejo, opciones completas). Detalle, IDs y límites en tools/RULESAUDIT.md y en `FUERA3` de audit/oracle3.mjs. Cinco fallos reales del motor corregidos (giros de 180° dependientes del redondeo, muestreo del terreno difícil, bordes de terreno, conteo de giros, tolerancia de solape).
+
+## Oráculo 4 (2026-12-22)
+Robustez por perturbación (acciones ilegales, atomicidad, solidez de opciones, orden interno, guardar/cargar). Dos fallos de dependencia del orden del array corregidos. Detalle y límites en tools/RULESAUDIT.md y `FUERA4` de audit/oracle4.mjs.

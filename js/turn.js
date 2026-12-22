@@ -541,7 +541,7 @@ export function doOption(D, s, uid, optId, extra = {}) {
     { const g = u.lineId && s.lines && s.lines[u.lineId]; if (g && g.dir == null) { const dx = o.pose.x - u.x, dy = o.pose.y - u.y; if (Math.hypot(dx, dy) >= 0.3) { g.dir = Math.atan2(dy, dx); log(s, 'La línea avanza en una dirección común', {}); } } }
     { // atravesar unidades amigas (regla): si quien atraviesa está rota o en huida, la atravesada se rompe; si atraviesa a una Rota, también pasa a Rota
       const n = Math.max(2, Math.ceil(G.dist(from, o.pose) / 0.35)); const crossed = new Set();
-      for (let i = 1; i <= n; i++) { const tt = i / n; const p = { ...u, x: from.x + (o.pose.x - from.x) * tt, y: from.y + (o.pose.y - from.y) * tt, a: o.pose.a }; for (const q of s.units) if (q !== u && q.placed && q.st !== 'dead' && !isFoe(s, q.owner, u.owner) && G.unitsOverlap(p, q, 0.06)) crossed.add(q); }
+      for (let i = 1; i <= n; i++) { const tt = i / n; const p = { ...u, x: from.x + (o.pose.x - from.x) * tt, y: from.y + (o.pose.y - from.y) * tt, a: o.pose.a }; for (const q of [...s.units].sort((x, y) => (x.id < y.id ? -1 : 1))) if (q !== u && q.placed && q.st !== 'dead' && !isFoe(s, q.owner, u.owner) && G.unitsOverlap(p, q, 0.06)) crossed.add(q); } // en el mismo paso, orden por id: el resultado no puede depender del orden interno del array
       const inFortMove = s.fort && F.insideFort(s, o.pose) && F.insideFort(s, from); // dentro de la fortaleza se atraviesa a las amigas sin romperlas
       if (!inFortMove) for (const q of crossed) { if ((u.st === 'broken' || u.st === 'flee') && q.st === 'ok') { q.st = 'broken'; log(s, `${C(D, q).name} se rompe al ser atravesada por ${C(D, u).name} (rota)`, {}); } else if ((q.st === 'broken' || q.st === 'flee') && u.st === 'ok') { u.st = 'broken'; log(s, `${C(D, u).name} se rompe al atravesar a ${C(D, q).name} (rota)`, {}); } }
     }
@@ -819,7 +819,7 @@ function startPhase(D, s, ph) {
   s.phase = ph; const o = s.active;
   if (ph === 'movement') {
     // impetuosas: cargan obligatoriamente
-    for (const u of s.units.filter(x => x.owner === o && x.st === 'ok' && hasAb(D, s, x, 'impetuosas') && x.placed && !M.inLink(s, x) && !x.forced)) {
+    for (const u of s.units.filter(x => x.owner === o && x.st === 'ok' && hasAb(D, s, x, 'impetuosas') && x.placed && !M.inLink(s, x) && !x.forced).sort((p, q) => (p.id < q.id ? -1 : 1))) { // orden por id: no depende del orden interno del array
       if (!u.act) { u.act = true; }
       if (u.mode && u.mode !== 'normal') continue; if (!u.mode) { u.mode = 'normal'; u.mvLeft = movePoints(D, s, u); }
       const ch = M.chargeOptions(D, s, u, u.mvLeft).filter(o => !U(s, o.target)?.garr); const Wt = s._W || {}; const kd = Math.log((Wt.impDice || 1.5) / (Wt.impNear || 1));
