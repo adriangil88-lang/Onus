@@ -6,7 +6,7 @@ export function genTerrain(s, seed, level = 1, river = false, defenses = false) 
   let a = (seed ^ 0x9e3779b9) >>> 0; const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const W = s.W, H = s.H, out = [], types = ['forest', 'forest', 'hill', 'hill', 'lake', 'villa', 'mountain'];
   const n = Math.max(2, Math.round(W / 5)) * level;
-  if (river) { const ry = H / 2 - 0.6; out.push({ t: 'river', x: 0, y: ry, w: W, h: 1.2 }); const fx = +(1 + r() * (W - 6)).toFixed(1); let bx = +(W - fx - 2.4).toFixed(1); if (Math.abs(bx - fx) < 3) bx = fx < W / 2 ? +(W - 3.5).toFixed(1) : 1; const stone = r() < 0.5; if (river >= 2) { const mk = (x) => { const st2 = r() < 0.5; return { t: 'bridge', id: 'bridge' + x, x, y: ry, w: 2.4, h: 1.2, mat: st2 ? 'piedra' : 'madera', dur: st2 ? 7 : 6, res: st2 ? 8 : 7, dmg: 0, alive: true }; }; const b1 = +(W * 0.2).toFixed(1), b2 = +(W * 0.8 - 2.4).toFixed(1); if (river === 3) out.push({ t: 'ford', x: 0, y: ry, w: b1, h: 1.2 }, { t: 'ford', x: +(b1 + 2.4).toFixed(1), y: ry, w: +(b2 - b1 - 2.4).toFixed(1), h: 1.2 }, { t: 'ford', x: +(b2 + 2.4).toFixed(1), y: ry, w: +(W - b2 - 2.4).toFixed(1), h: 1.2 }, mk(b1), mk(b2)); else out.push({ t: 'ford', x: +(W / 2 - 1.2).toFixed(1), y: ry, w: 2.4, h: 1.2 }, mk(b1), mk(b2)); } else out.push({ t: 'ford', x: fx, y: ry, w: 2.4, h: 1.2 }, { t: 'bridge', id: 'bridge', x: bx, y: ry, w: 2.4, h: 1.2, mat: stone ? 'piedra' : 'madera', dur: stone ? 7 : 6, res: stone ? 8 : 7, dmg: 0, alive: true }); }
+  if (river) { const ry = H / 2 - 0.6; out.push({ t: 'river', x: 0, y: ry, w: W, h: 1.2 }); const fx = +(1 + r() * (W - 6)).toFixed(1); let bx = +(W - fx - 2.4).toFixed(1); if (Math.abs(bx - fx) < 3) bx = fx < W / 2 ? +(W - 3.5).toFixed(1) : 1; const stone = r() < 0.5; if (river >= 2) { const mk = (x) => { const st2 = r() < 0.5; return { t: 'bridge', id: 'bridge' + x, x, y: ry, w: 2.4, h: 1.2, mat: st2 ? 'piedra' : 'madera', dur: st2 ? 8 : 7, res: st2 ? 8 : 7, dmg: 0, alive: true }; }; const b1 = +(W * 0.2).toFixed(1), b2 = +(W * 0.8 - 2.4).toFixed(1); if (river === 3) out.push({ t: 'ford', x: 0, y: ry, w: b1, h: 1.2 }, { t: 'ford', x: +(b1 + 2.4).toFixed(1), y: ry, w: +(b2 - b1 - 2.4).toFixed(1), h: 1.2 }, { t: 'ford', x: +(b2 + 2.4).toFixed(1), y: ry, w: +(W - b2 - 2.4).toFixed(1), h: 1.2 }, mk(b1), mk(b2)); else out.push({ t: 'ford', x: +(W / 2 - 1.2).toFixed(1), y: ry, w: 2.4, h: 1.2 }, mk(b1), mk(b2)); } else out.push({ t: 'ford', x: fx, y: ry, w: 2.4, h: 1.2 }, { t: 'bridge', id: 'bridge', x: bx, y: ry, w: 2.4, h: 1.2, mat: stone ? 'piedra' : 'madera', dur: stone ? 8 : 7, res: stone ? 8 : 7, dmg: 0, alive: true }); }
   const clash0 = (p) => out.some(q => p.x < q.x + q.w + 0.5 && q.x < p.x + p.w + 0.5 && p.y < q.y + q.h + 0.5 && q.y < p.y + p.h + 0.5);
   const clash = clash0;
   if (defenses) for (let i = 0, tries = 0; i < 3 && tries < 60; tries++) { const k = r(); const t = k < 0.35 ? 'barricada' : k < 0.7 ? 'zanja' : 'abrojos'; const w = t === 'abrojos' ? 1.6 + r() * 0.8 : 2.6 + r() * 1.4; const p = { t, x: +(0.5 + r() * (W - w - 1)).toFixed(1), y: +(5.8 + r() * (H / 2 - 5.8 - 0.8)).toFixed(1), w: +w.toFixed(1), h: t === 'abrojos' ? 0.9 : 0.5 }; const m = { t, x: +(W - p.x - p.w).toFixed(1), y: +(H - p.y - p.h).toFixed(1), w: p.w, h: p.h }; if (clash(p) || clash(m) || (p.x < m.x + m.w + .5 && m.x < p.x + p.w + .5 && p.y < m.y + m.h + .5 && m.y < p.y + p.h + .5)) continue; out.push(p, m); i++; }
@@ -48,15 +48,23 @@ export function riverBlocked(s, pose, ign) {
 }
 export const inForest = (s, u) => terrainAt(s, u) === 'forest';
 export const onHill = (s, u) => terrainAt(s, u) === 'hill';
-// coste multiplicado: terreno difícil (bosque) x2; subir colina (movimiento limitado) x2
+// Movimiento limitado (la mitad del movimiento = coste x2): atravesar zanjas, barricadas o puentes, o subir una colina (terrain p.5, p.9, p.21)
 export function moveFactor(s, from, to, ign) {
   if (!s.terrain) return 1; ign = ign || {};
-  if (touches(s, from, 'barricada') || touches(s, to, 'barricada') || touches(s, from, 'zanja') || touches(s, to, 'zanja') || touches(s, from, 'abrojos') || touches(s, to, 'abrojos')) return 2;
-  if (touches(s, from, 'villa') || touches(s, to, 'villa') || (!ign.forest && (touches(s, from, 'forest') || touches(s, to, 'forest'))) || (!ign.ford && (touches(s, from, 'ford') || touches(s, to, 'ford'))) || touches(s, from, 'bridge') || touches(s, to, 'bridge')) return 2;
+  if (touches(s, from, 'barricada') || touches(s, to, 'barricada') || touches(s, from, 'zanja') || touches(s, to, 'zanja')) return 2;
+  if (touches(s, from, 'bridge') || touches(s, to, 'bridge')) return 2;
   if (!ign.hill && terrainAt(s, to) === 'hill' && terrainAt(s, from) !== 'hill') return 2; // Montañeses: sin penalización en terreno inclinado
   return 1;
 }
 
+// Terreno difícil (bosques, vados, villas, abrojos): solo cuesta el doble la parte del movimiento en que la unidad está dentro (terrain p.5: «aunque sean parciales»)
+export const DIFFICULT = ['forest', 'ford', 'villa', 'abrojos'];
+export function isDifficultAt(s, pose, ign) { ign = ign || {}; return DIFFICULT.some(k => !(k === 'forest' && ign.forest) && !(k === 'ford' && ign.ford) && touches(s, pose, k)); }
+export function difficultLen(s, a, b, ign) { // longitud (UD) del tramo recto a->b en la que la unidad toca terreno difícil
+  if (!s.terrain || !s.terrain.length) return 0; const L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 1e-9) return 0; const n = Math.max(1, Math.ceil(L / 0.05)); let inside = 0;
+  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, a: a.a }; if (isDifficultAt(s, p, ign)) inside += L / n; }
+  return inside;
+}
 // profundidad (UD) de bosque que atraviesa el segmento a->b
 export function forestDepth(s, a, b) {
   if (!s.terrain) return 0; const L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 1e-6) return 0; const n = Math.ceil(L / 0.1); let d = 0;
@@ -91,9 +99,9 @@ export function mountainBlocks(s, a, b) {
 // Abrojos: secciones (4 franjas del frente) que tocan una ficha a lo largo del recorrido o al terminar
 export function abrojosSections(s, from, to, u) {
   const ab = (s.terrain || []).filter(q => q.t === 'abrojos'); if (!ab.length) return 0; const hit = new Set();
-  const n = Math.max(2, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 0.25));
+  const n = Math.max(2, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 0.1));
   for (let i = 0; i <= n; i++) { const t = i / n; const da = G.norm(to.a - from.a); const pose = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: G.norm(from.a + da * t) }; const r = G.right(pose.a), f = G.fwd(pose.a);
-    for (let k = 0; k < 4; k++) for (const j of [-1, 0, 1]) { const off = (k - 1.5) * G.UNIT_W / 4; const p = { x: pose.x + r.x * off + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * off + f.y * j * G.UNIT_D / 2 }; if (ab.some(q => inR({ x: q.x - 0.1, y: q.y - 0.1, w: q.w + 0.2, h: q.h + 0.2 }, p))) hit.add(k); } }
+    for (let k = 0; k < 4; k++) for (const j of [-1, -0.5, 0, 0.5, 1]) for (const e of [-0.5, 0, 0.5]) { const off = (k - 1.5 + e) * G.UNIT_W / 4; const p = { x: pose.x + r.x * off + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * off + f.y * j * G.UNIT_D / 2 }; if (ab.some(q => inR({ x: q.x - 0.1, y: q.y - 0.1, w: q.w + 0.2, h: q.h + 0.2 }, p))) hit.add(k); } }
   return hit.size;
 }
 

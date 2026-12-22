@@ -537,7 +537,7 @@ export function doOption(D, s, uid, optId, extra = {}) {
     setMode(o.mode === 'forced' ? 'forced' : (o.mode || 'normal'));
     if (s.phase !== 'skirmish' && o.mode === 'forced') { u.mvLeft = mv * 2; u.forced = true; }
     { const TRm = TRmod; const pa = { x: u.x, y: u.y, a: u.a }; if (['ford', 'barricada', 'zanja'].some(k => TRm.touches(s, pa, k) || TRm.touches(s, o.pose, k))) u.crossed = true; }
-    { const n = TRmod.abrojosSections(s, from, o.pose, u); if (n && !C(D, u).art && u.abrojosT !== s.turn) { u.abrojosT = s.turn; let w = 0; const rolls = []; for (let i = 0; i < n; i++) { const r = d6(s); rolls.push(r); if (r === 6) w++; } log(s, `${C(D, u).name} cruza abrojos (${n} secciones): ${rolls.join(',')} → ${w} heridas`, {}); u.pendingAbrojos = w; } }
+    { const n = TRmod.abrojosSections(s, from, o.pose, u); if (n && !C(D, u).art && u.abrojosT !== s.turn) { u.abrojosT = s.turn; let w = 0; const rolls = []; for (let i = 0; i < n; i++) { const r = d6(s); rolls.push(r); if (r === 6) w++; } log(s, `${C(D, u).name} cruza abrojos (${n} secciones): ${rolls.join(',')} → ${w} heridas`, { kind: 'abrojos', u: u.id, n, rolls, w, from: { x: from.x, y: from.y, a: from.a }, to: { x: o.pose.x, y: o.pose.y, a: o.pose.a }, turn: s.turn }); u.pendingAbrojos = w; } }
     { const g = u.lineId && s.lines && s.lines[u.lineId]; if (g && g.dir == null) { const dx = o.pose.x - u.x, dy = o.pose.y - u.y; if (Math.hypot(dx, dy) >= 0.3) { g.dir = Math.atan2(dy, dx); log(s, 'La línea avanza en una dirección común', {}); } } }
     { // atravesar unidades amigas (regla): si quien atraviesa está rota o en huida, la atravesada se rompe; si atraviesa a una Rota, también pasa a Rota
       const n = Math.max(2, Math.ceil(G.dist(from, o.pose) / 0.35)); const crossed = new Set();
@@ -549,7 +549,7 @@ export function doOption(D, s, uid, optId, extra = {}) {
     u.x = o.pose.x; u.y = o.pose.y; u.a = o.pose.a; u.mvLeft = Math.max(0, +(u.mvLeft - o.cost).toFixed(3)); markMove(); overlapFix(D, s, u);
     if (u.pendingAbrojos) { const w = u.pendingAbrojos; u.pendingAbrojos = 0; K.wound(D, s, u, w, 'abrojos'); if (u.st !== 'dead') K.applyMoral(D, s, u, {}); }
     if (TRmod.touches(s, o.pose, 'ford') && u.form) { log(s, `${C(D, u).name} pierde su formación en el vado`, {}); u.form = null; }
-    log(s, `${C(D, u).name} ${o.mode === 'forced' ? 'marcha forzada' : o.kind === 'free' ? 'maniobra' : 'avanza'} (${(o.cost || 0).toFixed(1)} UD)`, { kind: 'move', u: u.id, from, to: { x: u.x, y: u.y, a: u.a }, mode: o.mode });
+    log(s, `${C(D, u).name} ${o.mode === 'forced' ? 'marcha forzada' : o.kind === 'free' ? 'maniobra' : 'avanza'} (${(o.cost || 0).toFixed(1)} UD)`, { kind: 'move', u: u.id, from, to: { x: u.x, y: u.y, a: u.a }, mode: o.mode, cost: o.cost, lab: o.label });
     if (o.kind === 'free') { if (o.noCharge) u.noCharge = true; if (o.label.startsWith('giro libre') && !o.rombo) u.freeTurn = true; if (o.rombo) u.freeTurn = true; }
     if (!hasAb(D, s, u, 'hostigadores') && !(u.mode === 'reduced') && C(D, u).shooter && u.mode === 'normal') u.noShoot = true;
     if (u.mode === 'forced') u.noShoot = true; if (C(D, u).art) u.noShoot = true;

@@ -120,3 +120,6 @@ Informe completo en tools/RULESAUDIT.md. `audit/oracle.mjs` recalcula desde el T
 
 ## Oráculo ampliado (2026-12-22)
 Detalle en tools/RULESAUDIT.md. Nuevos: modelo de formaciones/habilidades/terreno/fortaleza/General, 72 sondas dirigidas, oráculo de escenarios de campaña, modo WORLD. 7 fallos reales más corregidos (el 7.º, vínculo copiado al guardar/continuar en combate pendiente): unidades «a caballo» no montadas, villa (réplica), vado (+1/+1), zanja (prioridad y ataque directo), montaña (sin disparo), «otros enemigos» en todos contra todos.
+
+## Ampliación del oráculo (2026-12-22, 2ª)
+Cubre ahora fortalezas (daño a estructuras, fuego, escalada, colateral), puentes, coste de movimiento por terreno difícil, abrojos, visibilidad limitada, niebla de guerra, flancos protegidos, dromedarios y eventos compuestos; escenarios con re-OCR. Siete fallos reales del motor corregidos (puentes, fuego de la infantería, puerta de piedra, escalada, terreno difícil/cargas, elefantes y camellos, secciones de abrojos). Detalle en `tools/RULESAUDIT.md`.

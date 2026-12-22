@@ -10,7 +10,7 @@ const BOW_ONLY = new Set(['disparos-certeros', 'recarga-rapida', 'a-favor-del-vi
 const MELEE_ONLY_BAD = new Set(['disparos-certeros', 'recarga-rapida', 'a-favor-del-viento', 'a-cubierto', 'cambia-el-viento', 'disparos-imposibles', 'mala-vision']);
 
 const isCamel = (D, x) => /camell|dromedari/i.test(C(D, x).name);
-const terrorOf = (D, s, x, y) => hasAb(D, s, x, 'terror') || (!!s.cfg.opts?.dromedarios && isCamel(D, x) && isMounted(D, y) && !isCamel(D, y));
+const terrorOf = (D, s, x, y) => hasAb(D, s, x, 'terror') || (!!s.cfg.opts?.dromedarios && isCamel(D, x) && isMounted(D, y) && !C(D, y).ele && !isCamel(D, y)); // p.46: «caballos enemigos (incluyendo carros)»: los elefantes no son caballos
 export function drawCard(D, s, who) {
   if (!s.deckDraw.length) { s.deckDraw = shuffle(s, s.deckDiscard); s.deckDiscard = []; s.flags.reshuffled = (s.flags.reshuffled || 0) + 1; }
   if (!s.deckDraw.length) return null; return s.deckDraw.pop();

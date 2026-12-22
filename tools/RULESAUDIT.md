@@ -38,13 +38,28 @@ Jabalinas (dos disparos, un solo chequeo de moral); moral tras melé en la misma
 ### Pruebas de mutación (todas detectadas salvo lo indicado)
 31 mutantes (`python3 -I audit/mutate.py`): moral, críticos/pifias, heridas, alcance, robo, límites de órdenes, flanco, 12 formaciones/habilidades/terreno, 5 eventos, 5 terreno y los 7 fallos reales corregidos (re-rotos a propósito). Todos DETECTADOS por el oráculo o las sondas.
 
+## Segunda ampliación (2026-12-22): fortalezas, terreno, opciones, eventos y escenarios
+**Nuevo en `audit/oracle.mjs`**: tabla de estructuras (Dureza/Resistencia de muralla, torre, puerta, torre de asedio, puentes), ataque a estructuras (ST-ATACANTE/ARIETE/PUERTA-DISPARO/DADOS/ALCANCE/IMPACTOS/2ªTIRADA/DAÑO/ACUMULA/DERRUMBE/COLATERAL), fuego (ST-FUEGO-MATERIAL/ATACANTE/DADOS/TIRADA/MARCA/TURNO, ST-APAGAR, ST-FUEGO-PIEDRA), escalada (ST-ESCALA-*), coste de movimiento por terreno difícil (MOV-COSTE-TERRENO), abrojos (TER-ABROJOS-*), visibilidad limitada (DISP-VIS-ALCANCE, penalización −1/−1 a más de 2 UD), niebla de guerra (FOG-VISIBLE, FOG-REOCULTA, FOG-DISPARA, −1/−1 contra oculta), flancos protegidos (+1 de moral por flanco en MORAL-VALOR) y dromedarios (Terror solo a caballos y carros, chequeo obligatorio).
+**Sondas** (`audit/oracle_probe.mjs`, 108): 11a–11i fortalezas (ariete, artillería, elefantes, fuego, escalada, colateral, puentes), 12 coste de terreno y carga, 13a–13e opciones, 14 abrojos, y 10 eventos compuestos (Romper línea, Quebrar moral, Terreno inestable, Héroes, Veteranos, Sin cuartel, Aguantad, Bajas de oficiales, Perros de guerra, Emboscada).
+**Escenarios** (`audit/oracle_scen.mjs`): re-OCR a 300 ppp de las págs. del PDF; ya se verifican Cartagena (liderazgo/rendición) e Ilipa (liderazgo): 35 cifras, 0 fallos. Lo que el libro no trae (Betis y Guadalquivir sin página de despliegue en el PDF, premio de reemplazo romano en Cartagena, reemplazos de las batallas púnicas, el resto de campañas) está **dentro del oráculo** (lista `SIN_FUENTE`, 5 entradas, cada una recontrastada con el texto del libro).
+**Reglas fuera del oráculo, declaradas en el propio oráculo** (`FUERA`, impreso en cada informe de `run_oracle.mjs`): FORT-ASALTO-MELE, FORT-MOV-TORRE, FORT-REPLIEGUE, PUENTE-MOV, OPT-LINEA, EV-COMBINADOS, ESC-SIN-LIBRO.
+
+### Fallos reales del motor corregidos (14–20)
+14. Puentes: Dureza/Resistencia de madera 7/7 y piedra 8/8 (tenían los valores de muralla).
+15. Fuego: la infantería nunca podía incendiar (los blancos dependían de arietes/elefantes).
+16. La puerta de piedra no se incendiaba aunque «la puerta siempre es de madera».
+17. Escalada: quien ya estaba arriba seguía «subiendo» a niveles inexistentes.
+18. Terreno difícil: se doblaba TODO el movimiento en vez de solo el tramo dentro, y las cargas ignoraban el coste del terreno.
+19. Dromedarios: los elefantes también se asustaban (el libro dice «caballos, incluyendo carros»).
+20. Abrojos: contaba mal las secciones afectadas (muestreo por la línea central); ahora cruza o contacta cualquier sección.
+
+### Mutantes
++13 de estructuras, +4 de movimiento, +8 de opciones, +3 de abrojos y +11 de eventos: todos DETECTADOS (varios solo tras añadir una sonda: «fuego daña antes de tiempo», «carga sin terreno», «emboscada con una sola unidad», «romper línea también en empate»).
+
 ## Sin verificar (lo que sigue fuera del oráculo)
-- Fortaleza: asalto completo (escalada por niveles, arietes, torres de asedio, fuego, derrumbes, daño colateral, abrojos) y combate desde torre/atalaya; solo se verifica el disparo a unidades en muralla y las piedras.
-- Eventos con decisión o efecto compuesto (Emboscada, Jabalinas, Héroes, Veteranos, Sin cuartel, Sin sorpresas, Repetir tirada, Suerte, Perros de guerra…): solo los numéricos están en sondas.
-- Terreno de movimiento (coste doble, giros, movimiento limitado), puentes y abrojos, niebla/visibilidad/flancos protegidos.
-- Escenarios: solo las cifras de las campañas II Púnica e Hispania (el resto del libro de campañas no tiene texto utilizable: OCR dañado; págs. Betis y Guadalquivir ausentes; Cartagena premio romano e Ilipa liderazgo ilegibles).
+Ver la lista `FUERA` de `audit/oracle.mjs` (asalto cuerpo a cuerpo desde escalada/torre de asedio contra ocupantes de muralla o torre, movimiento de torres, repliegue en fortaleza, movimiento sobre puentes, «Avance en línea», eventos de elección como Repetir tirada/Suerte/Testudo) y `SIN_FUENTE` de `audit/oracle_scen.mjs` (cifras que el libro no trae).
 - Habilidades de General con efecto especial (fx): el oráculo las omite en el cálculo exacto.
 - La definición de «montada» es por nombre de carta (el libro no da lista).
 
 ## Rendimiento
-SLOW 0. ~4–8 s por partida del oráculo; las sondas tardan ~20 s.
+SLOW 0. ~4–8 s por partida del oráculo; las sondas tardan ~2,5 min (108); cada mutante ~4 min.

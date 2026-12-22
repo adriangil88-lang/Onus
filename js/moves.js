@@ -67,13 +67,15 @@ const adv = (p, d) => G.advance(p, d);
 export function moveOptions(D, s, u, budget, opts = {}) {
   u.ign = terrIgn(D, s, u); // Montaraces / Montañeses / Anfibios
   if (u.garr || u.climb) return [];
-  const out = new Map(); const add = (pose, cost, label, extra) => {
+  const out = new Map(); const add = (pose, cost, label, extra, segs) => {
     let fac = TR.moveFactor(s, G.poseOf(u), pose, u.ign); if (fac < 2 && s.fort && (FT.gateTouch(s, G.poseOf(u), u) || FT.gateTouch(s, pose, u))) fac = 2; // salir/entrar por puerta: movimiento limitado
     const da = Math.abs(G.norm(pose.a - u.a)); const here = G.poseOf(u);
     // vado: no se puede girar dentro de él; terreno difícil (bosque, vado, villa, abrojos): giros de hasta 45º, que siguen costando 1 UD
     if (da > 1e-3 && !u.ign?.ford && (TR.touches(s, here, 'ford') || TR.touches(s, pose, 'ford'))) return;
-    if (fac > 1 && da > 45 * DEG + 1e-3 && ['forest', 'villa', 'abrojos'].filter(k => !(k === 'forest' && u.ign?.forest)).some(k => TR.touches(s, here, k) || TR.touches(s, pose, k))) return;
-    if (fac > 1 && ['forest', 'villa', 'abrojos', 'ford'].filter(k => !(k === 'forest' && u.ign?.forest) && !(k === 'ford' && u.ign?.ford)).some(k => TR.touches(s, here, k) || TR.touches(s, pose, k))) { const tc = Math.min(cost, Math.ceil(da / (90 * DEG) - 1e-9)); cost = (cost - tc) * fac + tc; } else cost *= fac;
+    const dT = TR.isDifficultAt(s, here, u.ign) || TR.isDifficultAt(s, pose, u.ign);
+    if (dT && da > 45 * DEG + 1e-3 && ['forest', 'villa', 'abrojos'].filter(k => !(k === 'forest' && u.ign?.forest)).some(k => TR.touches(s, here, k) || TR.touches(s, pose, k))) return;
+    if (segs) for (const [a0, b0] of segs) cost += TR.difficultLen(s, a0, b0, u.ign); // solo el tramo dentro del terreno difícil cuesta el doble
+    if (fac > 1 && dT) { const tc = Math.min(cost, Math.ceil(da / (90 * DEG) - 1e-9)); cost = (cost - tc) * fac + tc; } else cost *= fac;
     if (cost > budget + 1e-9) return; const k = poseKey(pose); const prev = out.get(k);
     if (prev && prev.cost <= cost) return;
     out.set(k, { pose: { x: R(pose.x), y: R(pose.y), a: R(G.norm(pose.a), 1000) }, cost: R(cost, 100), label, ...(extra || {}) });
@@ -84,9 +86,9 @@ export function moveOptions(D, s, u, budget, opts = {}) {
   const maxd = Math.floor(budget / step) * step;
   const angs = [30, 45, 60, 90, 135, 180].map(a => a * DEG);
   const unitsTurn = (a) => Math.ceil(a / (90 * DEG) - 1e-9);
-  const cand = [];
+  const cand = []; // [pose, coste base, etiqueta, tramos rectos]
   // avance recto
-  for (let d = step; d <= maxd + 1e-9; d += step) cand.push([adv(start, d), d, 'avance']);
+  for (let d = step; d <= maxd + 1e-9; d += step) cand.push([adv(start, d), d, 'avance', [[start, adv(start, d)]]]);
   // pivotar y avanzar / avanzar y pivotar
   for (const side of ['L', 'R']) for (const an of angs) {
     const t = unitsTurn(an); if (t > budget) continue;
@@ -95,25 +97,25 @@ export function moveOptions(D, s, u, budget, opts = {}) {
     const rot = (p) => { let q = p; let rem = an; while (rem > 1e-9) { const k = Math.min(rem, 90 * DEG); q = pivot(q, side, k); rem -= k; } return q; };
     const pp = rot(start);
     cand.push([pp, t, 'giro']);
-    for (let d = step; d + t <= budget + 1e-9; d += step) cand.push([adv(pp, d), t + d, 'giro+avance']);
-    for (let d1 = step; d1 + t <= budget + 1e-9; d1 += step) { const q = adv(start, d1); const q2 = rot(q); cand.push([q2, d1 + t, 'avance+giro']); for (let d2 = step; d1 + t + d2 <= budget + 1e-9; d2 += step) cand.push([adv(q2, d2), d1 + t + d2, 'avance+giro+avance']); }
+    for (let d = step; d + t <= budget + 1e-9; d += step) cand.push([adv(pp, d), t + d, 'giro+avance', [[pp, adv(pp, d)]]]);
+    for (let d1 = step; d1 + t <= budget + 1e-9; d1 += step) { const q = adv(start, d1); const q2 = rot(q); cand.push([q2, d1 + t, 'avance+giro', [[start, q]]]); for (let d2 = step; d1 + t + d2 <= budget + 1e-9; d2 += step) cand.push([adv(q2, d2), d1 + t + d2, 'avance+giro+avance', [[start, q], [q2, adv(q2, d2)]]]); }
   }
-  for (const [p, c, l] of cand) { if (c > budget + 1e-9) continue; if (!inBoard(s, u, p)) continue; if (!poseFree(s, u, p)) continue; if (!sweepOK(D, s, u, start, p)) continue; add(p, c, l); }
+  for (const [p, c, l, sg] of cand) { if (c > budget + 1e-9) continue; if (!inBoard(s, u, p)) continue; if (!poseFree(s, u, p)) continue; if (!sweepOK(D, s, u, start, p)) continue; add(p, c, l, undefined, sg); }
   return [...out.values()];
 }
 // Movimiento reducido en todas direcciones (mantiene orientación) y giro libre (sobre el centro)
 export function freeOptions(D, s, u, budget, opts = {}) {
   u.ign = terrIgn(D, s, u); // Montaraces / Montañeses / Anfibios
   const out = new Map(); const start = G.poseOf(u);
-  const add = (pose, cost, label) => { cost *= TR.moveFactor(s, G.poseOf(u), pose, u.ign); if (cost > budget + 1e-9) return; const k = poseKey(pose); const prev = out.get(k); if (prev && prev.cost <= cost) return; out.set(k, { pose: { x: R(pose.x), y: R(pose.y), a: R(G.norm(pose.a), 1000) }, cost: R(cost), label }); };
+  const add = (pose, cost, label, sg) => { if (sg) cost += TR.difficultLen(s, sg[0], sg[1], u.ign); cost *= TR.moveFactor(s, G.poseOf(u), pose, u.ign); if (cost > budget + 1e-9) return; const k = poseKey(pose); const prev = out.get(k); if (prev && prev.cost <= cost) return; out.set(k, { pose: { x: R(pose.x), y: R(pose.y), a: R(G.norm(pose.a), 1000) }, cost: R(cost), label }); };
   const rotTurns = opts.rotCost ?? 0; // coste del giro libre (hostigadores 1, romboidales 0)
   const f = G.fwd(u.a), r = G.right(u.a);
   const dirs = []; for (let k = 0; k < 8; k++) { const th = k * 45 * DEG; dirs.push([f.x * Math.cos(th) + r.x * Math.sin(th), f.y * Math.cos(th) + r.y * Math.sin(th), k]); }
-  for (const [dx, dy, k] of dirs) for (let d = 0.5; d <= budget + 1e-9; d += 0.5) { const p = { x: u.x + dx * d, y: u.y + dy * d, a: u.a }; add(p, d, 'lateral'); }
+  for (const [dx, dy, k] of dirs) for (let d = 0.5; d <= budget + 1e-9; d += 0.5) { const p = { x: u.x + dx * d, y: u.y + dy * d, a: u.a }; add(p, d, 'lateral', [start, p]); }
   const rots = [-180, -150, -120, -90, -60, -45, -30, 30, 45, 60, 90, 120, 150, 180].map(a => a * DEG);
   for (const th of rots) {
     const p0 = { x: u.x, y: u.y, a: G.norm(u.a + th) }; add(p0, rotTurns, 'giro libre');
-    for (let d = 0.5; d + rotTurns <= budget + 1e-9; d += 0.5) add(adv(p0, d), rotTurns + d, 'giro libre+avance');
+    for (let d = 0.5; d + rotTurns <= budget + 1e-9; d += 0.5) add(adv(p0, d), rotTurns + d, 'giro libre+avance', [p0, adv(p0, d)]);
   }
   const res = []; for (const o of out.values()) { if (!inBoard(s, u, o.pose) || !poseFree(s, u, o.pose) || !sweepOK(D, s, u, start, o.pose)) continue; res.push(o); }
   return res;
@@ -182,7 +184,8 @@ export function chargeOptions(D, s, u, budget, opts = {}) {
         // se exige un contacto razonable: al menos 1 sección; limitamos offsets que dejan muy pocos contactos salvo envolver
         const pose = cp.pose;
         let turn = Math.abs(G.norm(pose.a - u.a)); const turns = Math.ceil(turn / (90 * DEG) - 1e-9);
-        const cost = turns + G.dist(start, pose);
+        let cost = turns + G.dist(start, pose) + TR.difficultLen(s, start, pose, u.ign); // el terreno difícil cuesta el doble también al cargar (terrain p.5: «no impide cargar»)
+        { const fl = TR.moveFactor(s, start, pose, u.ign); if (fl > 1) cost = (cost - turns) * fl + turns; }
         if (cost > budget + 1e-9) continue;
         // debe acercarse "desde fuera" del lado atacado
         const nn = SIDES[side].n(e); const rel = { x: start.x - e.x, y: start.y - e.y };

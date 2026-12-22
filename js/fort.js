@@ -79,7 +79,8 @@ export function structTargets(D, s, u, mode) {
     if (!G.inFrontHalf(u, p)) continue;
     // Solo pueden dañar estructuras: artillería de asedio (disparo) y elefantes (cuerpo a cuerpo, solo madera o puerta)
     if (mode === 'shoot' && !c.art) continue; if (mode === 'melee' && !(u.ram || (c.ele && (q.mat === 'madera' || q.t === 'gate')))) continue;
-    if (mode === 'melee') { if (d > 0.52) continue; const secs = u.ram ? 4 : Math.max(1, Math.min(4 + (u.ext?.l || 0) + (u.ext?.r || 0), Math.ceil(Math.min(G.UNIT_W, q.w + 0.4) / 0.5 - 1e-9))); out.push({ piece: q.id, t: q.t, dist: +d.toFixed(2), dice: secs }); }
+    if (mode === 'fire' && (u.ram || c.ele || c.art)) continue; // prender fuego: cualquier unidad cuerpo a cuerpo con antorchas (terrain p.27), no arietes ni elefantes ni artillería
+    if (mode === 'melee' || mode === 'fire') { if (d > 0.52) continue; const secs = u.ram ? 4 : Math.max(1, Math.min(4 + (u.ext?.l || 0) + (u.ext?.r || 0), Math.ceil(Math.min(G.UNIT_W, q.w + 0.4) / 0.5 - 1e-9))); out.push({ piece: q.id, t: q.t, dist: +d.toFixed(2), dice: secs }); }
     else { if (q.t === 'gate') continue; if (d > c.rng[1] + 1e-9) continue; out.push({ piece: q.id, t: q.t, dist: +d.toFixed(2), dice: d <= c.rng[1] / 2 ? 4 : 2 }); }
   }
   return out;
@@ -92,8 +93,8 @@ export function attackStruct(D, s, u, pieceId, mode) {
   let fumbles = 0;
   const roll = () => { let r = d6(s); if ((prof || mode === 'shoot') && r === 1) { r = d6(s); if (r === 1 && mode === 'shoot') fumbles++; } return r; }; // artillería: repite el 1; segundo 1 = gran error de disparo
   const ok = (r, b) => r === 6 || (r !== 1 && r + b > q.dur);
-  let hits = 0, dmg = 0; for (let i = 0; i < tg.dice; i++) { const r = roll(); if (ok(r, Math.max(1, A))) hits += r === 6 ? 2 : 1; } // crítico: 6 = doble impacto
-  for (let i = 0; i < hits; i++) { const r = roll(); if (ok(r, Math.max(1, H))) dmg += r === 6 ? 2 : 1; } // crítico: 6 = 2 de daño
+  let hits = 0, dmg = 0; const hr = [], wr = []; for (let i = 0; i < tg.dice; i++) { const r = roll(); hr.push(r); if (ok(r, Math.max(1, A))) hits += r === 6 ? 2 : 1; } // crítico: 6 = doble impacto
+  for (let i = 0; i < hits; i++) { const r = roll(); wr.push(r); if (ok(r, Math.max(1, H))) dmg += r === 6 ? 2 : 1; } // crítico: 6 = 2 de daño
   for (let i = 0; i < fumbles; i++) { // gran error: tirada para herir contra una unidad amiga a menos de 2 UD (elige el contrario: la más cara)
     const fr = s.units.filter(x => x !== u && x.st !== 'dead' && x.placed && teamOf(s, x.owner) === teamOf(s, u.owner) && Math.hypot(x.x - u.x, x.y - u.y) < 2 + 0.5 && !x.gen);
     if (!fr.length) { log(s, `${C(D, u).name}: disparo fallido (gran error sin amigos cerca)`, {}); continue; }
@@ -102,7 +103,7 @@ export function attackStruct(D, s, u, pieceId, mode) {
   }
   q.dmg += dmg; if (mode === 'shoot') u.shot = true; else u.fought = true;
   const nm = { wall: 'muralla', gate: 'puerta', tower: 'torre', bridge: 'puente', villa: 'villa' }[q.t];
-  log(s, `${C(D, u).name} ${mode === 'shoot' ? 'dispara a' : 'ataca'} ${q.t === 'bridge' ? 'el' : 'la'} ${nm} (${tg.dice} dados): ${hits} impactos, ${dmg} daños (${q.dmg}/${q.res})`, { kind: 'struct', atk: u.id, piece: q.id });
+  log(s, `${C(D, u).name} ${mode === 'shoot' ? 'dispara a' : 'ataca'} ${q.t === 'bridge' ? 'el' : 'la'} ${nm} (${tg.dice} dados): ${hits} impactos, ${dmg} daños (${q.dmg}/${q.res})`, { kind: 'struct', atk: u.id, piece: q.id, mode, dice: tg.dice, hr, wr, hits, dmg, dmgTot: q.dmg });
   (s.markers.structs = s.markers.structs || []).push({ atk: u.id, piece: q.id });
   if (q.t === 'bridge') { bridgeHit(D, s, q, dmg); return dmg; }
   if (dmg) collateral(D, s, q, dmg, (x, w) => K.kill(D, s, x, w), (x, w) => K.wound(D, s, x, w, 'daño colateral'));
@@ -168,6 +169,7 @@ export function advanceClimbs(D, s, owner) {
   for (const u of s.units.filter(x => x.owner === owner && x.climb && x.st !== 'dead')) {
     const q = pieceById(s, u.climb.piece); if (!q || !q.alive) { u.climb = null; continue; }
     if (u.st !== 'ok') { u.climb = null; continue; }
+    if (u.climb.lvl >= heightOf(q)) continue; // ya está arriba (combatiendo): no sigue subiendo
     u.climb.lvl++; log(s, `${C(D, u).name} sube a nivel ${u.climb.lvl}/${heightOf(q)}`, { kind: 'climb', u: u.id }); if (u.climb.lvl < heightOf(q)) { stones(D, s, u, q); if (u.st === 'dead') continue; }
     if (u.climb.lvl >= heightOf(q)) {
       const occ = occupantOf(s, q.id);
@@ -189,7 +191,8 @@ export function afterFortFight(D, s) {
 export function collateral(D, s, q, dmg, killFn, woundFn) {
   const occ = occupantOf(s, q.id); if (!occ) return;
   if (!q.alive && (q.t === 'tower' || q.t === 'villa')) { killFn(occ, 'estructura destruida'); return; }
-  const E = C(D, occ).def[1] + (occ.hero ? 1 : 0) + 3; let w = 0; for (let i = 0; i < dmg; i++) { const r = d6(s); if (r === 6 || (r !== 1 && r + 3 > E)) w++; }
+  const E = C(D, occ).def[1] + (occ.hero ? 1 : 0) + 3; let w = 0; const rolls = []; for (let i = 0; i < dmg; i++) { const r = d6(s); rolls.push(r); if (r === 6 || (r !== 1 && r + 3 > E)) w++; }
+  log(s, `Daño colateral a ${C(D, occ).name}: ${w} heridas`, { kind: 'collat', piece: q.id, occ: occ.id, dmg, rolls, w, a2: E - 3 });
   if (w) woundFn(occ, w);
   if (!q.alive) { occ.garr = null; breakLinks(s, occ); }
 }
@@ -207,7 +210,7 @@ export function assignRams(D, s) {
 
 // Fuego: unidades cuerpo a cuerpo en contacto con madera (n-1 dados, necesita >=2 secciones); el daño se aplica al final de cada turno
 export function fireTargets(D, s, u) {
-  return structTargets(D, s, u, 'melee').filter(x => { const q = pieceById(s, x.piece); return q && q.mat === 'madera' && !u.ram && !C(D, u).ele && x.dice - 1 >= 1; }).map(x => ({ ...x, dice: x.dice - 1, mode: 'fire' }));
+  return structTargets(D, s, u, 'fire').filter(x => { const q = pieceById(s, x.piece); return q && (q.mat === 'madera' || q.t === 'gate') && !u.ram && !C(D, u).ele && x.dice - 1 >= 1; }).map(x => ({ ...x, dice: x.dice - 1, mode: 'fire' }));
 }
 // Disparo incendiario: tiradores (no honderos ni artillería) contra madera, 1 dado menos; el impacto+daño pone marcadores de fuego (no de daño)
 export function fireShootTargets(D, s, u) {
@@ -218,20 +221,20 @@ export function fireShootTargets(D, s, u) {
 export function attackFireShoot(D, s, u, pieceId) {
   const q = pieceById(s, pieceId); const tg = fireShootTargets(D, s, u).find(x => x.piece === pieceId); if (!tg) throw new Error('no se puede incendiar a distancia');
   const [A, H] = attackStats(D, s, u, { shooting: true }); const ok = (r, b) => r === 6 || (r !== 1 && r + b > q.dur);
-  let hits = 0, f = 0; for (let i = 0; i < tg.dice; i++) if (ok(d6(s), Math.max(1, A))) hits++;
-  for (let i = 0; i < hits; i++) if (ok(d6(s), Math.max(1, H))) f++;
+  let hits = 0, f = 0; const hr = [], wr = []; for (let i = 0; i < tg.dice; i++) { const r = d6(s); hr.push(r); if (ok(r, Math.max(1, A))) hits++; }
+  for (let i = 0; i < hits; i++) { const r = d6(s); wr.push(r); if (ok(r, Math.max(1, H))) f++; }
   q.fireNew = (q.fireNew || 0) + f; u.shot = true;
   for (const c of s.units.filter(x => x.climb && x.climb.piece === q.id)) c.climb = null;
-  log(s, `${C(D, u).name} dispara proyectiles incendiarios (${tg.dice} dados): ${hits} impactos, ${f} focos`, { kind: 'fire', piece: q.id }); return f;
+  log(s, `${C(D, u).name} dispara proyectiles incendiarios (${tg.dice} dados): ${hits} impactos, ${f} focos`, { kind: 'fire', piece: q.id, atk: u.id, mode: 'shoot', dice: tg.dice, hr, wr, f }); return f;
 }
 export function attackFire(D, s, u, pieceId) {
   const q = pieceById(s, pieceId); const tg = fireTargets(D, s, u).find(x => x.piece === pieceId); if (!tg) throw new Error('no se puede incendiar');
   const [A, H] = attackStats(D, s, u, { contact: true }); const ok = (r, b) => r === 6 || (r !== 1 && r + b > q.dur);
-  let hits = 0, f = 0; for (let i = 0; i < tg.dice; i++) if (ok(d6(s), Math.max(1, A))) hits++;
-  for (let i = 0; i < hits; i++) if (ok(d6(s), Math.max(1, H))) f++;
+  let hits = 0, f = 0; const hr = [], wr = []; for (let i = 0; i < tg.dice; i++) { const r = d6(s); hr.push(r); if (ok(r, Math.max(1, A))) hits++; }
+  for (let i = 0; i < hits; i++) { const r = d6(s); wr.push(r); if (ok(r, Math.max(1, H))) f++; }
   q.fireNew = (q.fireNew || 0) + f; u.fought = true;
   for (const c of s.units.filter(x => x.climb && x.climb.piece === q.id)) c.climb = null;
-  log(s, `${C(D, u).name} intenta incendiar (${tg.dice} dados): ${hits} impactos, ${f} focos`, { kind: 'fire', piece: q.id }); return f;
+  log(s, `${C(D, u).name} intenta incendiar (${tg.dice} dados): ${hits} impactos, ${f} focos`, { kind: 'fire', piece: q.id, atk: u.id, mode: 'melee', dice: tg.dice, hr, wr, f }); return f;
 }
 // Al derrumbarse una estructura incendiada, sus focos pasan a partes iguales a las estructuras de madera en contacto a ambos lados; el sobrante lo coloca el defensor
 export function spreadFire(D, s, q) {
