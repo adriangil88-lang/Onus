@@ -35,18 +35,25 @@ export function poseFree(s, u, pose, ignore = []) {
 }
 // barrido: la unidad no puede atravesar enemigos (ni amigas en formación especial o trabadas)
 export function sweepOK(D, s, u, from, to, ignore = []) {
-  const n = Math.max(2, Math.ceil(G.dist(from, to) / 0.35 + Math.abs(G.norm(to.a - from.a)) / (30 * DEG)));
-  for (let i = 1; i < n; i++) {
-    const t = i / n; const da = G.norm(to.a - from.a);
-    const p = { ...u, x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: G.norm(from.a + da * t) };
-    if (FT.blocksPose(s, p, 0.02, u) || TR.riverBlocked(s, p, u.ign) || TR.touches(s, p, 'lake')) return false;
-    for (const o of others(s, u)) {
-      if (ignore.includes(o.id) || (u.stack === 'main' && u.stackWith === o.id)) continue;
-      const block = isFoe(s, o.owner, u.owner) || o.form && o.form !== 'bravura' || inLink(s, o) || u.form && u.form !== 'bravura' || (o.st === 'flee' && C(D, o).ele);
-      if (block && G.unitsOverlap(p, o, 0.06)) return false;
+  const n = Math.max(2, Math.ceil(G.dist(from, to) / 0.35 + Math.abs(G.norm(to.a - from.a)) / (15 * DEG) - 0.01)); // muestreo más fino y robusto al redondeo del ángulo (±0.001 rad no debe cambiar el nº de pasos y con ello la legalidad)
+  // giro de ±180º: el signo de norm() es ambiguo (depende del redondeo del ángulo). Si el centro se desplaza lateralmente, el sentido lo da ese lado (pivote sobre la esquina frontal);
+  // si no hay desplazamiento lateral (giro sobre el sitio), vale cualquiera de los dos sentidos: el jugador elige y basta con que uno esté libre.
+  let da0 = G.norm(to.a - from.a), both = false;
+  if (Math.abs(da0) > Math.PI - 0.02) { const r0 = G.right(from.a); const lat = (to.x - from.x) * r0.x + (to.y - from.y) * r0.y; if (Math.abs(lat) > 0.05) da0 = (lat > 0 ? -1 : 1) * Math.abs(da0); else both = true; }
+  const run = (da) => {
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      const p = { ...u, x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: G.norm(from.a + da * t) };
+      if (FT.blocksPose(s, p, 0.02, u) || TR.riverBlocked(s, p, u.ign) || TR.touches(s, p, 'lake')) return false;
+      for (const o of others(s, u)) {
+        if (ignore.includes(o.id) || (u.stack === 'main' && u.stackWith === o.id)) continue;
+        const block = isFoe(s, o.owner, u.owner) || o.form && o.form !== 'bravura' || inLink(s, o) || u.form && u.form !== 'bravura' || (o.st === 'flee' && C(D, o).ele);
+        if (block && G.unitsOverlap(p, o, 0.06)) return false;
+      }
     }
-  }
-  return true;
+    return true;
+  };
+  return both ? (run(Math.abs(da0)) || run(-Math.abs(da0))) : run(da0);
 }
 export const inLink = (s, o) => s.links.some(l => l.a === o.id || l.b === o.id);
 export const linksOf = (s, u) => s.links.filter(l => l.a === u.id || l.b === u.id);
@@ -75,7 +82,7 @@ export function moveOptions(D, s, u, budget, opts = {}) {
     const dT = TR.isDifficultAt(s, here, u.ign) || TR.isDifficultAt(s, pose, u.ign);
     if (dT && da > 45 * DEG + 1e-3 && ['forest', 'villa', 'abrojos'].filter(k => !(k === 'forest' && u.ign?.forest)).some(k => TR.touches(s, here, k) || TR.touches(s, pose, k))) return;
     if (segs) for (const [a0, b0] of segs) cost += TR.difficultLen(s, a0, b0, u.ign); // solo el tramo dentro del terreno difícil cuesta el doble
-    if (fac > 1 && dT) { const tc = Math.min(cost, Math.ceil(da / (90 * DEG) - 1e-9)); cost = (cost - tc) * fac + tc; } else cost *= fac;
+    if (fac > 1 && dT) { const tc = Math.min(cost, Math.ceil(da / (90 * DEG) - 5e-3)); cost = (cost - tc) * fac + tc; } else cost *= fac;
     if (cost > budget + 1e-9) return; const k = poseKey(pose); const prev = out.get(k);
     if (prev && prev.cost <= cost) return;
     out.set(k, { pose: { x: R(pose.x), y: R(pose.y), a: R(G.norm(pose.a), 1000) }, cost: R(cost, 100), label, ...(extra || {}) });
@@ -85,7 +92,7 @@ export function moveOptions(D, s, u, budget, opts = {}) {
   const step = 0.5;
   const maxd = Math.floor(budget / step) * step;
   const angs = [30, 45, 60, 90, 135, 180].map(a => a * DEG);
-  const unitsTurn = (a) => Math.ceil(a / (90 * DEG) - 1e-9);
+  const unitsTurn = (a) => Math.ceil(a / (90 * DEG) - 5e-3);
   const cand = []; // [pose, coste base, etiqueta, tramos rectos]
   // avance recto
   for (let d = step; d <= maxd + 1e-9; d += step) cand.push([adv(start, d), d, 'avance', [[start, adv(start, d)]]]);
@@ -183,7 +190,7 @@ export function chargeOptions(D, s, u, budget, opts = {}) {
         if (cp.contact < 1) continue;
         // se exige un contacto razonable: al menos 1 sección; limitamos offsets que dejan muy pocos contactos salvo envolver
         const pose = cp.pose;
-        let turn = Math.abs(G.norm(pose.a - u.a)); const turns = Math.ceil(turn / (90 * DEG) - 1e-9);
+        let turn = Math.abs(G.norm(pose.a - u.a)); const turns = Math.ceil(turn / (90 * DEG) - 5e-3);
         let cost = turns + G.dist(start, pose) + TR.difficultLen(s, start, pose, u.ign); // el terreno difícil cuesta el doble también al cargar (terrain p.5: «no impide cargar»)
         { const fl = TR.moveFactor(s, start, pose, u.ign); if (fl > 1) cost = (cost - turns) * fl + turns; }
         if (cost > budget + 1e-9) continue;

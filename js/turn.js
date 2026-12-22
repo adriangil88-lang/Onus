@@ -419,7 +419,7 @@ export function playOrder(D, s, cardIdx, params = {}) {
   switch (ord.id) {
     case 'avance-caballeria': case 'apunten-disparen': case 'movilizacion-total': case 'ordenes-del-general': case 'por-todos-los-dioses': case 'movilizacion-general': case 'movilizacion': case 'tanteo': case 'escaramuza': case 'retirada-organizada': {
       const elig = new Set(orderTargets(D, s, o, ord, cardIdx).map(u => u.id));
-      if (['avance-caballeria', 'apunten-disparen', 'movilizacion-total', 'ordenes-del-general', 'por-todos-los-dioses'].includes(ord.id) && !params.targets) tg = [...elig].map(i => U(s, i));
+      if (['avance-caballeria', 'apunten-disparen', 'movilizacion-total', 'ordenes-del-general', 'por-todos-los-dioses'].includes(ord.id) && !(params.targets && params.targets.length)) tg = [...elig].map(i => U(s, i));
       tg = tg.filter(u => elig.has(u.id)); check(actLimit(D, s, o, ord)); if (!tg.length) throw new Error('sin objetivos');
       consume(); tg.forEach(act); if (ord.id === 'por-todos-los-dioses') s.flags.dioses = o; if (ord.id === 'retirada-organizada') tg.forEach(u => { u.retreatOnly = true; });
       break; }

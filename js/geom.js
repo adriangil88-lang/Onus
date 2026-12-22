@@ -43,7 +43,7 @@ export function overlapDepth(pa, pb) {
   }
   return min;
 }
-export function rectsOverlap(ra, rb, tol = 0.02) { return overlapDepth(corners(ra), corners(rb)) > tol; }
+export function rectsOverlap(ra, rb, tol = 0.02) { return overlapDepth(corners(ra), corners(rb)) > tol + 1e-6; } // +1e-6: un solape exactamente igual a la tolerancia no debe depender del ruido de coma flotante
 export function unitsOverlap(ua, ub, tol = 0.02) {
   for (const a of footprint(ua)) for (const b of footprint(ub)) if (rectsOverlap(a, b, tol)) return true;
   return false;

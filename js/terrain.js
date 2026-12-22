@@ -19,7 +19,9 @@ export function genTerrain(s, seed, level = 1, river = false, defenses = false) 
   }
   return out;
 }
-const inR = (q, p) => p.x >= q.x && p.x <= q.x + q.w && p.y >= q.y && p.y <= q.y + q.h;
+const EPS_T = 1e-6; // el redondeo del ángulo (1.571 vs π/2) y el ruido de coma flotante no deben decidir un empate de borde: un campo y su reflejo deben dar lo mismo
+const inR = (q, p) => p.x >= q.x - EPS_T && p.x <= q.x + q.w + EPS_T && p.y >= q.y - EPS_T && p.y <= q.y + q.h + EPS_T; // borde incluido (terreno que se toca: bosque, colina…)
+const inRx = (q, p) => p.x > q.x + EPS_T && p.x < q.x + q.w - EPS_T && p.y > q.y + EPS_T && p.y < q.y + q.h - EPS_T; // borde excluido (río y lago bloquean: rozar el borde no es estar dentro)
 export function terrainAt(s, p) { if (!s.terrain) return null; for (const q of s.terrain) if (q.alive !== false && inR(q, p)) return q.t; return null; }
 // Villa = estructura de madera con dos mitades (Dureza 7 / Resistencia 7 cada una): se convierten en dos piezas dañables e incendiables
 export function splitVillas(s) {
@@ -35,7 +37,7 @@ export function splitVillas(s) {
 export function touches(s, pose, type) {
   if (!s.terrain) return false; const f = G.fwd(pose.a), r = G.right(pose.a);
   for (const q of s.terrain) { if ((type === 'lake' ? (q.t !== 'lake' && q.t !== 'mountain') : q.t !== type) || q.alive === false) continue;
-    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { const p = { x: pose.x + r.x * i * G.UNIT_W / 2 + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * i * G.UNIT_W / 2 + f.y * j * G.UNIT_D / 2 }; if (inR(q, p)) return true; } }
+    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { const p = { x: pose.x + r.x * i * G.UNIT_W / 2 + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * i * G.UNIT_W / 2 + f.y * j * G.UNIT_D / 2 }; if ((type === 'lake' ? inRx : inR)(q, p)) return true; } }
   return false;
 }
 // río: bloquea salvo en vados/puentes (todos los puntos de la huella dentro del río deben estar en un cruce)
@@ -43,7 +45,7 @@ export function riverBlocked(s, pose, ign) {
   if (ign?.ford) return false; // Anfibios: los ríos son vados
   if (!s.terrain || !s.terrain.some(q => q.t === 'river')) return false; const f = G.fwd(pose.a), r = G.right(pose.a);
   for (const i of [-1, -0.5, 0, 0.5, 1]) for (const j of [-1, -0.5, 0, 0.5, 1]) { const p = { x: pose.x + r.x * i * G.UNIT_W / 2 + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * i * G.UNIT_W / 2 + f.y * j * G.UNIT_D / 2 };
-    if (s.terrain.some(q => q.t === 'river' && inR(q, p)) && !s.terrain.some(q => (q.t === 'ford' || (q.t === 'bridge' && q.alive !== false)) && inR(q, p))) return true; }
+    if (s.terrain.some(q => q.t === 'river' && inRx(q, p)) && !s.terrain.some(q => (q.t === 'ford' || (q.t === 'bridge' && q.alive !== false)) && inR(q, p))) return true; }
   return false;
 }
 export const inForest = (s, u) => terrainAt(s, u) === 'forest';
@@ -61,7 +63,7 @@ export function moveFactor(s, from, to, ign) {
 export const DIFFICULT = ['forest', 'ford', 'villa', 'abrojos'];
 export function isDifficultAt(s, pose, ign) { ign = ign || {}; return DIFFICULT.some(k => !(k === 'forest' && ign.forest) && !(k === 'ford' && ign.ford) && touches(s, pose, k)); }
 export function difficultLen(s, a, b, ign) { // longitud (UD) del tramo recto a->b en la que la unidad toca terreno difícil
-  if (!s.terrain || !s.terrain.length) return 0; const L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 1e-9) return 0; const n = Math.max(1, Math.ceil(L / 0.05)); let inside = 0;
+  if (!s.terrain || !s.terrain.length) return 0; const L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 1e-9) return 0; const n = Math.max(1, Math.ceil(L / 0.02)); let inside = 0; // muestreo fino: con 0.05 el coste por terreno difícil diferia hasta 0.02 UD entre un campo y su reflejo
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, a: a.a }; if (isDifficultAt(s, p, ign)) inside += L / n; }
   return inside;
 }

@@ -123,3 +123,6 @@ Detalle en tools/RULESAUDIT.md. Nuevos: modelo de formaciones/habilidades/terren
 
 ## Ampliación del oráculo (2026-12-22, 2ª)
 Cubre ahora fortalezas (daño a estructuras, fuego, escalada, colateral), puentes, coste de movimiento por terreno difícil, abrojos, visibilidad limitada, niebla de guerra, flancos protegidos, dromedarios y eventos compuestos; escenarios con re-OCR. Siete fallos reales del motor corregidos (puentes, fuego de la infantería, puerta de piedra, escalada, terreno difícil/cargas, elefantes y camellos, secciones de abrojos). Detalle en `tools/RULESAUDIT.md`.
+
+## Oráculo 3 (2026-12-22)
+Tercer oráculo independiente (invariantes, monotonía, repetición determinista y simetrías giro 180°/espejo, opciones completas). Detalle, IDs y límites en tools/RULESAUDIT.md y en `FUERA3` de audit/oracle3.mjs. Cinco fallos reales del motor corregidos (giros de 180° dependientes del redondeo, muestreo del terreno difícil, bordes de terreno, conteo de giros, tolerancia de solape).

@@ -63,3 +63,14 @@ Ver la lista `FUERA` de `audit/oracle.mjs` (asalto cuerpo a cuerpo desde escalad
 
 ## Rendimiento
 SLOW 0. ~4–8 s por partida del oráculo; las sondas tardan ~2,5 min (108); cada mutante ~4 min.
+
+## Oráculo 3 (2026-12-22): independiente de los otros dos, de otra clase
+`audit/oracle3.mjs` + `audit/run_oracle3.mjs` (`WORLD=1 PLAIN=1 NOEV=1 node audit/run_oracle3.mjs N semilla`). No recalcula tiradas ni reglas: comprueba propiedades que cualquier partida correcta debe cumplir, así que no hereda los errores de lectura del libro de los oráculos 1 y 2.
+- **A (invariantes de estado, tras cada acción)**: A-NUM (sin NaN/Infinity), A-CARTA-DUP/CONSERVA/BAJA (cada carta en un solo sitio y total constante), A-MANO, A-ID, A-ESTADO, A-HERIDAS, A-MUERTA-ENLAZADA, A-FUERA-MAPA, A-DUEÑO, A-VINCULO*, A-SOLAPE (penetración por SAT), A-FASE/ACTIVO.
+- **B (monotonía)**: turno, final, nadie resucita, heridas solo suben (salvo órdenes de curación), veteranía, cartas, dueño, general, ejército.
+- **C-REPLAY**: rejugar la acción sobre un clon del estado previo da exactamente el estado posterior (determinismo, sin estado oculto).
+- **D (metamórficas)**: D-GIRO180 (girar el campo 180° e intercambiar bandos) y D-ESPEJO (reflejar izquierda/derecha) deben dar el mismo resultado transformado; D-OPCION compara la opción elegida y D-OPCION-CONJUNTO **todas** las opciones de la unidad; D-PERSIGUE la persecución tras embestir. E-LOG-HERIDAS: el registro cuadra con las heridas.
+- **Mutantes** (`python3 -I audit/mutate3.py`): carta duplicada, heridas que se reinician, flanco derecho doble, una dirección menos en el movimiento libre: 4/4 detectados.
+- **Fallos reales del motor hallados por el oráculo 3 y corregidos**: (1) los giros de ±180° sobre el sitio dependían del redondeo del ángulo (opción legal o no según 1.571 vs π/2): ahora vale cualquiera de los dos sentidos y el muestreo del barrido es más fino y robusto; (2) el coste por terreno difícil se muestreaba cada 0.05 UD (diferencias de 0.02 entre un campo y su reflejo): ahora 0.02; (3) tocar el borde de un terreno contaba o no según el ruido de coma flotante: ahora el borde no es «dentro» (±1e-6); (4) el número de giros de 90° dependía del redondeo del ángulo a 3 decimales (coste ±1): tolerancia 5e-3; (5) `rectsOverlap` con solape exactamente igual a la tolerancia: +1e-6.
+- **Fallos del oráculo (falsos positivos) corregidos**: estructuras de fortaleza, líneas de marcha, últimos movimientos y zonas de fortaleza no se transformaban; el id de persecución `pm0` es un índice, se remapea por pose; baseline de cartas por partida.
+- **Límites**: lista `FUERA3` dentro de `audit/oracle3.mjs` (el runner la imprime). Resumen: sin giro de 180° con fortaleza (geometría fija por propietario), cargas automáticas con desempate no simétrico, solapes tras huida, bordes exactos de presupuesto/cono de línea (todo INFO, no violación).
