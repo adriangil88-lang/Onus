@@ -14,9 +14,9 @@ function mkWorld(seed) {
   const NP = [2, 2, 2, 3, 4, 5, 6][seed % 7]; const FFA = NP > 2 && r(13);
   const teams = FFA ? Array.from({ length: NP }, (_, i) => i) : NP === 3 ? [0, 1, 1] : NP === 5 ? [0, 1, 0, 1, 1] : Array.from({ length: NP }, (_, i) => i % 2);
   const pts = NP > 2 ? 900 : 700;
-  const players = Array.from({ length: NP }, (_, i) => { const f = facs[(seed * (i + 3) + i * 5) % 12]; const gl = D.genList.filter(g => g.faction === f); const gen = gl[0]?.id || 'sine-nomine'; return { faction: f, gen, gens2: [], units: E.autoArmy(D, tmp, f, pts, gen), vet: {} }; });
+  const players = Array.from({ length: NP }, (_, i) => { const f = facs[(seed * (i + 3) + i * 5) % 12]; const gl = D.genList.filter(g => g.faction === f); const gen = process.env.PLAIN ? 'sine-nomine' : (gl[0]?.id || 'sine-nomine'); return { faction: f, gen, gens2: [], units: E.autoArmy(D, tmp, f, pts, gen), vet: {} }; });
   const fort = NP === 2 && !FFA && r(12);
-  return { points: pts, seed, players, teams, sides: FFA ? players.map((_, i) => i % 2) : undefined, terrain: r(1) || r(2), river: r(3), defenses: r(11), atalayas: r(15), fort: fort ? { mat: 'madera', segs: 3, towers: 2 } : undefined, opts: { alwaysActive: r(4), noRandom: r(5), vis: r(6), reforzadas: r(7), dromedarios: r(8), flancos: r(9), fog: r(10), alternos: NP > 2 && r(16), faseAliada: NP > 2 && r(17), linea: r(18) } };
+  return { points: pts, seed, players, teams, sides: FFA ? players.map((_, i) => i % 2) : undefined, terrain: r(1) || r(2), river: r(3), defenses: r(11), atalayas: r(15), fort: fort ? { mat: 'madera', segs: 3, towers: 2 } : undefined, opts: { alwaysActive: r(4), noRandom: r(5), vis: !process.env.EXACT && r(6), reforzadas: r(7), dromedarios: !process.env.EXACT && r(8), flancos: !process.env.EXACT && r(9), fog: !process.env.EXACT && r(10), alternos: NP > 2 && r(16), faseAliada: NP > 2 && r(17), linea: r(18) } };
 }
 const t0 = Date.now(); let acts = 0, games = 0, turns = [], ends = {}, slow = 0;
 for (let i = 0; i < N; i++) {

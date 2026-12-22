@@ -73,6 +73,15 @@ export function nearDefense(s, u) {
   return false;
 }
 
+// Zanja o barricada entre el atacante y el defensor (terrain p.21-22): pegada al defensor (<0.35 UD) y cruzada por la línea que une ambos
+export function obstacleBetween(s, u, vs) {
+  if (!s.terrain || !vs) return null; let res = null;
+  for (const q of s.terrain) { if (q.t !== 'barricada' && q.t !== 'zanja') continue; const e = { x: q.x - 0.35, y: q.y - 0.35, w: q.w + 0.7, h: q.h + 0.7 };
+    if (!inR(e, { x: u.x, y: u.y }) && !nearDefense({ terrain: [q] }, u)) continue;
+    let cross = false; for (let i = 0; i <= 40 && !cross; i++) { const t = i / 40; if (inR(q, { x: vs.x + (u.x - vs.x) * t, y: vs.y + (u.y - vs.y) * t })) cross = true; }
+    if (cross && (q.t === 'zanja' || !res)) res = q.t; }
+  return res;
+}
 // Montañas: bloquean la línea de visión (el segmento a-b atraviesa su contorno)
 export function mountainBlocks(s, a, b) {
   if (!s.terrain) return false; const ms = s.terrain.filter(q => q.t === 'mountain'); if (!ms.length) return false; const L = Math.hypot(b.x - a.x, b.y - a.y); const n = Math.max(4, Math.ceil(L / 0.1));

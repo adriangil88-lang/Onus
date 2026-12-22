@@ -1,5 +1,5 @@
 // ONUS! — núcleo: datos derivados, RNG, estado, estadísticas, moral. Reglas según el reglamento (Draco Ideas).
-import { genTerrain, inForest, onHill, inVilla, nearDefense, touches as tTouches } from './terrain.js';
+import { genTerrain, inForest, onHill, inVilla, nearDefense, obstacleBetween, touches as tTouches } from './terrain.js';
 import * as G from './geom.js';
 
 export const ABIL = ['maniobrables','terror','jabalinas','embestir','profesionales','mortal','muro','precision','atletas','lanceros','romboidales','hostigadores','montaneses','montaraces','impetuosas','anfibios','firmeza','complementarias','bravura','falange','sarissas','punta','cuadro'];
@@ -15,7 +15,7 @@ export const d6 = (s) => 1 + Math.floor(rnd(s) * 6);
 export function shuffle(s, arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd(s) * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 
 // ---------- Datos derivados ----------
-const MOUNT_RE = /caballer|jinete|catafract|camell|elefant|carro|equites|hetairoi|prodromoi|palmiren|contari|cataphract|dromedari|piqueros montados|hippeis/i;
+const MOUNT_RE = /caballer|jinete|catafract|camell|elefant|carro|equites|hetairoi|prodromoi|palmiren|contari|cataphract|dromedari|piqueros montados|hippeis|a caballo|comagenos/i;
 const ART_RE = /balista|onagro|scorpion|carroballistae/i;
 export function makeData(raw) {
   const units = {}, gens = {}, orders = {}, events = {};
@@ -279,7 +279,7 @@ export function attackStats(D, s, u, ctx = {}) {
   const gOk = genActive(s, u);
   if (inRadius(D, s, u, 'att_plus1_radius') && !ctx.shooting) A += 1;
   if (u.garr && ctx.contact && ctx.vs && s.fort) { const hh = (x) => { const q = x.garr && s.fort.find(p => p.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(ctx.vs)) { A += 1; H += 1; } }
-  if (ctx.contact && ctx.vs && s.terrain?.length && tTouches(s, ctx.vs, 'ford') && !tTouches(s, u, 'ford')) A += 1; // defensor en la orilla frente a quien sale del vado
+  if (ctx.contact && ctx.vs && s.terrain?.length && tTouches(s, ctx.vs, 'ford') && !tTouches(s, u, 'ford')) { A += 1; H += 1; } // defensor en la orilla frente a quien sale del vado: altura = +1/+1 A (terrain p.5, p.9)
   if (u.brav && !ctx.shooting) { A += 1; H += 1; } // Bravura: +1/+1 de ataque cuerpo a cuerpo
   if (!ctx.shooting) {
     if (u.form === 'falange' && ctx.contact) { A += 1; H += 1; }
@@ -302,7 +302,7 @@ export function defStats(D, s, u, ctx = {}) {
   if (u.brav) { Dd -= 1; E -= 1; }
   if (u.form === 'muro') { Dd += 1; E += 1; }
   if (inForest(s, u)) { Dd += 1; E += 1; }
-  if (!ctx.shooting && nearDefense(s, u)) { Dd += 1; E += 1; }
+  if (!ctx.shooting && (ctx.vs ? (ctx.frontOnly !== false && obstacleBetween(s, u, ctx.vs)) : nearDefense(s, u))) { Dd += 1; E += 1; } // zanja/barricada solo si se ataca a través de ella y sin ataque directo (terrain p.21)
   if (inVilla(s, u) && !(ctx.atk && ctx.vs && inVilla(s, ctx.vs))) { const b = ctx.shooting ? 2 : 1; Dd += b; E += b; } // atacar a un enemigo dentro de la villa estando en ella pierde la bonificación
   if (u.garr) { Dd += 1; E += 1; }
   if (u.garr && s.fort) { // muralla, torre, atalaya, torre de asedio: +2/+0 C al defensor (la torre lo pierde si la atacan desde el interior de la fortaleza)

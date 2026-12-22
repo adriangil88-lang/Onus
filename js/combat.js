@@ -170,16 +170,17 @@ export function shootGeometry(D, s, a, d) {
   let obstructed = unitObs;
   if (unitObs && lvA > lvD && parab) { const dq = G.dist(from, q); if (mainHit < dq - mainHit) obstructed = false; } // obstáculo más cerca del atacante que del objetivo: sin penalización
   const hard = unitObs && !parab && lvA <= lvD && (lvA > 0 || lvD > 0); // oculto por completo desde la misma altura o menos: solo arqueros y onagros
-  if (TR.mountainBlocks(s, from, q)) obstructed = true;
+  let mount = false; if (TR.mountainBlocks(s, from, q)) { obstructed = true; mount = true; }
   const fdepth = TR.forestDepth(s, from, q);
   if (fdepth > 1.0 && parab && !TR.inForest(s, a)) obstructed = true;
-  return { dist, side: best.side, inFront, obstructed, hard, from, q, fdepth, parab };
+  return { dist, side: best.side, inFront, obstructed, hard, from, q, fdepth, parab, mount };
 }
 export function canShoot(D, s, a, d, why) {
   if (a.st === 'dead' || d.st === 'dead') return false; const c = C(D, a);
   if (!c.shooter) return false; if (M.inLink(s, a) || M.inLink(s, d)) return false;
   const g = shootGeometry(D, s, a, d); if (g.dist > c.rng[1] + 1e-9) return false; if (s.cfg.opts?.vis && g.dist > 6) return false; if (!g.inFront) return false;
   if (g.hard) return false;
+  if (g.mount) return false; // la montaña impide la línea de visión a cualquier altura (terrain p.7)
   if (g.fdepth > 1.0 && !g.parab) return false; // el bosque (>1 UD) impide disparar sin trayectoria parabólica
   return true;
 }
@@ -438,7 +439,7 @@ function sideBuildSimple(D, s, u, role) {
 
 // ---------- Melé ----------
 export function resolveMelee(D, s, f) {
-  const l = f.link; let aU = U(s, f.atk), dU = U(s, f.def);
+  const l = (f.link && (s.links.includes(f.link) ? f.link : s.links.find(x => (x.a === f.atk && x.b === f.def) || (x.a === f.def && x.b === f.atk)))) || f.link; f.link = l; let aU = U(s, f.atk), dU = U(s, f.def); // tras guardar/continuar (JSON) el combate pendiente lleva una copia del vínculo: se vuelve a enlazar con el real
   if (!l || aU.st === 'dead' || dU.st === 'dead') return;
   const A = sideBuildSimple(D, s, aU, 'att'), B = sideBuildSimple(D, s, dU, 'def');
   const evs = evTable(D, s, f, A, B, 'melee');
@@ -477,16 +478,17 @@ export function resolveMelee(D, s, f) {
   };
   const sdA = A, sdB = B;
   const attA = base(A, B, 'att'), attB = base(B, A, 'def');
-  const alliesOnB = Math.min(1, M.unitLinks(s, dU.id).filter(x => { const o = U(s, x.a === dU.id ? x.b : x.a); return o && o !== aU && sameTeam(s, o.owner, aU.owner); }).length); // p.52: «−1 si hay otros enemigos atacando a la unidad» (una sola vez, no por atacante)
-  const alliesOnA = Math.min(1, M.unitLinks(s, aU.id).filter(x => { const o = U(s, x.a === aU.id ? x.b : x.a); return o && o !== dU && sameTeam(s, o.owner, dU.owner); }).length);
+  const alliesOnB = Math.min(1, M.unitLinks(s, dU.id).filter(x => { const o = U(s, x.a === dU.id ? x.b : x.a); return o && o !== aU && isFoe(s, o.owner, dU.owner); }).length); // p.52: «−1 si hay otros enemigos atacando a la unidad» (una sola vez, no por atacante)
+  const alliesOnA = Math.min(1, M.unitLinks(s, aU.id).filter(x => { const o = U(s, x.a === aU.id ? x.b : x.a); return o && o !== dU && isFoe(s, o.owner, aU.owner); }).length);
   // penalizadores de lado y aliados (se aplican sobre la defensa y moral del que los sufre)
   const penB = sidePenOf(D, s, dU, M.touchedOn(l, dU.id)) + alliesOnB; const penA = sidePenOf(D, s, aU, M.touchedOn(l, aU.id)) + alliesOnA;
-  const defA = defStats(D, s, aU, { vs: dU, sidePen: penA, atk: true, others: alliesOnA }), defB = defStats(D, s, dU, { vs: aU, sidePen: penB, others: alliesOnB });
+  const direct = (u) => { const t = M.touchedOn(l, u.id); return (t.left || 0) + (t.right || 0) + (t.back || 0) > 0; }; // envolver anula la zanja/barricada
+  const defA = defStats(D, s, aU, { vs: dU, sidePen: penA, atk: true, others: alliesOnA, frontOnly: !direct(aU) }), defB = defStats(D, s, dU, { vs: aU, sidePen: penB, others: alliesOnB, frontOnly: !direct(dU) });
   const mk = (att, def, sd) => ({ who: sd.u?.owner, att: [Math.max(1, att[0] + sd.att[0]), Math.max(1, att[1] + sd.att[1])], prof: sd.prof, mortal: sd.mortal, rrHit: sd.rrHit, rrWound: sd.rrWound, suerte: sd.suerte });
   const SA = mk(attA, defA, A), SB = mk(attB, defB, B);
   const DA = { def: [defA[0] + A.def[0], defA[1] + A.def[1]] }, DB = { def: [defB[0] + B.def[0], defB[1] + B.def[1]] };
   // prioridad
-  const prio = (u, opp, sd) => { let p = 0; if (u.form === 'falange' && fresh && (l.na || l.nb) && (U(s, l.init) === opp || U(s, l.init) === u || true) && !l.fought0?.[u.id]) p = 1; if (hasAb(D, s, u, 'embestir') && !u.crossed && charging(u) && isInf(D, opp)) p = 1; if (hasAb(D, s, u, 'sarissas') && u.form === 'falange' && !l.fought0?.[u.id]) p = 2; if (!p && TR.onHill(s, u) && !TR.onHill(s, opp)) p = 1; if (!p && l.fort && u.garr) { const hh = (x) => { const q = x.garr && s.fort.find(z => z.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(opp)) p = 1; } if (!p && TR.touches(s, opp, 'ford') && !TR.touches(s, u, 'ford')) p = 1; return p; };
+  const prio = (u, opp, sd) => { let p = 0; if (u.form === 'falange' && fresh && (l.na || l.nb) && (U(s, l.init) === opp || U(s, l.init) === u || true) && !l.fought0?.[u.id]) p = 1; if (hasAb(D, s, u, 'embestir') && !u.crossed && charging(u) && isInf(D, opp)) p = 1; if (hasAb(D, s, u, 'sarissas') && u.form === 'falange' && !l.fought0?.[u.id]) p = 2; if (!p && TR.onHill(s, u) && !TR.onHill(s, opp)) p = 1; if (!p && l.fort && u.garr) { const hh = (x) => { const q = x.garr && s.fort.find(z => z.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(opp)) p = 1; } if (!p && TR.touches(s, opp, 'ford') && !TR.touches(s, u, 'ford')) p = 1; if (!p && u === dU && !direct(u) && TR.obstacleBetween(s, u, opp) === 'zanja') p = 1; /* zanja: el defensor daña antes (terrain p.22) */ return p; };
   let pA = prio(aU, dU, A), pB = prio(dU, aU, B);
   if (u_firstOnly(l, aU)) pA = pA;
   if (info.noPriority) { pA = 0; pB = 0; }
@@ -507,7 +509,7 @@ export function resolveMelee(D, s, f) {
       // recalcula ataque con heridas actuales (prioritario)
       const att0 = attackStats(D, s, live, { charging: charging(live), firstFight: fresh, vs: target, contact: true });
       const sdn = { ...sd, att: [Math.max(1, att0[0] + me.att[0]), Math.max(1, att0[1] + me.att[1])] };
-      const defn = defStats(D, s, target, { vs: live, sidePen: who === 'A' ? penB : penA, others: who === 'A' ? alliesOnB : alliesOnA }); const o = who === 'A' ? B : A;
+      const defn = defStats(D, s, target, { vs: live, sidePen: who === 'A' ? penB : penA, others: who === 'A' ? alliesOnB : alliesOnA, atk: who === 'B', frontOnly: who === 'A' ? !direct(dU) : !direct(aU) }); /* el atacante en una villa pierde su bonificación (terrain p.12) */ const o = who === 'A' ? B : A;
       const det = attackRoll(D, s, sdn, { def: [defn[0] + o.def[0], defn[1] + o.def[1]] }, dice + (me.hitDiceBonus || 0), 'melee');
       let w = det.wounds * me.dmgMul; if (o.halve) w = Math.floor(w / 2);
       return { w, det };
@@ -521,12 +523,12 @@ export function resolveMelee(D, s, f) {
       const f1 = first, f2 = first === 'A' ? 'B' : 'A';
       const r1 = doAtk(f1);
       apply(f1, r1.w); if (f1 === 'A') wA += r1.w; else wB += r1.w;
-      log(s, `Combate prioritario: ${C(D, f1 === 'A' ? aU : dU).name} ataca primero: ${r1.w} heridas`, { kind: 'melee', atk: aU.id, def: dU.id, prio: f1 });
+      log(s, `Combate prioritario: ${C(D, f1 === 'A' ? aU : dU).name} ataca primero: ${r1.w} heridas`, { kind: 'melee', atk: aU.id, def: dU.id, prio: f1, mode, who: f1, wf: r1.w, rd: r1.det });
       const second = f2 === 'A' ? aU : dU, firstU = f1 === 'A' ? aU : dU;
       if (r1.w && second.st !== 'dead' && second.st !== 'flee') { earlyChk.add(second); applyMoral(D, s, second, { sidePen: f2 === 'A' ? penA : penB, others: f2 === 'A' ? alliesOnA : alliesOnB, mod: (f2 === 'A' ? A : B).moralMod }, { auto: (f2 === 'A' ? A : B).autoPass }); }
       if (mode !== 'unico' && second.st !== 'dead' && second.st !== 'flee') {
         const r2 = doAtk(f2); apply(f2, r2.w); if (f2 === 'A') wA += r2.w; else wB += r2.w;
-        log(s, `${C(D, second).name} replica: ${r2.w} heridas`, {});
+        log(s, `${C(D, second).name} replica: ${r2.w} heridas`, { kind: 'melee2', atk: aU.id, def: dU.id, who: f2, wf: r2.w, rd: r2.det });
       }
     }
     if (aU.st === 'dead' || dU.st === 'dead') break;
