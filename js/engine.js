@@ -12,10 +12,9 @@ export const soloArmy = Core.soloArmy;
 export function newGame(D, cfg) { const s = Core.createGame(D, cfg); if (cfg.fort) s.fort = F.genFort(s, cfg.seed ?? 1, cfg.fortCfg); else if (cfg.atalayas) s.fort = F.genAtalayas(s, cfg.seed ?? 1); T.startSetup(D, s); return s; }
 
 // acción: { t, ... }
-const ASKT = new Set(['shoot', 'fight', 'event', 'next', 'endTurn', 'order', 'freeAct', 'lineAdvance', 'deploy', 'autoDeploy', 'general', 'chooseGen', 'opt']);
 export function apply(D, s, a) {
   if (s.pending?.kind === 'decide') { if (a.t !== 'decide') throw new Error('debes decidir'); const p = s.pending; s.pending = p.prev || null; return run(D, s, p.action, [...p.answers, a.v]); }
-  if (s.ask?.length && ASKT.has(a.t)) return run(D, s, a, []);
+  if (s.ask?.length && a.t !== 'noop') return run(D, s, a, []); // toda acción puede desembocar en una decisión del humano (p. ej. huir voluntariamente → elefante arrolla): ninguna queda fuera de run()
   return apply0(D, s, a);
 }
 function run(D, s, a, answers) { // reintento determinista: si falta una decisión humana se restaura el estado, se pregunta y se repite la acción con las respuestas

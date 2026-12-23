@@ -86,3 +86,10 @@ SLOW 0. ~4–8 s por partida del oráculo; las sondas tardan ~2,5 min (108); cad
 - **Observación**: `unitOptions` escribe una caché derivada `ign` en la unidad (se recalcula siempre); se ignora al comparar.
 - **Límites** (lista `FUERA4` dentro del oráculo): el orden de las cargas impetuosas lo decide el motor (por id) y no el jugador (el libro no lo aclara; falta ventana de elección); el despliegue automático empareja auxiliares por orden de aparición; solo se prueban 6 opciones por acción.
 
+
+## Oráculo 5 (2026-12-23): contrato de plataforma (`audit/oracle5.mjs`, `run_oracle5.mjs`, `scen5.mjs`, `mutate5.py`)
+IDs: H1-DESINCRONIA/H1-HASH/H1-PREVIA (dos copias, una por navegador, con las mismas acciones por JSON), H2-DESHACER/H2-REPETIR (deshacer y repetir), H3-W-ILEGAL/H3-DETERMINISTA/H3-PESOS/H3-PESO-MUERTO (IA y pesos), H4-ATASCO (vivacidad), H5-AJUSTE-PREVIO/H5-ELEFANTE/H5-ASK-ESCAPE (decisiones del jugador).
+Fallos reales corregidos:
+- «Plantar cara» a un elefante en huida se decidía con un ajuste previo global (`fightEle`) que cada navegador aplicaba distinto (desincronía online) y que contradice la norma de popup en el momento. Ahora: popup `ele-stand` para el humano; la IA decide por autoaprendizaje (pesos `eleYes`/`eleNo`). Ajuste de la interfaz eliminado. Test: `test/elestand.mjs`.
+- `engine.apply` solo protegía una lista cerrada de acciones frente a decisiones humanas: `flee` no estaba y la excepción interna escapaba. Ahora protege todas.
+Mutantes: 8/8 detectados. Los límites están dentro del oráculo (`FUERA5`).
