@@ -15,7 +15,7 @@ export function inBoard(s, u, pose) {
 }
 function others(s, u) { return s.units.filter(o => o !== u && o.st !== 'dead' && o.placed); }
 // ¿se puede estar en esa pose sin solapar? (amigas y enemigas)
-export const terrIgn = (D, s, u) => ({ forest: hasAb(D, s, u, 'montaraces'), hill: hasAb(D, s, u, 'montañeses'), ford: hasAb(D, s, u, 'anfibios') });
+export const terrIgn = (D, s, u) => ({ forest: hasAb(D, s, u, 'montaraces'), hill: hasAb(D, s, u, 'montaneses'), ford: hasAb(D, s, u, 'anfibios') });
 const sameT = (s, a, b) => !isFoe(s, a, b);
 // Solape permitido: (1) dentro de una fortaleza, unidades amigas encaradas sección con sección (una sola capa por unidad); (2) temporal: ambas activadas y la segunda aún no ha movido (la IA no lo usa)
 function overlapOK(s, u, o, t) {

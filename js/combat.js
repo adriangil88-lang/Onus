@@ -451,6 +451,8 @@ function sideBuildSimple(D, s, u, role) {
 }
 
 // ---------- Melé ----------
+// Solo lectura (para los oráculos): modificadores que los eventos aplican a cada bando de un enfrentamiento. Se debe llamar sobre una copia del estado: algunos efectos marcan unidades.
+export function inspectEffects(D, s, f) { const aU = U(s, f.atk), dU = U(s, f.def); const A = sideBuildSimple(D, s, aU, 'att'), B = sideBuildSimple(D, s, dU, 'def'); const evs = evTable(D, s, f, A, B, f.type || 'melee'); const info = buildEffects(D, s, f, A, B, evs, f.type || 'melee', {}); return { A, B, info }; }
 export function resolveMelee(D, s, f) {
   const l = (f.link && (s.links.includes(f.link) ? f.link : s.links.find(x => (x.a === f.atk && x.b === f.def) || (x.a === f.def && x.b === f.atk)))) || f.link; f.link = l; let aU = U(s, f.atk), dU = U(s, f.def); // tras guardar/continuar (JSON) el combate pendiente lleva una copia del vínculo: se vuelve a enlazar con el real
   if (!l || aU.st === 'dead' || dU.st === 'dead') return;
@@ -501,7 +503,7 @@ export function resolveMelee(D, s, f) {
   const SA = mk(attA, defA, A), SB = mk(attB, defB, B);
   const DA = { def: [defA[0] + A.def[0], defA[1] + A.def[1]] }, DB = { def: [defB[0] + B.def[0], defB[1] + B.def[1]] };
   // prioridad
-  const prio = (u, opp, sd) => { let p = 0; if (u.form === 'falange' && fresh && (l.na || l.nb) && (U(s, l.init) === opp || U(s, l.init) === u || true) && !l.fought0?.[u.id]) p = 1; if (hasAb(D, s, u, 'embestir') && !u.crossed && charging(u) && isInf(D, opp)) p = 1; if (hasAb(D, s, u, 'sarissas') && u.form === 'falange' && !l.fought0?.[u.id]) p = 2; if (!p && TR.onHill(s, u) && !TR.onHill(s, opp)) p = 1; if (!p && l.fort && u.garr) { const hh = (x) => { const q = x.garr && s.fort.find(z => z.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(opp)) p = 1; } if (!p && TR.touches(s, opp, 'ford') && !TR.touches(s, u, 'ford')) p = 1; if (!p && u === dU && !direct(u) && TR.obstacleBetween(s, u, opp) === 'zanja') p = 1; /* zanja: el defensor daña antes (terrain p.22) */ return p; };
+  const prio = (u, opp, sd) => { let p = 0; if (u.form === 'falange' && fresh && (l.na || l.nb) && (U(s, l.init) === opp || U(s, l.init) === u || true) && !l.fought0?.[u.id]) p = 1; if (hasAb(D, s, u, 'embestir') && !u.crossed && charging(u) && isInf(D, opp)) p = 1; if (hasAb(D, s, u, 'sarissas') && u.form === 'falange' && !l.fought0?.[u.id]) p = 2; if (!p && TR.onHill(s, u) && !TR.onHill(s, opp) && !hasAb(D, s, opp, 'montaneses')) p = 1; if (!p && l.fort && u.garr) { const hh = (x) => { const q = x.garr && s.fort.find(z => z.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(opp)) p = 1; } if (!p && TR.touches(s, opp, 'ford') && !TR.touches(s, u, 'ford')) p = 1; if (!p && u === dU && !direct(u) && TR.obstacleBetween(s, u, opp) === 'zanja') p = 1; /* zanja: el defensor daña antes (terrain p.22) */ return p; };
   let pA = prio(aU, dU, A), pB = prio(dU, aU, B);
   if (u_firstOnly(l, aU)) pA = pA;
   if (info.noPriority) { pA = 0; pB = 0; }

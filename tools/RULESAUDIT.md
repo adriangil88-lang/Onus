@@ -101,3 +101,13 @@ Fallos reales corregidos:
 - ui.js: el botón de activación gratuita enviaba `Number(id)` y los ids son cadenas ('a1' → NaN).
 - Los Generales mercenarios (Hidarnes, Sauromates I, Shimon, Espartaco) no se podían elegir con ninguna facción: ahora se ofrecen a todas.
 Mutantes: 11/11 detectados. Límites dentro del oráculo (`FUERA6`): pesos entrenados `data/ai_weights.json` no distribuidos (activo opcional), Sármatas de Sauromates sin límite de mercenarios, IA de despliegue sin la UD extra de Shimon, escenarios de D7 con semillas fijas.
+
+## Oráculo 7 (2026-12-23): comportamiento carta por carta (`audit/oracle7.mjs`, `run_oracle7.mjs`, `scen7.mjs`, `mutate7.py`)
+`node audit/run_oracle7.mjs`. Los oráculos anteriores solo comprobaban que el nombre de 18 órdenes y 11 eventos aparecía en el código; este los juega en escenarios construidos y compara el resultado con el TEXTO de la carta.
+- **E1-ORDEN**: las 28 órdenes (a quién activan, cuántas, límites del texto, curaciones, Augurios ±2 solo en mi turno, Estampida a 4 UD con animales propios y ajenos, Juntar Unidades, Traslado del General, Coordinar Oficiales al fin de turno, Retirada Organizada solo hacia atrás, etc.).
+- **E2-EVENTO**: modificadores de los 11 eventos sin cobertura previa (Ataque Combinado, Ataque en Profundidad, Cambia el Viento, Lanzad Jabalinas, Repetir Tirada, Picas contra Monturas, Trampas, General Herido, Testudo, Bien Coordinados, Sin Sorpresas) leídos con `inspectEffects` (nueva función de solo lectura en combat.js).
+- **E3-COBERTURA**: toda carta del mazo debe ejercitarse en algún oráculo dinámico.
+- **E4-HABILIDAD**: Montaraces, Montañeses (movimiento y combate), Anfibios, Firmeza, Atletas, Profesionales.
+- **E5-HABILIDAD-INEXISTENTE**: toda cadena que el motor pasa a `hasAb()` debe ser una habilidad real.
+Fallo real corregido: **Montañeses nunca tenía efecto**: `moves.js` buscaba la habilidad «montañeses» (con ñ) y las cartas usan «montaneses»; las 5 unidades con la habilidad (Cohors Cantabrorum, Catafractos Armenios, Dacios con Falx, Dacios Jabalineros Pesados, Sogdianos Montañeses) pagaban la penalización de colina. Además, siguiendo el texto del libro («ninguna penalización relativa al combate en terrenos inclinados»), el rival en lo alto de una colina ya no obtiene +1/+1 de ataque ni combate prioritario contra Montañeses.
+Mutantes: 24/24 detectados. Límites dentro del oráculo (`FUERA7`): E2 compara modificadores, no recomputa el combate; azar de Exploradores/Cuestión de Suerte; moral de Organizar Unidades; ambigüedad abierta de Ataque Combinado («el defensor decide a quién ataca»).

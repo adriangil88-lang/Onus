@@ -292,7 +292,7 @@ export function attackStats(D, s, u, ctx = {}) {
     if ((u.form === 'punta' || u.form === 'romb') && ctx.charging && ctx.firstFight) { A += 1; H += 1; }
     if (hasAb(D, s, u, 'embestir') && !u.crossed && ctx.charging && ctx.firstFight && ctx.vs && isInf(D, ctx.vs)) { A += 1; H += 1; }
     if (ctx.vs && isMounted(D, ctx.vs)) { const n = ((hasAb(D, s, u, 'lanceros') || hasAb(D, s, u, 'sarissas')) ? 1 : 0) + (u.form === 'falange' ? 1 : 0); A += n; H += n; } // Falange tiene Lanceros: modificadores acumulables contra montadas
-    if (ctx.vs && onHill(s, u) && !onHill(s, ctx.vs)) { A += 1; H += 1; }
+    if (ctx.vs && onHill(s, u) && !onHill(s, ctx.vs) && !hasAb(D, s, ctx.vs, 'montaneses')) { A += 1; H += 1; } // Montañeses: sin penalización en combate en terreno inclinado → no sufren la ventaja de altura del rival
     if (u.gen && gOk && g.fx === 'charge_att_plus1' && ctx.charging) { A += 1; H += 1; }
   }
   const pen = Math.floor(u.wounds / 3) + (u.st !== 'ok' ? 1 : 0) + (u.noOff ? 1 : 0);
