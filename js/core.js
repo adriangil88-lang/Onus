@@ -266,6 +266,7 @@ export function movePoints(D, s, u) {
   if (ok && u.gen && g.fx.includes('move_plus1') && g.fx.startsWith('unit:')) m += 1;
   if (u.stack === 'main') m += 1;
   if (u.paso) m += 1;
+  if (inRadius(D, s, u, 'move_plus1_radius')) m += 1; // Rasparaganus: +1 UD de movimiento a las unidades de su radio
   if (u.ram) m = Math.max(1, m - 1);
   return m;
 }
@@ -283,7 +284,6 @@ export function attackStats(D, s, u, ctx = {}) {
   const g = genOf(D, s, u);
   if (u.gen && genActive(s, u)) { A += g.att; H += g.att; }
   const gOk = genActive(s, u);
-  if (inRadius(D, s, u, 'att_plus1_radius') && !ctx.shooting) A += 1;
   if (u.garr && ctx.contact && ctx.vs && s.fort) { const hh = (x) => { const q = x.garr && s.fort.find(p => p.id === x.garr); return q ? (q.t === 'tower' || q.t === 'siege' ? 2 : 1) : 0; }; if (hh(u) > hh(ctx.vs)) { A += 1; H += 1; } }
   if (ctx.contact && ctx.vs && s.terrain?.length && tTouches(s, ctx.vs, 'ford') && !tTouches(s, u, 'ford')) { A += 1; H += 1; } // defensor en la orilla frente a quien sale del vado: altura = +1/+1 A (terrain p.5, p.9)
   if (u.brav && !ctx.shooting) { A += 1; H += 1; } // Bravura: +1/+1 de ataque cuerpo a cuerpo
@@ -303,6 +303,7 @@ export function defStats(D, s, u, ctx = {}) {
   const c = C(D, u); let Dd = c.def[0], E = c.def[1]; const g = genOf(D, s, u); const gOk = genActive(s, u);
   if (u.gen && gOk) { Dd += g.def; E += g.def; }
   if (inRadius(D, s, u, 'def_plus1_radius')) { Dd += 1; E += 1; }
+  if (inRadius(D, s, u, 'def_plus1_0_radius')) { Dd += 1; } // Mebarsapes: +1/+0 de defensa (carta impresa)
   if (u.hero) { Dd += 1; E += 1; }
   if (u.noOff) { Dd -= 1; E -= 1; }
   if (u.brav) { Dd -= 1; E -= 1; }

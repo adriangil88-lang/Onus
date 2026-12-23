@@ -8,8 +8,8 @@ import fs from 'fs'; import path from 'path';
 //  D6 ejércitos: cada facción puede formar un ejército válido (checkRules) con el generador automático.
 export const FUERA6 = [
   'D3 busca el nombre en el código (literal o prefijo); que se nombre no prueba que el efecto sea correcto: eso lo auditan los oráculos 1-3',
-  'D1 no compara las cifras de las cartas con el libro de cartas físico (sin fuente digital independiente aparte del propio reglamento)',
-  'D4 comprueba existencia y nombre de los archivos, no su contenido visual',
+  'D1 no compara las cifras de las cartas con la carta impresa: lo hace el oráculo 8 (audit/oracle8.mjs, a partir de las imágenes)',
+  'D4 comprueba existencia y nombre de los archivos, no su contenido visual (el oráculo 8 verifica las cartas contra su imagen)',
   'Las cartas de evento/orden cuyo efecto es genérico por tipo (act) se aceptan sin literal propio solo si figuran en la lista TIPO_GENERICO de este oráculo',
   'D6 usa un único presupuesto (700 puntos) por facción',
   'data/ai_weights.json (pesos entrenados) no se distribuye: solo existen champion/candidate/rejected; la IA arranca con DEFAULT_W y el 404 es esperado (PROGRESS.md). D4 lo trata como activo opcional',

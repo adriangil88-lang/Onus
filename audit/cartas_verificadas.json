@@ -1,0 +1,3369 @@
+{
+ "nota": "Cifras de cada carta leídas a ojo de la imagen impresa (barra inferior) el 2026-12-23 y contrastadas con data/units.json. Única discrepancia hallada: Emboscadores Nocturnos (la carta imprime 85, los datos decían 35). Los 132 recuentos de iconos de habilidad coinciden con los datos a ojo; el detector automático (círculos de Hough) da +1 en 3 cartas por el dibujo de fondo (lista arte_con_circulos, comprobadas a mano). Generales: las 45 cartas con imagen se leyeron a ojo (ataque, defensa, moral, radio, liderazgo, %, texto) el 2026-12-23; discrepancias halladas y corregidas: Rasparaganus (la carta da +1 UD de movimiento, los datos +1 de defensa) y Mebarsapes (la carta da +1/+0 de defensa, los datos +1/+0 de ataque).",
+ "cards": {
+  "partos-elefantes-indios": {
+   "sha1": "af535ef67120a9c910728b0874b5e5c1b44f9cce",
+   "stats": {
+    "cost": 250,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     4,
+     3
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 8,
+    "life": 9,
+    "move": 4
+   }
+  },
+  "partos-catafractos-de-choque": {
+   "sha1": "9b12623424f2a3c55c514b3e8d184459b8cf2248",
+   "stats": {
+    "cost": 250,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     8
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "partos-arqueros-nobles-a-caballo": {
+   "sha1": "b72596e0d597b53f6cf2ec2831837c32e8cfc9bd",
+   "stats": {
+    "cost": 150,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     3,
+     4
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "partos-arqueros-a-caballo": {
+   "sha1": "70441fcc88bb1b36698219f5d55a4f00469f5295",
+   "stats": {
+    "cost": 100,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     2,
+     6
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "partos-caballeria-noble": {
+   "sha1": "8318b769823daf870e15d76ae6559a46d1d6964f",
+   "stats": {
+    "cost": 180,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "partos-arqueros-de-elite": {
+   "sha1": "8fe3dd5e90e788a2a6ea51d6ec1a2fd11b6a47cf",
+   "stats": {
+    "cost": 180,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     8
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "romanos-guardia-pretoriana": {
+   "sha1": "bf040696235c12e58ad868f2e13100f088c9f46c",
+   "stats": {
+    "cost": 150,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     8
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-legionarios": {
+   "sha1": "ee42494b62b9299016d1e56a8c7c9a64c7881de5",
+   "stats": {
+    "cost": 100,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-evocati": {
+   "sha1": "1de930962ef726e0458e8aa53cba160d909dc644",
+   "stats": {
+    "cost": 150,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     8
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-cataphractarii": {
+   "sha1": "da2ea4ee259251fe0627df0b2cc7a679313e92d7",
+   "stats": {
+    "cost": 200,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     8
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "romanos-equites-singulares-augusti": {
+   "sha1": "8800e79137b13baccca70197218a9ea5c86cf9b1",
+   "stats": {
+    "cost": 230,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     6
+    ],
+    "moral": 9,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "romanos-carroballistae": {
+   "sha1": "fc32f04b1aebd9ae8418d6dd03d8de3a9a633272",
+   "stats": {
+    "cost": 170,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     5
+    ],
+    "def": [
+     6,
+     7
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "auxiliares-romanos-equites": {
+   "sha1": "e293fcb3f39c2fec8126a4f68f07d39d7231ae40",
+   "stats": {
+    "cost": 110,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "auxiliares-romanos-funditores": {
+   "sha1": "d76ea78294e717afc6a05fed8655e158fab62e99",
+   "stats": {
+    "cost": 70,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     4
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "auxiliares-romanos-equites-maurorum": {
+   "sha1": "8d420fced0da75d150e60589dc968f4ec49ecf9e",
+   "stats": {
+    "cost": 110,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "auxiliares-romanos-cohors-cantabrorum": {
+   "sha1": "46b1c073fa494e5e443d53a63d75a66cca865a37",
+   "stats": {
+    "cost": 110,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "auxiliares-romanos-cohors-gallorum": {
+   "sha1": "c85d2f042083d3552a660763478ed86573691864",
+   "stats": {
+    "cost": 80,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 8,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "auxiliares-romanos-cohors-syrorum-sagittariorum": {
+   "sha1": "6e1230be18f8a3fd6a2e72be3f7f0f0f56189fd0",
+   "stats": {
+    "cost": 150,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "auxiliares-romanos-cohors-brittonum": {
+   "sha1": "e7087d08f5103d50ad97f03c5568cfa941224704",
+   "stats": {
+    "cost": 70,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "mercenarios-gaesatai": {
+   "sha1": "d25fb9888783dc08bc7543cb0803c0b758c52594",
+   "stats": {
+    "cost": 70,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "mercenarios-batavos": {
+   "sha1": "6bb1997258e7f06b92926994ffb1dca29bb65566",
+   "stats": {
+    "cost": 75,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 8,
+    "move": 3
+   }
+  },
+  "mercenarios-longobardos": {
+   "sha1": "ee25682f4eda84c134b6d799be44f08582783d3b",
+   "stats": {
+    "cost": 100,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 2
+   }
+  },
+  "mercenarios-berserkir": {
+   "sha1": "36e4272e1c31643446ed1a8113ac2802940fc6de",
+   "stats": {
+    "cost": 150,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     4
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 3
+   }
+  },
+  "mercenarios-bosforanos": {
+   "sha1": "248758510b7d7af8863f61a060d411ac5c7d33c4",
+   "stats": {
+    "cost": 60,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "mercenarios-catafractos-armenios": {
+   "sha1": "e67a7c1f6d127a01d839a2eb4147ebcda1e570c6",
+   "stats": {
+    "cost": 130,
+    "att": [
+     5,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     8
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "mercenarios-comagenos-y-oshroenos": {
+   "sha1": "6cfdb0ab0d7faebd3423ce0e56055ac555645e94",
+   "stats": {
+    "cost": 170,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     5
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 5
+   }
+  },
+  "mercenarios-judios": {
+   "sha1": "bf5325f4dd2c0a208f9480d8ca890b97544e9b28",
+   "stats": {
+    "cost": 100,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "mercenarios-nabateos": {
+   "sha1": "ee7b52cc23d271c619ed27e0575965151a40d829",
+   "stats": {
+    "cost": 110,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 7,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "mercenarios-scorpiones": {
+   "sha1": "e7a7ae820bdc16e65071c16c658df4696e16f73c",
+   "stats": {
+    "cost": 150,
+    "att": [
+     1,
+     1
+    ],
+    "rng": [
+     3,
+     5
+    ],
+    "def": [
+     6,
+     7
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "germanos-lanceros-germanos": {
+   "sha1": "82f52c194ba16fd8524575739ebfc92b26a58512",
+   "stats": {
+    "cost": 55,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "germanos-garroteros-germanos": {
+   "sha1": "0fc7db71bfc7d3817fd717c7d53d14376ce44da1",
+   "stats": {
+    "cost": 55,
+    "att": [
+     2,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "germanos-hostigadores-con-framea": {
+   "sha1": "1f8b4721fc60f50659a87045d7f9b1836d1b67ab",
+   "stats": {
+    "cost": 60,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "germanos-cazadores": {
+   "sha1": "6acb6c916ba91527e52ca9bb5504cf5a3595c6c7",
+   "stats": {
+    "cost": 150,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     7
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "germanos-piqueros-montados-caninefates": {
+   "sha1": "33ecd7788aa379b5189a3e7d41bf4dfbe2231891",
+   "stats": {
+    "cost": 75,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "dacios-legionarios-desertores": {
+   "sha1": "d285ef8c2af7b1e6aa3399508ad4fa68e2f821ea",
+   "stats": {
+    "cost": 110,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     2,
+     2
+    ],
+    "def": [
+     4,
+     7
+    ],
+    "moral": 7,
+    "life": 8,
+    "move": 2
+   }
+  },
+  "dacios-nobles-dacios": {
+   "sha1": "08b8cbc4ef5363a09e06e46808d77f197ae835e9",
+   "stats": {
+    "cost": 150,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 2
+   }
+  },
+  "dacios-guerreros-con-falx": {
+   "sha1": "b850465836063906b189ef6eed71019280b7e3f6",
+   "stats": {
+    "cost": 40,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "dacios-elegidos-de-zalmoxis": {
+   "sha1": "ab4cf6195a86a337c56be29dba19c0d1b014ed9b",
+   "stats": {
+    "cost": 90,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 9,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "dacios-jabalineros-pesados": {
+   "sha1": "c38c6855fab5850d08d93d26840b038a4ff2591e",
+   "stats": {
+    "cost": 85,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "dacios-jabalineros-dacios": {
+   "sha1": "3070246dae88c2caa6ee6c3399c519658563b400",
+   "stats": {
+    "cost": 35,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     2,
+     2
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "dacios-caballeria-noble-dacia": {
+   "sha1": "2ef6d45c6e07fce7c23df96675b8458d3c843c9a",
+   "stats": {
+    "cost": 140,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "sarmatas-contarios-acorazados": {
+   "sha1": "b6b42eb3d6fe3d0d81fcd8dbb28cb47e3465889f",
+   "stats": {
+    "cost": 200,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     3,
+     4
+    ],
+    "def": [
+     7,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "sarmatas-contarios-sarmatas": {
+   "sha1": "912d7b9bb71436a4ad5bb2a55548281d533d7230",
+   "stats": {
+    "cost": 120,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     2,
+     6
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 6
+   }
+  },
+  "sarmatas-arqueros-a-caballo-esteparios": {
+   "sha1": "ebecf5149d1f2999334ec54b356ec596e5c1b1ce",
+   "stats": {
+    "cost": 180,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 6
+   }
+  },
+  "sarmatas-infanteria-de-la-estepa": {
+   "sha1": "b905b006f6cc34aa172a509903497ce91e92153a",
+   "stats": {
+    "cost": 80,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "sarmatas-nobles-bastarnos": {
+   "sha1": "3d235e01c4a5862eb5ea5b32188a2f18497d5411",
+   "stats": {
+    "cost": 115,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "celtas-espadachines-celtas": {
+   "sha1": "3c55a033352c31fd0a0634d6d24aa4f8a990c127",
+   "stats": {
+    "cost": 85,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "celtas-guerreros-pictos": {
+   "sha1": "873a998eb11eb1af01d9b4803d802636ee18af19",
+   "stats": {
+    "cost": 120,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 3
+   }
+  },
+  "celtas-lanceros-celtas": {
+   "sha1": "44fca0b84e3ee41b63000894fb4ac81d7707894b",
+   "stats": {
+    "cost": 70,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "celtas-jinetes-britanos": {
+   "sha1": "af8b3bb62f59bd0e1b30b0c2b102a68a6b6f2ac7",
+   "stats": {
+    "cost": 160,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     7,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "mercenarios-balistas": {
+   "sha1": "3763a55233a0d14deee396fcf5ad929190301b51",
+   "stats": {
+    "cost": 170,
+    "att": [
+     1,
+     1
+    ],
+    "rng": [
+     3,
+     8
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 1
+   }
+  },
+  "mercenarios-onagro": {
+   "sha1": "807a81f5bab2a9f039ddf1d783069bf44c01ee34",
+   "stats": {
+    "cost": 230,
+    "att": [
+     1,
+     1
+    ],
+    "rng": [
+     4,
+     8
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 1
+   }
+  },
+  "mercenarios-caballeria-numida": {
+   "sha1": "1ad36bd6dc1bbfffdd4cfdd9dc33757942cc2854",
+   "stats": {
+    "cost": 170,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "mercenarios-germanos-frisios": {
+   "sha1": "27f634fceedd9eba1664667f5c5b6cbaaadfa13f",
+   "stats": {
+    "cost": 80,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "persas-guardia-meloforos": {
+   "sha1": "e2cb8099b0b84ed2c1f092279aeeb0c3c6bd722e",
+   "stats": {
+    "cost": 170,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     8
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "persas-arqueros-sparabara": {
+   "sha1": "9caac355e5f1efb762a01457bc3671629efc62bd",
+   "stats": {
+    "cost": 160,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     8
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "persas-mercenarios-takabara": {
+   "sha1": "1b023ac88bea5308fa57f34947b144dacdbeb8c4",
+   "stats": {
+    "cost": 70,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "persas-arqueros-con-escudos": {
+   "sha1": "e74d13659c03e0ea66a8fb89fa1e5c8cec25eeb9",
+   "stats": {
+    "cost": 140,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "persas-hoceros": {
+   "sha1": "1a5275b9fc4ddd908ceb293e67dac01ce87893d3",
+   "stats": {
+    "cost": 90,
+    "att": [
+     4,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     6
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "persas-usubari-dromedarios": {
+   "sha1": "563edf1bce697dcde9229e4b882d92992fbd184e",
+   "stats": {
+    "cost": 160,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 4
+   }
+  },
+  "persas-caballeria-asabari": {
+   "sha1": "6b50f662762d59166ba0a55b5e599bcbdad2fbe0",
+   "stats": {
+    "cost": 140,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "persas-infanteria-pasti": {
+   "sha1": "295f1f668298de204c8f9a2aba18cf54c51c2c31",
+   "stats": {
+    "cost": 30,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "persas-carros-persas": {
+   "sha1": "725628c626f42c6023eac15701071617d546b84f",
+   "stats": {
+    "cost": 250,
+    "att": [
+     3,
+     5
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "persas-kardakes": {
+   "sha1": "30a911d5eb0e1d211c9727cebb1244307a9eabdf",
+   "stats": {
+    "cost": 140,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "espartanos-caballeria-hippeis": {
+   "sha1": "3238915323ea16415ffebaeac73e27c045deabff",
+   "stats": {
+    "cost": 170,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "espartanos-hoplitas-espartanos": {
+   "sha1": "8f3a4cf9e774b10a28f0941e6acd7d3f3c3489dc",
+   "stats": {
+    "cost": 200,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "espartanos-infantes-ilotas": {
+   "sha1": "12c949e356bc7b98f0b891b5ae1c06216ef3efd9",
+   "stats": {
+    "cost": 60,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "espartanos-honderos-ilotas": {
+   "sha1": "b22bfe5ed6a321b34ac62a57966dfdf33fa996c2",
+   "stats": {
+    "cost": 70,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     4
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "espartanos-caballeria-espartana": {
+   "sha1": "227e8f97c1455d0263ba9cac24706c586fba92c5",
+   "stats": {
+    "cost": 80,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 8,
+    "life": 6,
+    "move": 6
+   }
+  },
+  "griegos-peripolos": {
+   "sha1": "8c47915d117ebf5ac25cce514e9105408b197abe",
+   "stats": {
+    "cost": 70,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "griegos-arqueros-toxotas": {
+   "sha1": "728da6bdaabe8024d6dc40c28ff9137517c68f82",
+   "stats": {
+    "cost": 100,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     7
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "griegos-hoplitas-beocios": {
+   "sha1": "ffa5ba8230a7f6933ed805a2d036ca68eadf9712",
+   "stats": {
+    "cost": 100,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "griegos-arqueros-cretenses": {
+   "sha1": "95eba9da4b029e0afd7c8f7fd163167aaac489a7",
+   "stats": {
+    "cost": 180,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     8
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "griegos-caballeria-de-tesalia": {
+   "sha1": "4b273c4cfbbb5878428dc63f6bd60d4e267b3538",
+   "stats": {
+    "cost": 170,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     5
+    ],
+    "moral": 7,
+    "life": 8,
+    "move": 5
+   }
+  },
+  "atenienses-hoplitas": {
+   "sha1": "cd89eb0264ba88494aea4445a708d244dee1c560",
+   "stats": {
+    "cost": 180,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     7
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "atenienses-auxiliares-de-hoplitas": {
+   "sha1": "f90dc4027115deb3bf5f23084a2d07065ad814ef",
+   "stats": {
+    "cost": 50,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "atenienses-arqueros-escitas": {
+   "sha1": "b822a948be746608ee83a7060090187f3bacf566",
+   "stats": {
+    "cost": 80,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "atenienses-caballeria-ateniense": {
+   "sha1": "09702cd2eb5135a0e5ef9d56e4deba68df12fc8e",
+   "stats": {
+    "cost": 100,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "atenienses-peltastas": {
+   "sha1": "3e808ea96a9506e0f55c6f2af821e642b9620934",
+   "stats": {
+    "cost": 80,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "macedonios-pezhetairoi": {
+   "sha1": "1056b3e80396f5f3fc31595d39c7265cf9316fe4",
+   "stats": {
+    "cost": 90,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "macedonios-hetairoi": {
+   "sha1": "4ccf059b542e6418af55ce07d88a6d88eace333b",
+   "stats": {
+    "cost": 230,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     7,
+     5
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 5
+   }
+  },
+  "macedonios-prodromoi": {
+   "sha1": "ae4f4ba89e82834dc95b22cda02869d5786a0b8c",
+   "stats": {
+    "cost": 120,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     4
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "macedonios-hipaspistas": {
+   "sha1": "9a837a5e5fe6f93eb13eae68e3ffb19955cb6430",
+   "stats": {
+    "cost": 220,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 2
+   }
+  },
+  "macedonios-psilois": {
+   "sha1": "202f75e14e9c8e89bbf969968ca05bcc347340c1",
+   "stats": {
+    "cost": 50,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "macedonios-agrianos": {
+   "sha1": "340cb310c2b8a100049aed175c8e0835080e4af1",
+   "stats": {
+    "cost": 150,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     4,
+     3
+    ],
+    "def": [
+     7,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "romanos-triarii": {
+   "sha1": "b88386fdc33fb920be4d3d45fcff53defaf76325",
+   "stats": {
+    "cost": 180,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     8
+    ],
+    "moral": 9,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-principes": {
+   "sha1": "372ef97bc0d794d8b7e6043adc9242068902ed46",
+   "stats": {
+    "cost": 120,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-hastati": {
+   "sha1": "ba20f291856570fe17de958094b8436bf43b425e",
+   "stats": {
+    "cost": 60,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "romanos-velites": {
+   "sha1": "a14ebea9883ce3a09b440a79a5bd927b160e6c21",
+   "stats": {
+    "cost": 50,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "romanos-equites": {
+   "sha1": "387b7d10fb4eaa66cb59a2c28bd5376222e85a50",
+   "stats": {
+    "cost": 110,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 6
+   }
+  },
+  "mercenarios-gladiadores": {
+   "sha1": "c7d0119a454ede2419149de9a8a7c6766d97bfce",
+   "stats": {
+    "cost": 160,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "mercenarios-catafractos-partos": {
+   "sha1": "943bbe7bf5e5bec1058f3b48e90453a7185b2feb",
+   "stats": {
+    "cost": 220,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     9
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "mercenarios-caballeria-hispana": {
+   "sha1": "f1c6c9f25c2a2c9821c83da3f52dea1e259f5ae3",
+   "stats": {
+    "cost": 130,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 6
+   }
+  },
+  "mercenarios-honderos-baleares": {
+   "sha1": "96ccf56370c0057761dbde87f7d3429cdfd85182",
+   "stats": {
+    "cost": 120,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     6
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "mercenarios-infantes-celtiberos": {
+   "sha1": "33101a5dd0755acf80b76e8e7fddf67b4dea832f",
+   "stats": {
+    "cost": 60,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "mercenarios-infantes-iberos": {
+   "sha1": "f3faf22c89fccdf1591a683141e74ffc93cd001b",
+   "stats": {
+    "cost": 80,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "mercenarios-infanteria-gala": {
+   "sha1": "6c716ae7cacd54d394bca3fdd3b7e35e7531f5da",
+   "stats": {
+    "cost": 70,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "mercenarios-civiles-armados": {
+   "sha1": "89db7fe4f5333a134309a7b0044cb90163fbd2d8",
+   "stats": {
+    "cost": 20,
+    "att": [
+     1,
+     1
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     4
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "cartagineses-falange-punica": {
+   "sha1": "7547cf443bcaf6d8b3c1b8e6de101e0a149b753c",
+   "stats": {
+    "cost": 160,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     8
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "cartagineses-batallon-sagrado": {
+   "sha1": "7ac763b21f42568a145b75f7d2a4efd1bdc99c49",
+   "stats": {
+    "cost": 130,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 9,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "cartagineses-infantes-lusitanos": {
+   "sha1": "ccde4f6f5729718d144d72b52d773be5d95a6b24",
+   "stats": {
+    "cost": 50,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "cartagineses-lanceros-libios": {
+   "sha1": "eac18444afdf35ec0a964127871e9e9f1054b475",
+   "stats": {
+    "cost": 40,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 2
+   }
+  },
+  "cartagineses-civiles-armados": {
+   "sha1": "a8f8062f28b3d7b63e0afcd158e6a413a26f24e8",
+   "stats": {
+    "cost": 20,
+    "att": [
+     1,
+     1
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     4
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 3
+   }
+  },
+  "cartagineses-arqueros-punicos": {
+   "sha1": "9d2752497dd0ed8e5cfdbdc53fc2933905e91c83",
+   "stats": {
+    "cost": 140,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     8
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "cartagineses-elefantes": {
+   "sha1": "62f030eee29ffec168d3a19844c4e9c20fba0fd1",
+   "stats": {
+    "cost": 250,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     7,
+     8
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 4
+   }
+  },
+  "partos-catafractos-a-camello": {
+   "sha1": "a152e6b147d1445376abb3b4429e34e1f382c366",
+   "stats": {
+    "cost": 200,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     8
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 4
+   }
+  },
+  "partos-arqueros-en-camello": {
+   "sha1": "b6fb918d801b0fd41fc022148d369f0075fedce5",
+   "stats": {
+    "cost": 150,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     5
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "partos-hostigadores-a-caballo": {
+   "sha1": "8f148f8b2caadede5a6e527330e079c409aae3cc",
+   "stats": {
+    "cost": 120,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "partos-lanceros-orientales": {
+   "sha1": "dd643025cb08c1a5a1a8102f25dfec52b25fa876",
+   "stats": {
+    "cost": 25,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 2
+   }
+  },
+  "partos-arqueros-partos": {
+   "sha1": "28c6926e59a48f3670a7d504a6e711c57c375543",
+   "stats": {
+    "cost": 100,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     7
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "partos-sogdianos-montaneses": {
+   "sha1": "cdb58ceee41e8310da64f9cf1d52f5413f48e6f0",
+   "stats": {
+    "cost": 100,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     2,
+     2
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "partos-espadachines-partos": {
+   "sha1": "fca657b464a5a6103e2871ea0d7d849340ad9d61",
+   "stats": {
+    "cost": 40,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "romanos-caballeria-pretoriana": {
+   "sha1": "0110d656f5c9ebd1a72e6d041723f38201940ce5",
+   "stats": {
+    "cost": 200,
+    "att": [
+     4,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     6
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "romanos-contarii": {
+   "sha1": "8202797e5244a27e9982483a55b6257d5f045f6d",
+   "stats": {
+    "cost": 130,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "auxiliares-romanos-equites-sagittarii": {
+   "sha1": "fb10f2f02cb5a02ff9ae4b848bf8ec5897ec7780",
+   "stats": {
+    "cost": 90,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     2,
+     7
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 5,
+    "move": 5
+   }
+  },
+  "mercenarios-palmirenos": {
+   "sha1": "032643ba7ec0d824c9b3e2666944cdc27db6e69c",
+   "stats": {
+    "cost": 210,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     5
+    ],
+    "def": [
+     7,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "germanos-nobles-juramentados": {
+   "sha1": "ee193191b679291862cbc8cb7a1506f24c042946",
+   "stats": {
+    "cost": 110,
+    "att": [
+     3,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     7
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "germanos-emboscadores-nocturnos": {
+   "sha1": "e8b9e1b8bf776c0ce5fe00c31de9764d227297dc",
+   "stats": {
+    "cost": 85,
+    "att": [
+     3,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "germanos-jabalineros-germanos": {
+   "sha1": "5db9060420c12688f3fabd51b6e6e69639b13454",
+   "stats": {
+    "cost": 50,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     2
+    ],
+    "def": [
+     5,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "germanos-jinetes-germanos": {
+   "sha1": "6573a078b83302fa7f149e7a9226ade2930f60a7",
+   "stats": {
+    "cost": 110,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "dacios-espadachines-acorazados-dacios": {
+   "sha1": "c4b61daeb1b8550cb2804e1bdf7ac4a93a3a9015",
+   "stats": {
+    "cost": 90,
+    "att": [
+     4,
+     3
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     5,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 2
+   }
+  },
+  "dacios-lanceros-pesados-dacios": {
+   "sha1": "b88cd97433d20af63abbb8fdc4e91139dda6ade1",
+   "stats": {
+    "cost": 60,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     6
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "dacios-campesinos-lanceros-dacios": {
+   "sha1": "bc958e647bf874f8baefafb2ece3cccc4551cfb2",
+   "stats": {
+    "cost": 35,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     4,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "dacios-arqueros-dacios": {
+   "sha1": "e7ebe4bb6a6ed641b5b70f33c13e862e33d8f735",
+   "stats": {
+    "cost": 75,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     2,
+     8
+    ],
+    "def": [
+     5,
+     5
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "dacios-jinetes-acorazados-dacios": {
+   "sha1": "2220dcea699f6fb7d3b595515d51e90b8dd10aa9",
+   "stats": {
+    "cost": 125,
+    "att": [
+     3,
+     2
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 5
+   }
+  },
+  "sarmatas-catafractos-nobles": {
+   "sha1": "0e02fe45b52c59f2a1b317beae0429034cd47f5b",
+   "stats": {
+    "cost": 250,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     7
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 5
+   }
+  },
+  "sarmatas-jinetes-nobles-sarmatas": {
+   "sha1": "da7f4363c001a8fecc92b056e50dd170a2f1c919",
+   "stats": {
+    "cost": 160,
+    "att": [
+     4,
+     4
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 8,
+    "life": 7,
+    "move": 6
+   }
+  },
+  "celtas-campesinos-en-armas": {
+   "sha1": "931d1e15b90acbafb41fc8ba8a3227e677ef4d76",
+   "stats": {
+    "cost": 30,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 6,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "celtas-jabalineros-celtas": {
+   "sha1": "6068e5ac4c54c51d571d7023bb7ad2d3488b7fe4",
+   "stats": {
+    "cost": 100,
+    "att": [
+     2,
+     3
+    ],
+    "rng": [
+     3,
+     3
+    ],
+    "def": [
+     6,
+     5
+    ],
+    "moral": 7,
+    "life": 6,
+    "move": 3
+   }
+  },
+  "celtas-honderos-celtas": {
+   "sha1": "33c9ac7e73fb52c7dabe9ff9beb7466773f3f80c",
+   "stats": {
+    "cost": 100,
+    "att": [
+     2,
+     2
+    ],
+    "rng": [
+     3,
+     4
+    ],
+    "def": [
+     6,
+     4
+    ],
+    "moral": 7,
+    "life": 7,
+    "move": 3
+   }
+  },
+  "griegos-batallon-sagrado-de-tebas": {
+   "sha1": "5b3fa07429c7882f09f80e321159abbd5fcbf3c3",
+   "stats": {
+    "cost": 240,
+    "att": [
+     5,
+     5
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     7,
+     7
+    ],
+    "moral": 9,
+    "life": 8,
+    "move": 2
+   }
+  },
+  "griegos-toracitas": {
+   "sha1": "6a12f3037482ec2b1f66094631a64cfc2fa1af66",
+   "stats": {
+    "cost": 160,
+    "att": [
+     5,
+     4
+    ],
+    "rng": [
+     0,
+     0
+    ],
+    "def": [
+     6,
+     8
+    ],
+    "moral": 8,
+    "life": 8,
+    "move": 2
+   }
+  }
+ },
+ "arte_con_circulos": [
+  "auxiliares-romanos-cohors-brittonum",
+  "dacios-jabalineros-dacios",
+  "persas-carros-persas"
+ ],
+ "generales": {
+  "filipo-ii": {
+   "sha1": "e99908f83f7490cc3122505ba99ce93d6344bb50",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 20
+   },
+   "text": "La unidad donde se encuentra se considera Profesional.",
+   "fx": "unit:profesionales"
+  },
+  "amilcar": {
+   "sha1": "d12e7fce2c3e0c2d11d42593f738e85cf27a63cd",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 2,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 25
+   },
+   "text": "La unidad donde se encuentre se considera Hostigadora, si no tiene formaciones específicas.",
+   "fx": "unit:hostigadores_if_no_formation"
+  },
+  "leonidas": {
+   "sha1": "d9db0820de23c2104ac68d4c3e9c052a840f683a",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 20
+   },
+   "text": "La unidad donde se encuentre se activa siempre. Sus unidades en radio de influencia no huyen si no lo desea.",
+   "fx": "always_active;no_flee_radius"
+  },
+  "filipo-v": {
+   "sha1": "4ca26fe785b9b265b3dad6d465b1e68e4117fd64",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "El primer chequeo fallido de Moral de la unidad donde está, en la partida, se ignora.",
+   "fx": "ignore_first_moral_fail"
+  },
+  "escipion": {
+   "sha1": "e51475e80a55a105089e9145e8e798ccc5703c81",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 4,
+    "leadership": 7,
+    "pct": 25
+   },
+   "text": "La unidad donde se encuentre puede mover +1 UD al cargar.",
+   "fx": "charge_move_plus1"
+  },
+  "lisandro": {
+   "sha1": "9f3eb7b47a9d652c9ef97951af34312229aad5fb",
+   "stats": {
+    "att": 1,
+    "def": 0,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 10
+   },
+   "text": "La unidad donde esté posee Lanzas, si es infantería.",
+   "fx": "unit:lanceros_if_infantry"
+  },
+  "regulo": {
+   "sha1": "9731aa02e1b00961bbd56e8ed4a450c7a1752ead",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 2,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 25
+   },
+   "text": "La unidad donde se encuentre posee Jabalinas con valor 3 (2).",
+   "fx": "unit:jabalinas"
+  },
+  "temistocles": {
+   "sha1": "855c09f8cd4eb0ff907bda37d845bacbcb1176e1",
+   "stats": {
+    "att": 0,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 15
+   },
+   "text": "La unidad donde se encuentre se activa siempre.",
+   "fx": "always_active"
+  },
+  "dario-iii": {
+   "sha1": "efb54400f9070d321990bc7120fc67c2f269c8db",
+   "stats": {
+    "att": 0,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 10
+   },
+   "text": "La unidad donde se encuentra, si dispara, tiene la habilidad Precisión.",
+   "fx": "unit:precision_when_shooting"
+  },
+  "demostenes": {
+   "sha1": "30427573bcedcc55d4c175a0aaef558e9d644e03",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 15
+   },
+   "text": "Arengar: la unidad donde está el general, cuando carga, tiene ese turno +1/+1 de ataque.",
+   "fx": "charge_att_plus1"
+  },
+  "epaminondas": {
+   "sha1": "9a0d0cbf599c4095fc0c1e088872c2d205360fe8",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 4,
+    "leadership": 7,
+    "pct": 25
+   },
+   "text": "Todas sus unidades de Falange se consideran que tienen Sarissas.",
+   "fx": "falange_sarissas"
+  },
+  "jerjes": {
+   "sha1": "b1fb624ccca636a89a8ed81fd2799a4513deba35",
+   "stats": {
+    "att": 1,
+    "def": 0,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Si una unidad huye, puede optar siempre por recibir herida y resistir.",
+   "fx": "flee_to_wound"
+  },
+  "agesilao-ii": {
+   "sha1": "e1d3ad2dd2c6f52f7df47d3e8e8a5017df83ef44",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 4,
+    "leadership": 6,
+    "pct": 20
+   },
+   "text": "La unidad donde se encuentre puede repetir una tirada de un dado 1 vez por turno.",
+   "fx": "reroll_one_die_per_turn"
+  },
+  "mardonio": {
+   "sha1": "df5160d50d5a8c40ecd138f48c6ef4530445eae9",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 15
+   },
+   "text": "Cada turno puede activar una unidad adicional gratis.",
+   "fx": "extra_activation:1"
+  },
+  "alejandro": {
+   "sha1": "8aac7f4613320fc5f145fe722a63c9487f0f22c3",
+   "stats": {
+    "att": 2,
+    "def": 0,
+    "moral": 1,
+    "radius": 4,
+    "leadership": 7,
+    "pct": 30
+   },
+   "text": "Movilidad: toda su caballería mueve +1 UD adicional.",
+   "fx": "cavalry_move_plus1"
+  },
+  "anibal": {
+   "sha1": "43512e13a73c1b0584b2e0f7d7d083f6f385b603",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 8,
+    "pct": 25
+   },
+   "text": "En la unidad donde esté puede repetir un chequeo de Moral por turno.",
+   "fx": "reroll_moral_per_turn"
+  },
+  "espartaco": {
+   "sha1": "04b60844aaab3a046ac0b0c27d5e065349188038",
+   "stats": {
+    "att": 2,
+    "def": 0,
+    "moral": 0,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 15
+   },
+   "text": "Sus unidades de Gladiadores y Civiles se consideran Hostigadores.",
+   "fx": "gladiators_civiles_hostigadores"
+  },
+  "adelmar": {
+   "sha1": "6760687b93b425cf4ccf03a97ac270c5f3a778b1",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Una vez por turno puede aplicar el evento «¡¡Lanzad Jabalinas!!» gratuitamente a una unidad dentro de su radio de influencia.",
+   "fx": "free_jabalinas_event"
+  },
+  "scathach": {
+   "sha1": "f07ce708e4381cc0d8e0a7b2728a370cb073520e",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 2,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 20
+   },
+   "text": "Al inicio de la batalla, por cada 500 puntos de ejército puede asignar 1 Héroe en 1 unidad a su elección.",
+   "fx": "heroes_per_500"
+  },
+  "susagus": {
+   "sha1": "2468eb057cf94f8aff11cff1d118a2fa719ac38e",
+   "stats": {
+    "att": 2,
+    "def": 0,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 20
+   },
+   "text": "Puede activar hasta 2 unidades de caballería adicionales cada turno.",
+   "fx": "extra_activation_cav:2"
+  },
+  "traianus": {
+   "sha1": "438c8f8b8bd82266d0092fa3b6cfeebef067e28d",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 30
+   },
+   "text": "Al final de su turno roba 1 carta de acción adicional.",
+   "fx": "extra_draw:1"
+  },
+  "ganna": {
+   "sha1": "c87d1f109a2f5215af797f638f716bfa35b72a24",
+   "stats": {
+    "att": 0,
+    "def": 0,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 15
+   },
+   "text": "Puede repetir una tirada completa de dados por turno.",
+   "fx": "reroll_full_roll_per_turn"
+  },
+  "hidarnes": {
+   "sha1": "e4ecd25af4cf02d1ce43001853bf627f4788a5a8",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 2,
+    "radius": 1,
+    "leadership": 6,
+    "pct": 12
+   },
+   "text": "Las unidades dentro de su radio de influencia pueden mover sin restricciones en cualquier dirección.",
+   "fx": "free_direction_move_radius"
+  },
+  "rasparaganus": {
+   "sha1": "0eb687e9ee5467480600c55a74224e455b6a812b",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Suma +1 UD de movimiento en todas las unidades dentro de su radio de influencia.",
+   "fx": "move_plus1_radius"
+  },
+  "hadrianus": {
+   "sha1": "f5d186bf39f762f8f7f522f4965c7ee2a3fa1a7e",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 22
+   },
+   "text": "La unidad donde esté el General puede activar la formación muro de escudos, si es infantería.",
+   "fx": "muro_if_infantry"
+  },
+  "abgar-vii": {
+   "sha1": "b23407b6be967b9874d4bf6cad454af4b030c3a7",
+   "stats": {
+    "att": 1,
+    "def": 3,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 15
+   },
+   "text": "La unidad en el que se encuentre adquiere la capacidad «Firmeza».",
+   "fx": "unit:firmeza"
+  },
+  "boadicea": {
+   "sha1": "668a35158bc63058c242023dfc56c003f9ec706c",
+   "stats": {
+    "att": 1,
+    "def": 0,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 20
+   },
+   "text": "Tras elegir su ejército, roba al azar nuevas unidades de Celtas, hasta sumar más de un 10% de su valor original.",
+   "fx": "free_units:celtas:10"
+  },
+  "masios": {
+   "sha1": "2682f993a36591ba9d1e54333ecd9fc1217ff75e",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Las unidades enemigas deben superar un chequeo de moral para poder cargar contra la unidad en que se encuentre.",
+   "fx": "enemy_charge_moral"
+  },
+  "laberius-maximus": {
+   "sha1": "d9f514f77f2b3115c29aa7c2eedfd146b87146e3",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 12
+   },
+   "text": "La unidad donde esté el General se considera Atleta y Mortal.",
+   "fx": "unit:atletas,mortal"
+  },
+  "calgacos": {
+   "sha1": "783985344d969140d7e57dc510f944142c9028c8",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 22
+   },
+   "text": "Una vez por partida, durante el turno que elija el jugador, las unidades que estén dentro de su radio de influencia pasarán todos los chequeos de moral.",
+   "fx": "once_auto_moral_radius"
+  },
+  "suetonius-paulinus": {
+   "sha1": "7c06fd4bc39e4d5ceaa31b6d7b6387186f8a09d5",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 20
+   },
+   "text": "Las unidades de Legionarios tienen la habilidad de Embestir, ataque prioritario cuando cargan.",
+   "fx": "legionarios_embestir"
+  },
+  "tancmar": {
+   "sha1": "461aae32e84864f0af812c4827a683254d01fee5",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 1,
+    "radius": 1,
+    "leadership": 7,
+    "pct": 17
+   },
+   "text": "La unidad en la que se encuentre se considera veterana y adquiere la habilidad Atletas.",
+   "fx": "unit:atletas;veteran"
+  },
+  "lusius-quietus": {
+   "sha1": "078a4b35921217ed9363184d436ec7f974548738",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 13
+   },
+   "text": "Por cada 1000 puntos de ejército, añade sin coste una unidad de Equites Maurorum.",
+   "fx": "free_units:equites-maurorum:1000"
+  },
+  "loegaire": {
+   "sha1": "3998f8cfa1f032abb43145b2137aaa810ebadecb",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 5
+   },
+   "text": "Las unidades bajo su radio de influencia adquieren «Bravura».",
+   "fx": "radius_unit:bravura"
+  },
+  "licinius-sura": {
+   "sha1": "b3fcb65ce589b0fdbde5d75d9d744804594a2fa3",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 12
+   },
+   "text": "Las unidades dentro de su área de influencia adquieren la capacidad «Maniobrables».",
+   "fx": "radius_unit:maniobrables"
+  },
+  "osroes-i": {
+   "sha1": "fa64d2fd49fec86ab55774e70f390e93189e6adf",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 27
+   },
+   "text": "Una vez por partida, puedes activar todas las unidades.",
+   "fx": "once_activate_all"
+  },
+  "sauromates-i": {
+   "sha1": "fab224e26fdb3ecad4c93ade63e72c1b36b40520",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Puede reclutar unidades de la facción sármata como si fueran mercenarios, pagando su coste en puntos de forma normal.",
+   "fx": "recruit_sarmatas"
+  },
+  "ziais": {
+   "sha1": "11cbb60c21bae563efcf92f22f411b6cdb4f12d3",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 2,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 15
+   },
+   "text": "La unidad donde esté el General puede activar cualquier formación (icono azul) y posee jabalinas 3 (2).",
+   "fx": "unit:any_formation,jabalinas"
+  },
+  "sanatruces": {
+   "sha1": "b437a842ade7b52eb9a8f93ac72fab4625324020",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 20
+   },
+   "text": "Permite realizar un disparo con 2 dados adicionales a 1 unidad de arqueros que hayamos activado dentro de su radio de influencia.",
+   "fx": "archer_extra_dice:2"
+  },
+  "decebalus": {
+   "sha1": "f8a674cbb2c3862990e8c6ab8306029a541f7179",
+   "stats": {
+    "att": 1,
+    "def": 2,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 7,
+    "pct": 27
+   },
+   "text": "Por cada 1000 puntos de ejército, incorpora sin coste una unidad auxiliar romana, al azar entre todas las disponibles.",
+   "fx": "free_units:auxiliares:1000"
+  },
+  "shimon-ben-koseba": {
+   "sha1": "1e527beb3648d92c6939ee7c830705a73c2350ae",
+   "stats": {
+    "att": 2,
+    "def": 1,
+    "moral": 2,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 18
+   },
+   "text": "Las unidades Hostigadoras de su ejército pueden desplegar después del contrario y acercarse 1 UD al enemigo.",
+   "fx": "skirmisher_late_deploy"
+  },
+  "inismeos": {
+   "sha1": "26155f5272d4f8e64440140db4af468582011436",
+   "stats": {
+    "att": 0,
+    "def": 2,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 22
+   },
+   "text": "Por cada 500 puntos de ejército puede reclutar una unidad de Bosforanos gratis.",
+   "fx": "free_units:bosforanos:500"
+  },
+  "mebarsapes": {
+   "sha1": "be4318b302fac1f757b6cb1d7e8643ac6c5ea34f",
+   "stats": {
+    "att": 0,
+    "def": 2,
+    "moral": 1,
+    "radius": 2,
+    "leadership": 6,
+    "pct": 10
+   },
+   "text": "Aumenta en +1/+0 la defensa de las unidades dentro de su radio de influencia.",
+   "fx": "def_plus1_0_radius"
+  },
+  "vezinas": {
+   "sha1": "9da42cbd8e150573bc3dc88793ea979c17ed4f06",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 2,
+    "radius": 2,
+    "leadership": 7,
+    "pct": 22
+   },
+   "text": "Por cada 300 puntos de ejército, incorpora una unidad de Civiles Armados sin coste.",
+   "fx": "free_units:civiles:300"
+  },
+  "marcius-turbo": {
+   "sha1": "4bc817b94ae07bea2f8a59fc7f47dc36404c1c8e",
+   "stats": {
+    "att": 1,
+    "def": 1,
+    "moral": 1,
+    "radius": 3,
+    "leadership": 6,
+    "pct": 12
+   },
+   "text": "La unidad donde esté el General tiene +1 UD de movimiento y la habilidad Hostigadores.",
+   "fx": "unit:hostigadores;move_plus1"
+  }
+ }
+}

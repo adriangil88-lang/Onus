@@ -321,8 +321,8 @@
 "moral": 1,
 "radius": 2,
 "leadership": 6,
-"text": "Suma +1 de defensa en todas las unidades dentro de su radio de influencia.",
-"fx": "def_plus1_radius"
+"text": "Suma +1 UD de movimiento en todas las unidades dentro de su radio de influencia.",
+"fx": "move_plus1_radius"
 },
 {
 "id": "hadrianus",
@@ -568,8 +568,8 @@
 "moral": 1,
 "radius": 2,
 "leadership": 6,
-"text": "Aumenta en +1/+0 el ataque de las unidades dentro de su radio de influencia.",
-"fx": "att_plus1_radius"
+"text": "Aumenta en +1/+0 la defensa de las unidades dentro de su radio de influencia.",
+"fx": "def_plus1_0_radius"
 },
 {
 "id": "vezinas",
