@@ -404,7 +404,11 @@
     },
     "fortFree": true,
     "first": 0,
-    "notes": "Ciudad de piedra de 5 x 3 secciones con 4 torres. Cartago: 1000 pts sin contar al General. La caballería hispana puede ocupar los muros y queda descabalgada (mov. 3, esquiva 4: automático)."
+    "notes": "Ciudad de piedra de 5 x 3 secciones con 4 torres. Cartago: 1000 pts sin contar al General. La caballería hispana puede ocupar los muros y queda descabalgada (mov. 3, esquiva 4: automático).",
+    "genDeath": [
+     true,
+     false
+    ]
    },
    {
     "id": "cissa",
@@ -467,7 +471,11 @@
       ]
      }
     },
-    "notes": "Cartago empieza y despliega después de ver el despliegue boca arriba del romano (a mano). Termina al acabarse un mazo completo. Roma: misma cantidad de unidades romanas y mercenarias."
+    "notes": "Cartago empieza y despliega después de ver el despliegue boca arriba del romano (a mano). Termina al acabarse un mazo completo. Roma: misma cantidad de unidades romanas y mercenarias.",
+    "genDeath": [
+     true,
+     true
+    ]
    },
    {
     "id": "dertosa",
@@ -531,7 +539,11 @@
        100
       ]
      }
-    }
+    },
+    "genDeath": [
+     true,
+     true
+    ]
    },
    {
     "id": "betis",
@@ -757,7 +769,11 @@
       ]
      }
     },
-    "notes": "Cartago: 600 pts (900 con ventaja), al menos 3 Civiles Armados; puede usar 1 Onagro y 1 Balista. Roma: sin caballería, solo 1 Balista (zona este), puede gastar en Torres de Asedio y Arietes; Roma despliega al este y al oeste de la fortaleza (lago al norte y mar al sur, intransitables); 4 unidades quedan en 2 grupos de 2: desde su 2.º turno tira 2d6, con más de 8 el primer grupo aparece en la muralla norte y empieza a escalar; después, con 10 o más, el segundo en la muralla sur (automático; la Balista romana se despliega en la zona este). La caballería cartaginesa va descabalgada (mov. 3, esquiva 4: automático). Cartago se rinde automáticamente con el 75 % de pérdidas."
+    "notes": "Cartago: 600 pts (900 con ventaja), al menos 3 Civiles Armados; puede usar 1 Onagro y 1 Balista. Roma: sin caballería, solo 1 Balista (zona este), puede gastar en Torres de Asedio y Arietes; Roma despliega al este y al oeste de la fortaleza (lago al norte y mar al sur, intransitables); 4 unidades quedan en 2 grupos de 2: desde su 2.º turno tira 2d6, con más de 8 el primer grupo aparece en la muralla norte y empieza a escalar; después, con 10 o más, el segundo en la muralla sur (automático; la Balista romana se despliega en la zona este). La caballería cartaginesa va descabalgada (mov. 3, esquiva 4: automático). Cartago se rinde automáticamente con el 75 % de pérdidas.",
+    "genDeath": [
+     false,
+     true
+    ]
    },
    {
     "id": "baecula",
@@ -854,7 +870,11 @@
       "winner": 0,
       "why": "Fin de la campaña: Victoria Decisiva de Cartago"
      }
-    }
+    },
+    "genDeath": [
+     false,
+     true
+    ]
    },
    {
     "id": "ilipa",
@@ -912,7 +932,11 @@
        0
       ]
      }
-    }
+    },
+    "genDeath": [
+     true,
+     true
+    ]
    },
    {
     "id": "guadalquivir",
@@ -1836,7 +1860,11 @@
       400
      ]
     ],
-    "notes": "Muerte de Filipo = derrota. Si Iliria causa 50 % de bajas o hace huir a Macedonia, los espartanos podrán reclutarse en Queronea (a mano)."
+    "notes": "Muerte de Filipo = derrota. Si Iliria causa 50 % de bajas o hace huir a Macedonia, los espartanos podrán reclutarse en Queronea (a mano).",
+    "genDeath": [
+     true,
+     false
+    ]
    },
    {
     "id": "queronea",
@@ -1883,7 +1911,11 @@
       600
      ]
     ],
-    "notes": "Muerte de Filipo = derrota. Macedonia: ≥60 % infantería pesada e hispapistas."
+    "notes": "Muerte de Filipo = derrota. Macedonia: ≥60 % infantería pesada e hispapistas.",
+    "genDeath": [
+     true,
+     false
+    ]
    },
    {
     "id": "granico",
@@ -1928,7 +1960,11 @@
       600
      ]
     ],
-    "notes": "Persia: salvo infantería ligera, solo caballería y mercenarios (menos Tesalia). Muerte de Alejandro = derrota."
+    "notes": "Persia: salvo infantería ligera, solo caballería y mercenarios (menos Tesalia). Muerte de Alejandro = derrota.",
+    "genDeath": [
+     true,
+     false
+    ]
    },
    {
     "id": "issos",
@@ -1970,7 +2006,11 @@
       600
      ]
     ],
-    "notes": "Muerte o huida de Darío = derrota persa. Muerte de Alejandro = derrota macedonia."
+    "notes": "Muerte o huida de Darío = derrota persa. Muerte de Alejandro = derrota macedonia.",
+    "genDeath": [
+     true,
+     true
+    ]
    },
    {
     "id": "gaugamela",
@@ -2014,7 +2054,11 @@
       600
      ]
     ],
-    "notes": "Mac: ≥50 % infantería pesada/Hispapistas. Persia: ≥50 % caballería; hasta 2 hoplitas beocios. Muerte o huida de Darío = derrota persa."
+    "notes": "Mac: ≥50 % infantería pesada/Hispapistas. Persia: ≥50 % caballería; hasta 2 hoplitas beocios. Muerte o huida de Darío = derrota persa.",
+    "genDeath": [
+     false,
+     true
+    ]
    },
    {
     "id": "hidaspes",

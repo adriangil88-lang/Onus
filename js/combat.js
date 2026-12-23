@@ -2,7 +2,7 @@
 import * as G from './geom.js';
 import * as M from './moves.js';
 import * as TR from './terrain.js';
-import { pick, softIdx, C, U, d6, rnd, shuffle, log, hasAb, isMounted, isInf, genOf, genUnit, genActive, genDown, attackStats, defStats, moralCheck, moralValue, shootHigher, inRadius, leadership, selfFx, usedGen, useGen, archerBonus, sidePenalty, isFoe, sameTeam, teamOf, sideOf, loseTeam, teamOwners, levelOf, ask, NeedDecision, ensureChief } from './core.js';
+import { genDeathEnds, pick, softIdx, C, U, d6, rnd, shuffle, log, hasAb, isMounted, isInf, genOf, genUnit, genActive, genDown, attackStats, defStats, moralCheck, moralValue, shootHigher, inRadius, leadership, selfFx, usedGen, useGen, archerBonus, sidePenalty, isFoe, sameTeam, teamOf, sideOf, loseTeam, teamOwners, levelOf, ask, NeedDecision, ensureChief } from './core.js';
 
 const DEG = Math.PI / 180;
 export const SHOOT_EVENTS = new Set(['a-cubierto', 'cambia-el-viento', 'disparos-certeros', 'mala-vision', 'recarga-rapida', 'disparos-imposibles', 'a-favor-del-viento', 'sin-sorpresas', 'repetir-tirada', 'bajas-de-oficiales', 'muchas-bajas', 'general-herido', 'bien-coordinados', 'suerte', 'apoyo-proyectiles']);
@@ -262,7 +262,7 @@ export function kill(D, s, u, why) {
   if (u.st === 'dead') return; releaseCovered(D, s, u, false); if (why && /^huye/.test(why)) u.fled = true; u.st = 'dead'; u.act = false; (s.kills = s.kills || []).push({ x: u.x, y: u.y, owner: u.owner });
   log(s, `${C(D, u).name} (${s.players[u.owner].name}) es eliminada${why ? ' (' + why + ')' : ''}`, { kind: 'kill', u: u.id });
   for (const l of [...s.links]) if (l.a === u.id || l.b === u.id) M.dropLink(s, l);
-  if (u.gen) { u.gstat = 'dead'; syncGen(s, u.owner); log(s, `¡El General de ${s.players[u.owner].name} ha muerto!`, { kind: 'gen' }); const mt = teamOwners(s, teamOf(s, u.owner)); const multi = mt.length > 1 || s.units.filter(x => x.owner === u.owner && x.gen).length > 1; if (mt.every(m => s.players[m].genStatus === 'dead')) loseTeam(s, teamOf(s, u.owner), multi ? 'Mueren todos los Generales del bando' : 'Muerte del General'); else ensureChief(D, s, u.owner); }
+  if (u.gen) { u.gstat = 'dead'; syncGen(s, u.owner); log(s, `¡El General de ${s.players[u.owner].name} ha muerto!`, { kind: 'gen' }); const mt = teamOwners(s, teamOf(s, u.owner)); const multi = mt.length > 1 || s.units.filter(x => x.owner === u.owner && x.gen).length > 1; if (mt.every(m => s.players[m].genStatus === 'dead') && genDeathEnds(s, u.owner)) loseTeam(s, teamOf(s, u.owner), multi ? 'Mueren todos los Generales del bando' : 'Muerte del General'); else ensureChief(D, s, u.owner); }
   // unidades apiladas
   if (u.stackWith) { const o = U(s, u.stackWith); if (o) { o.stackWith = null; o.stack = null; } u.stack = null; }
   checkUnlock(D, s);

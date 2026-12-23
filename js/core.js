@@ -104,17 +104,21 @@ export function autoArmy(D, s, faction, points, genId, rules) {
 }
 
 // Ejército IA según las reglas del Modo Solitario: 4 mazos (distancia, ligera, pesada, montadas), 1d6 por tipo (A:-1, B-E:=, F:+1) y relleno hasta los puntos
+// Tipo de unidad del Modo Solitario (libro solitario, «Crear los ejércitos»): Ataque a Distancia = valor B (disparo) igual o superior al A (ataque) sin contar las unidades con jabalinas
+// (a pie o montadas); Montadas; Infantería Ligera = menos de 100 puntos y A (impactar + herir) suma menos de 7; Infantería Pesada = el resto de infantería.
+export function soloKind(D, id) { const c = D.units[id]; const sum = (a) => a[0] + a[1]; if (c.rng[0] > 0 && !c.abil.has('jabalinas') && sum(c.rng) >= sum(c.att)) return 'dist'; if (c.mounted || c.ele) return 'mont'; if (c.cost < 100 && sum(c.att) < 7) return 'lig'; return 'pes'; }
+const SOLO_ASEDIO = /balista|onagro|scorpion/i; // «unidades de asedio (Balistas, Onagros o Scorpiones)»: solo si el escenario lo indica
+// Ejército IA según las reglas del Modo Solitario: 4 mazos (distancia, ligera, pesada, montadas), 1d6 por tipo (A: nº del jugador −1, B-E: igual, F: +1) y relleno hasta los puntos
+// (se roban cartas de los 4 mazos barajados juntos, de una en una, hasta igualar o superar: no se recorta). `points` = valor del ejército del jugador incluido su General.
 export function soloArmy(D, s, faction, playerIds, points) {
-  const kind = (id) => { const c = D.units[id]; if (c.art) return null; if (c.shooter && c.rng[0] >= c.att[0]) return 'dist'; if (c.mounted || c.ele) return 'mont'; if (c.cost < 100 && c.att[0] + c.att[1] < 7) return 'lig'; return 'pes'; };
   const decks = { dist: [], lig: [], pes: [], mont: [] };
-  for (const u of D.list.filter(u => u.faction === faction || (u.faction === 'Mercenarios' && rnd(s) < 0.5))) { const k = kind(u.id); if (k) for (let i = 0; i < Math.max(1, u.copies || 1); i++) decks[k].push(u.id); }
+  for (const u of D.list.filter(u => u.faction === faction || (u.faction === 'Mercenarios' && rnd(s) < 0.5))) { if (SOLO_ASEDIO.test(u.name)) continue; const k = soloKind(D, u.id); for (let i = 0; i < Math.max(1, u.copies || 1); i++) decks[k].push(u.id); }
   for (const k in decks) decks[k] = shuffle(s, decks[k]);
-  const cnt = { dist: 0, lig: 0, pes: 0, mont: 0 }; for (const id of playerIds) { const k = kind(id); if (k) cnt[k]++; }
+  const cnt = { dist: 0, lig: 0, pes: 0, mont: 0 }; for (const id of playerIds) cnt[soloKind(D, id)]++; // el jugador cuenta TODAS sus unidades (también las de asedio: p. ej. la Carroballista del ejemplo del libro cuenta como a distancia)
   const out = []; let total = 0; const draw = (k) => { const id = decks[k].pop(); if (id == null) return false; out.push(id); total += D.units[id].cost; return true; };
   for (const k of Object.keys(decks)) { const r = 1 + Math.floor(rnd(s) * 6); const n = Math.max(0, cnt[k] + (r === 1 ? -1 : r === 6 ? 1 : 0)); for (let i = 0; i < n; i++) if (!draw(k)) break; }
-  const budget = points; let guard = 0;
-  while (total < budget && guard++ < 100) { const ks = Object.keys(decks).filter(k => decks[k].length); if (!ks.length) break; draw(ks[Math.floor(rnd(s) * ks.length)]); }
-  while (total > budget * 1.15 && out.length > 3) { const id = out.pop(); total -= D.units[id].cost; }
+  let guard = 0;
+  if (total < points) { const rest = shuffle(s, Object.entries(decks).flatMap(([k, l]) => l.map(id => [k, id]))); while (total < points && rest.length && guard++ < 500) { const [k, id] = rest.pop(); const i = decks[k].lastIndexOf(id); if (i >= 0) decks[k].splice(i, 1); out.push(id); total += D.units[id].cost; } }
   return out;
 }
 
@@ -170,6 +174,11 @@ export const sideOf = (s, o) => (s.side ? s.side[o] : teamOf(s, o));
 export const sideOwners = (s, t) => s.players.map((_, i) => i).filter(i => sideOf(s, i) === t);
 export const faceAngle = (s, o) => (sideOf(s, o) ? Math.PI / 2 : -Math.PI / 2);
 // Un bando pierde: si quedan dos o más bandos en pie sus unidades se retiran; si solo queda uno, gana
+// ¿Termina la partida con la muerte del General de `owner`? Libro de reglas, «Condiciones de victoria»: solo con la opción MUERTE DEL GENERAL (victory 'gen') o si lo dice el escenario/la ficha de campaña (cfg.genDeath: true, o por propietario [b0, b1]).
+// Con «bajas» o «aniquilación» la partida sigue (el General muerto solo hace fallar el chequeo de liderazgo y quita el +1 de moral).
+// Libro solitario, «Condiciones de victoria»: si no se quiere elegir, 1d6 → A|B (1-2) por bajas (50 %), C|D (3-4) por aniquilación total, E|F (5-6) por muerte del General
+export const soloVictoria = (r) => r <= 2 ? 'bajas' : r <= 4 ? 'aniq' : 'gen';
+export function genDeathEnds(s, owner) { const g = s.cfg.genDeath; if (s.cfg.victory === 'gen') return true; if (g === true) return true; if (Array.isArray(g)) return !!g[owner]; return false; }
 export function loseTeam(s, team, why) {
   s.out = s.out || []; if (s.out.includes(team)) return; s.out.push(team);
   const live = [...new Set(s.team || s.players.map((_, i) => i))].filter(t => !s.out.includes(t));

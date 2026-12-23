@@ -338,7 +338,7 @@ export function beginTurn(D, s) {
   const lcfg = ptsLim(s.cfg.lead?.[o]), acfg = ptsLim(s.cfg.auto?.[o]);
   if (s.cfg.deckEnd && (s.flags.reshuffled || 0) >= s.cfg.deckEnd.n) { const wTeam = teamOf(s, s.cfg.deckEnd.winner); if (teamOf(s, o) !== wTeam) return lose('Se agota el mazo: llegan los refuerzos y el bando se retira', 'Se agotó el mazo de órdenes y eventos: ' + p.name + ' debe retirarse'); }
   if (acfg != null && ck.lost >= acfg) return lose('Rendición automática (pérdidas ≥ ' + Math.round(acfg) + ' pts)', `${p.name} se rinde: pérdidas de ${ck.lost} pts`);
-  if (s.cfg.victory !== 'aniq' && (lcfg != null ? ck.lost >= lcfg : ck.pct >= thr)) {
+  if (s.cfg.victory !== 'aniq' && s.cfg.victory !== 'gen' && (lcfg != null ? ck.lost >= lcfg : ck.pct >= thr)) {
     const gDown = mates.every(m => s.players[m].genStatus !== 'ok' || !genUnit(s, m));
     if (gDown) return lose('Bajas ' + (lcfg != null ? '≥ ' + Math.round(lcfg) + ' pts' : '> ' + Math.round(thr * 100) + '%') + ' con el General muerto o herido', `${p.name} pierde: bajas superiores al umbral y el General caído`);
     const r = d6(s) + d6(s); const ld = leadership(D, s, o);
