@@ -3,7 +3,7 @@ import * as E from './engine.js';
 const { Core, T, K, M, G } = E;
 import { pick as _pick, softIdx, shootHigher, C, U, hasAb, isMounted, isInf, alive, leadership, genUnit, genActive, attackStats, defStats, sidePenalty, movePoints, rnd, isFoe, sameTeam, teamOf, sideOf, foesOf, teamOwners , levelOf } from './core.js';
 
-export const DEFAULT_W = { pos: 0.5, hold: 0.5, bait: 0.4, sac: 0.35, obj: 0.7, defObj: 0.6, wrapYes: 1.5, wrapNo: 1, relocYes: 1.3, relocNo: 1, retireYes: 1, retireNo: 1.2, bravYes: 1.2, bravNo: 1, topStrong: 1.5, topMover: 1, vilFight: 1.2, vilNo: 1, espYes: 1.5, espNo: 1, rallyYes: 1.5, rallyNo: 1, eleYes: 1.5, eleNo: 1, impDice: 1.5, impNear: 1, rrThr: 0.5, windSt: 2, windCh: 1, fireShoot: 1.5, fireNo: 1, adv: 1.0, charge: 1.0, flank: 0.6, shoot: 1.0, safety: 0.5, range: 0.6, genSafe: 0.8, keep: 0.5, aggr: 0.5, order: 1.0, form: 0.5, support: 0.4, retreat: 0.5, cardKeep: 0.5, ...PL.PLACE_W };
+export const DEFAULT_W = { pos: 0.5, hold: 0.5, bait: 0.4, sac: 0.35, obj: 0.7, defObj: 0.6, wrapYes: 1.5, wrapNo: 1, relocYes: 1.3, relocNo: 1, retireYes: 1, retireNo: 1.2, bravYes: 1.2, bravNo: 1, topStrong: 1.5, topMover: 1, vilFight: 1.2, vilNo: 1, espYes: 1.5, espNo: 1, rallyYes: 1.5, rallyNo: 1, eleYes: 1.5, eleNo: 1, rr1Yes: 1.5, rr1No: 1, fjYes: 2, fjNo: 1, heroCost: 1, gaYes: 1.2, gaNo: 1, gmYes: 1, gmNo: 1.2, impDice: 1.5, impNear: 1, rrThr: 0.5, windSt: 2, windCh: 1, fireShoot: 1.5, fireNo: 1, adv: 1.0, charge: 1.0, flank: 0.6, shoot: 1.0, safety: 0.5, range: 0.6, genSafe: 0.8, keep: 0.5, aggr: 0.5, order: 1.0, form: 0.5, support: 0.4, retreat: 0.5, cardKeep: 0.5, ...PL.PLACE_W };
 export const LEVELS = { easy: { noise: 1.4, skip: 0.4, depth: 0, maxAct: 2, randCharge: 0.55, noEvents: 0.75, noForm: true, name: 'easy' }, medium: { noise: 0.6, skip: 0.15, depth: 1, maxAct: 99, randCharge: 0, noEvents: 0, noForm: false, name: 'medium' }, hard: { noise: 0.3, skip: 0, depth: 2, maxAct: 99, randCharge: 0, noEvents: 0, noForm: false, name: 'hard' } };
 
 const pOk = (bonus, target) => { let n = 0; for (let r = 1; r <= 6; r++) if (r === 6 || (r !== 1 && r + bonus > target)) n++; return n / 6; };
@@ -150,6 +150,10 @@ function lineAction(D, s, who, my, p, minLen) {
 }
 function actionActivation(D, s, who, lv, W, m) {
   const p = s.players[who];
+  for (const ab of T.genAbilities(D, s, who)) { // habilidades de General de una vez por partida: decisión aprendida (pesos gaYes/gaNo, gmYes/gmNo)
+    m.gab = m.gab || {}; const key = ab.which + s.turn; if (m.gab[key]) continue; m.gab[key] = 1;
+    if (ab.which === 'activate-all') { const n = T.orderTargets(D, s, who, D.orders['movilizacion-total']).length; if (_pick(s, W.gaYes || 1.2, W.gaNo || 1, (n - 5) * 0.35 + (s.turn > 3 ? 0.5 : 0))) return { t: 'gen', which: ab.which }; }
+    else { const g = s.units.find(x => x.id === ab.gen); const near = alive(s, who).filter(u => G.distUnitToUnit(g, u) <= C(D, g).radius + 1 && (M.inLink(s, u) || nearestEnemy(s, u, G.poseOf(u)).d < 4)).length; if (_pick(s, W.gmYes || 1, W.gmNo || 1.2, near * 0.8 - 1.1)) return { t: 'gen', which: ab.which }; } }
   if ((p.freeExtra > 0 || p.freeCav > 0) && m.free !== s.turn + ':' + (p.freeExtra || 0) + (p.freeCav || 0)) { // activación gratuita del General: se elige la unidad con mayor prioridad (pesos aprendidos)
     const c = alive(s, who).filter(u => !u.act && u.placed && u.st !== 'dead' && (p.freeExtra > 0 || (p.freeCav > 0 && C(D, u).mounted))); c.sort((a, b) => unitPriority(D, s, b, W) - unitPriority(D, s, a, W));
     if (c.length && unitPriority(D, s, c[0], W) > 1.0) return { t: 'freeAct', u: c[0].id }; m.free = s.turn + ':' + (p.freeExtra || 0) + (p.freeCav || 0); }
@@ -320,6 +324,7 @@ function evUtility(D, s, evId, f, who, W) {
 function respondEventAI(D, s, who, lv, W) {
   const f = s.pending.fight; const p = s.players[who];
   if (lv.noEvents && rnd(s) < lv.noEvents) return { t: 'event', card: null };
+  if (K.freeJab(D, s, f, who) && _pick(s, W.fjYes || 2, W.fjNo || 1, 0.5)) return { t: 'event', free: 'jab' }; // Adelmar: evento gratuito
   if (f.rand2 != null && f.rand2Who === who) return { t: 'event', pick: evUtility(D, s, f.rand2, f, who, W) > evUtility(D, s, f.rand, f, who, W) ? 2 : 1 };
   const eo = K.eliteOptions(D, s, f, who); if (eo.includes('extra') && rnd(s) < 0.6) return { t: 'event', elite: 'extra' };
   if (eo.includes('two') && p.hand.length >= 3 && rnd(s) < 0.5) return { t: 'event', elite: 'two' };

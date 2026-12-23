@@ -31,16 +31,17 @@ function apply0(D, s, a) {
   if (pend && pend.kind === 'face') { if (a.t !== 'face') throw new Error('debes decidir la recuperación'); T.respondFace(D, s, a); return after(D, s); }
   if (pend && pend.kind === 'evann') { if (a.t !== 'evAck') throw new Error('debes aceptar el evento del escenario'); T.evAck(D, s); return after(D, s); }
   if (pend && pend.kind === 'evplace') { if (a.t !== 'evPlace') throw new Error('debes colocar la unidad del evento'); T.evPlaceUnit(D, s, a.u, a.x, a.y, a.a, !!a.auto); return after(D, s); }
-  if (pend) { if (a.t !== 'event') throw new Error('debes responder al evento'); K.respondEvent(D, s, a.redraw ? 'redraw' : a.elite ? 'elite-' + a.elite : a.pick ? 'pick' + a.pick : (a.card ?? null)); return after(D, s); }
+  if (pend) { if (a.t !== 'event') throw new Error('debes responder al evento'); K.respondEvent(D, s, a.redraw ? 'redraw' : a.free ? 'free-' + a.free : a.elite ? 'elite-' + a.elite : a.pick ? 'pick' + a.pick : (a.card ?? null)); return after(D, s); }
   switch (a.t) {
     case 'struct': T.doStruct(D, s, a.u, a.piece, a.mode); break;
     case 'deploy': T.deployUnit(D, s, a.u, a.x, a.y, a.a, a.form, a.stack); break;
-    case 'autoDeploy': T.autoDeploy(D, s, a.owner ?? s.deployTurn, a.plan); { // completar turno
+    case 'autoDeploy': T.autoDeploy(D, s, a.owner ?? s.deployTurn, a.plan); T.releaseLate(s); { // completar turno
       if (s.deployLeft.every(l => !l.length)) { s.phase = 'general'; s.genTurn = s.lastPlacer; s.genPlaced = s.players.map(() => false); s.units.forEach(x => x.hidden = !!s.cfg.opts?.fog); } else { s.deployTurn = T.deployOrder(s).find(o => s.deployLeft[o].length); } } break;
     case 'general': T.setGeneral(D, s, a.u); break;
     case 'order': T.playOrder(D, s, a.card, a); break;
     case 'gift': T.giftCard(D, s, a.from, a.card, a.to); break;
     case 'freeAct': T.freeAct(D, s, a.u); break;
+    case 'gen': T.genAbility(D, s, a.which); break;
     case 'lineAdvance': T.lineAdvance(D, s, a.cards, a.targets); break;
     case 'opt': T.doOption(D, s, a.u, a.id, a); break;
     case 'shoot': T.doShoot(D, s, a.u, a.target); break;

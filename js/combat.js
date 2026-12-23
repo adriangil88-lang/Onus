@@ -2,7 +2,7 @@
 import * as G from './geom.js';
 import * as M from './moves.js';
 import * as TR from './terrain.js';
-import { pick, softIdx, C, U, d6, rnd, shuffle, log, hasAb, isMounted, isInf, genOf, genUnit, genActive, genDown, attackStats, defStats, moralCheck, moralValue, shootHigher, inRadius, leadership, sidePenalty, isFoe, sameTeam, teamOf, sideOf, loseTeam, teamOwners, levelOf, ask, NeedDecision, ensureChief } from './core.js';
+import { pick, softIdx, C, U, d6, rnd, shuffle, log, hasAb, isMounted, isInf, genOf, genUnit, genActive, genDown, attackStats, defStats, moralCheck, moralValue, shootHigher, inRadius, leadership, selfFx, usedGen, useGen, archerBonus, sidePenalty, isFoe, sameTeam, teamOf, sideOf, loseTeam, teamOwners, levelOf, ask, NeedDecision, ensureChief } from './core.js';
 
 const DEG = Math.PI / 180;
 export const SHOOT_EVENTS = new Set(['a-cubierto', 'cambia-el-viento', 'disparos-certeros', 'mala-vision', 'recarga-rapida', 'disparos-imposibles', 'a-favor-del-viento', 'sin-sorpresas', 'repetir-tirada', 'bajas-de-oficiales', 'muchas-bajas', 'general-herido', 'bien-coordinados', 'suerte', 'apoyo-proyectiles']);
@@ -51,10 +51,16 @@ export function eliteOptions(D, s, f, who) {
   const a = U(s, f.atk), d = U(s, f.def); const mine = a.owner === who ? a : d, opp = mine === a ? d : a; if (!mine || mine.vet < 2) return [];
   const o = []; if (opp.vet < 2 && f.rand != null) o.push('extra'); o.push('two'); return o;
 }
+// Adelmar: una vez por turno aplica gratis «¡Lanzad Jabalinas!» a una unidad suya con Jabalinas dentro de su radio (en la carga: combate recién trabado)
+export function freeJab(D, s, f, who) {
+  if (!f || f.noEvents || f.type !== 'melee' || !f.link?.fresh || usedGen(s, who, 'adelmar' + s.turn)) return false;
+  const a = U(s, f.atk), d = U(s, f.def); const mine = a.owner === who ? a : d.owner === who ? d : null;
+  return !!(mine && mine.st !== 'dead' && hasAb(D, s, mine, 'jabalinas') && inRadius(D, s, mine, 'free_jabalinas_event'));
+}
 function skipEventIfNone(D, s) {
   const p = s.pending; if (!p || p.kind !== 'event') return;
   const f = p.fight; if (f.rand2 != null && f.rand2Who === p.who) return;
-  if (!handEvents(D, s, p.who, f.type).length && !canRedraw(D, s, f, p.who) && !eliteOptions(D, s, f, p.who).length) return respondEvent(D, s, null);
+  if (!handEvents(D, s, p.who, f.type).length && !canRedraw(D, s, f, p.who) && !eliteOptions(D, s, f, p.who).length && !freeJab(D, s, f, p.who)) return respondEvent(D, s, null);
 }
 export function respondEvent(D, s, handIdx) {
   const p = s.pending; if (!p || p.kind !== 'event') throw new Error('no event pending');
@@ -66,6 +72,7 @@ export function respondEvent(D, s, handIdx) {
     else log(s, `${pl.name} (Élite) podrá usar 2 eventos de su mano`, {});
     return;
   }
+  if (handIdx === 'free-jab') { if (!freeJab(D, s, f, who)) throw new Error('el evento gratuito de Adelmar no está disponible'); useGen(s, who, 'adelmar' + s.turn); f.evs.push({ id: 'lanzad-jabalinas', by: who, src: 'gen' }); log(s, `${pl.name} aplica gratis el evento ¡Lanzad Jabalinas! (Adelmar)`, { ev: 'lanzad-jabalinas', kind: 'play' }); return; }
   if (handIdx === 'pick1' || handIdx === 'pick2') {
     if (f.rand2 == null || f.rand2Who !== who) throw new Error('no hay 2º evento que elegir');
     if (handIdx === 'pick2') f.rand = f.rand2; f.rand2 = null; f.rand2Who = null; log(s, `${pl.name} elige el evento aleatorio: ${D.events[f.rand]?.name}`, { ev: f.rand, kind: 'rand' }); return;
@@ -101,14 +108,20 @@ export { ask, NeedDecision, pick, softIdx };
 const rrThr = (s) => Math.min(0.9, Math.max(0.1, (s._W && s._W.rrThr) || 0.5)); // IA: repite si impactos < umbral aprendido de los dados
 export function attackRoll(D, s, sd, od, n, kind, ex) {
   const [A, H] = sd.att; const [Dd, E] = od.def; const prof = sd.prof; let rrUsed = false;
+  // Generales con repetición propia (por turno, en la unidad donde están): Ganna repite una tirada completa; Agesilao II repite un dado
+  const gfx = sd.gu ? selfFx(D, s, sd.gu) : ''; const gFree = (k) => gfx === k && sd.who != null && !usedGen(s, sd.who, k + s.turn); const gUse = (k) => useGen(s, sd.who, k + s.turn); const Wt = s._W || {};
   let rolls = successRolls(s, n, 0, 0, prof, { suerte: sd.suerte });
   let hits = rolls.filter(r => ok(r, A, Dd)).length;
   let detail = { hitRolls: rolls, hits, woundRolls: [], wounds: 0 };
-  if (sd.rrHit) { const an = ask(s, sd.who, 'rr-hit', { n, hits, rolls, A, D: Dd }); const re = an !== undefined ? !!an : pick(s, 1, 1, (n * rrThr(s) - hits) * 1.6); if (re) { rrUsed = true; rolls = successRolls(s, n, 0, 0, prof); hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } }
+  const viaFull = !sd.rrHit && gFree('reroll_full_roll_per_turn');
+  if (sd.rrHit || viaFull) { const an = ask(s, sd.who, 'rr-hit', { n, hits, rolls, A, D: Dd }); const re = an !== undefined ? !!an : pick(s, 1, 1, (n * rrThr(s) - hits) * 1.6); if (re) { rrUsed = true; if (viaFull) gUse('reroll_full_roll_per_turn'); rolls = successRolls(s, n, 0, 0, prof); hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } }
+  if (!rrUsed && gFree('reroll_one_die_per_turn')) { const bad = rolls.findIndex(r => !ok(r, A, Dd)); if (bad >= 0) { const an = ask(s, sd.who, 'rr-die', { n, hits, rolls, A, D: Dd, die: bad, stage: 'hit' }); const re = an !== undefined ? !!an : pick(s, Wt.rr1Yes || 1.5, Wt.rr1No || 1, 0.8); if (re) { gUse('reroll_one_die_per_turn'); rrUsed = 'die'; rolls = rolls.slice(); rolls[bad] = successRolls(s, 1, 0, 0, prof)[0]; hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } } }
   let wr = successRolls(s, hits, 0, 0, prof); let w = 0;
   const count = (arr) => { let t = 0; for (const r of arr) if (ok(r, H, E)) { t += 1; if (r === 6 && (kind === 'melee' ? sd.mortal : sd.precision)) t += 1; } return t; };
   w = count(wr);
-  if (sd.rrWound && hits && !rrUsed) { const an = ask(s, sd.who, 'rr-wound', { n: hits, hits: w, rolls: wr, A: H, D: E }); const re = an !== undefined ? !!an : pick(s, 1, 1, (hits * rrThr(s) - w) * 1.6); if (re) { wr = successRolls(s, hits, 0, 0, prof); w = count(wr); } }
+  const viaFullW = !sd.rrWound && rrUsed !== true && gFree('reroll_full_roll_per_turn');
+  if ((sd.rrWound || viaFullW) && hits && rrUsed !== true) { const an = ask(s, sd.who, 'rr-wound', { n: hits, hits: w, rolls: wr, A: H, D: E }); const re = an !== undefined ? !!an : pick(s, 1, 1, (hits * rrThr(s) - w) * 1.6); if (re) { if (viaFullW) gUse('reroll_full_roll_per_turn'); wr = successRolls(s, hits, 0, 0, prof); w = count(wr); rrUsed = true; } }
+  if (rrUsed !== true && hits && gFree('reroll_one_die_per_turn')) { const bad = wr.findIndex(r => !ok(r, H, E)); if (bad >= 0) { const an = ask(s, sd.who, 'rr-die', { n: hits, hits: w, rolls: wr, A: H, D: E, die: bad, stage: 'wound' }); const re = an !== undefined ? !!an : pick(s, Wt.rr1Yes || 1.5, Wt.rr1No || 1, 0.8); if (re) { gUse('reroll_one_die_per_turn'); wr = wr.slice(); wr[bad] = successRolls(s, 1, 0, 0, prof)[0]; w = count(wr); } } }
   detail.woundRolls = wr; detail.wounds = w;
   return detail;
 }
@@ -400,16 +413,16 @@ export function resolveShoot(D, s, f) {
     target = (an != null && U(s, an)) || cands[softIdx(s, wsc, 0.6)]; tgeo = shootGeometry(D, s, a, target);
     log(s, `Cambia el viento: el disparo se desvía hacia ${C(D, target).name}`, {});
   }
-  let rounds = info.twoRounds ? 2 : 1;
+  let rounds = info.twoRounds ? 2 : 1; const sanX = archerBonus(D, s, a); // Sanatruces
   for (let rr = 0; rr < rounds; rr++) {
     if (target.st === 'dead') break;
-    const dice = (shortR ? 4 : 2) + A.extraDice;
+    const dice = (shortR ? 4 : 2) + A.extraDice + (rr === 0 ? sanX : 0);
     const pen = (tgeo.obstructed ? 1 : 0) + (s.cfg.opts?.vis && tgeo.dist > 2 ? 1 : 0) - (shortR && shootHigher(s, a, target) ? 1 : 0) + (wasHid ? 1 : 0); // unidad oculta: -1/-1 al ataque a distancia
     const AD = sideBuildSimple(D, s, a, 'att'); // recalcula con heridas actuales
     const att = attackStats(D, s, a, { shooting: true });
     const sidePen = target.forced || target.st === 'flee' ? 2 : (tgeo.side === 'left' || tgeo.side === 'right' ? 1 : tgeo.side === 'back' ? 2 : 0);
     const defv = defStats(D, s, target, { shooting: true, vs: a, sidePen });
-    const A2 = { who: a.owner, att: [Math.max(1, att[0] + A.att[0] - pen), Math.max(1, att[1] + A.att[1] - pen)], prof: A.prof || hasAb(D, s, a, 'profesionales'), precision: A.precision, rrHit: A.rrHit, rrWound: A.rrWound, suerte: A.suerte };
+    const A2 = { who: a.owner, att: [Math.max(1, att[0] + A.att[0] - pen), Math.max(1, att[1] + A.att[1] - pen)], prof: A.prof || hasAb(D, s, a, 'profesionales'), precision: A.precision, rrHit: A.rrHit, rrWound: A.rrWound, suerte: A.suerte, gu: a };
     const B2 = { def: [defv[0] + B.def[0], defv[1] + B.def[1]] };
     if (target !== d) B2.def = [defv[0], defv[1]];
     const det = attackRoll(D, s, A2, B2, dice, 'shoot'); if (det.hits > 0) { d.hidden = false; d.fortHid = false; } // la unidad oculta solo se revela si recibe al menos un impacto
@@ -484,7 +497,7 @@ export function resolveMelee(D, s, f) {
   const penB = sidePenOf(D, s, dU, M.touchedOn(l, dU.id)) + alliesOnB; const penA = sidePenOf(D, s, aU, M.touchedOn(l, aU.id)) + alliesOnA;
   const direct = (u) => { const t = M.touchedOn(l, u.id); return (t.left || 0) + (t.right || 0) + (t.back || 0) > 0; }; // envolver anula la zanja/barricada
   const defA = defStats(D, s, aU, { vs: dU, sidePen: penA, atk: true, others: alliesOnA, frontOnly: !direct(aU) }), defB = defStats(D, s, dU, { vs: aU, sidePen: penB, others: alliesOnB, frontOnly: !direct(dU) });
-  const mk = (att, def, sd) => ({ who: sd.u?.owner, att: [Math.max(1, att[0] + sd.att[0]), Math.max(1, att[1] + sd.att[1])], prof: sd.prof, mortal: sd.mortal, rrHit: sd.rrHit, rrWound: sd.rrWound, suerte: sd.suerte });
+  const mk = (att, def, sd) => ({ who: sd.u?.owner, att: [Math.max(1, att[0] + sd.att[0]), Math.max(1, att[1] + sd.att[1])], prof: sd.prof, mortal: sd.mortal, rrHit: sd.rrHit, rrWound: sd.rrWound, suerte: sd.suerte, gu: sd.u });
   const SA = mk(attA, defA, A), SB = mk(attB, defB, B);
   const DA = { def: [defA[0] + A.def[0], defA[1] + A.def[1]] }, DB = { def: [defB[0] + B.def[0], defB[1] + B.def[1]] };
   // prioridad

@@ -26,6 +26,7 @@ export function startSetup(D, s) {
   // free units de generales (simplificado): ver applyFreeUnits
   const NP = s.players.length;
   for (let o = 0; o < NP; o++) applyFreeUnits(D, s, o);
+  for (let o = 0; o < NP; o++) { const gl = [s.players[o].gen, ...(s.players[o].gens2 || [])].map(g => D.gens[g]); if (gl.some(g => g?.fx === 'skirmisher_late_deploy')) { s.deployLate = s.deployLate || {}; const hs = s.deployLeft[o].filter(id => D.units[U(s, id).card].abil.has('hostigadores')); s.deployLate[o] = hs; for (const id of hs) U(s, id).lateSk = true; s.deployLeft[o] = s.deployLeft[o].filter(id => !hs.includes(id)); } }
   for (let o = 0; o < NP; o++) { const n = Math.max(1, genOf(D, s, o).leadership + s.players[o].leadBonus); s.players[o].hand = []; /* p.11: tantas cartas como Liderazgo; el General aún no está colocado y no cuenta como «caído» */ for (let i = 0; i < n; i++) { const c = K.drawCard(D, s); if (c != null) s.players[o].hand.push(c); } }
   for (const e of s.cfg.events || []) if (e.t === 'reserve' && e.n) { const l = s.deployLeft[e.owner]; const k = Math.min(e.n, Math.max(0, l.length - 1)); for (let i = 0; i < k; i++) { let j = l.length - 1; if (e.noEle) { while (j > 0 && D.units[U(s, l[j]).card].ele) j--; if (D.units[U(s, l[j]).card].ele) break; } const id = l.splice(j, 1)[0]; U(s, id).reserve = true; } }
   for (const e of s.cfg.events || []) if (e.t === 'late') { const l = s.deployLeft[e.owner]; for (const id of l.slice()) { const u = U(s, id), c = D.units[u.card]; const first = c.mounted || c.ele || (c.abilities || []).includes('hostigadores'); if (!first) { u.reserve = true; u.late = true; l.splice(l.indexOf(id), 1); } } if (!l.length) { const held = s.units.filter(u => u.owner === e.owner && u.late); const u = held.sort((a, b) => D.units[b.card].cost - D.units[a.card].cost)[0]; if (u) { u.reserve = false; u.late = false; l.push(u.id); } } }
@@ -53,14 +54,19 @@ function applyFreeUnits(D, s, o) {
   else if (what === 'celtas') { const pool = D.list.filter(u => u.faction === 'Celtas'); let tot = 0; const target = pts * q / 100; while (tot <= target && pool.length) { const c = pool[Math.floor(rnd(s) * pool.length)]; mk(c.id); tot += c.cost; } }
   if (count || what === 'celtas') log(s, `${g.name}: ejército gratuito adicional`);
 }
+// Shimon ben Koseba: sus unidades Hostigadoras despliegan después de que el contrario (y el resto) hayan desplegado, y pueden colocarse 1 UD más cerca del enemigo
+export function releaseLate(s) {
+  if (s.phase !== 'deploy' || !s.deployLate || !s.deployLeft.every(l => !l.length)) return false; const os = Object.keys(s.deployLate).map(Number).filter(o => s.deployLate[o].length); if (!os.length) return false;
+  for (const o of os) { s.deployLeft[o] = s.deployLate[o].slice(); s.deployLate[o] = []; log(s, `${s.players[o].name}: despliegan ahora sus unidades Hostigadoras (Shimon ben Koseba), pudiendo acercarse 1 UD al enemigo`, {}); } s.deployTurn = os[0]; return true;
+}
 function skipDeploy(s) {
-  if (s.phase !== 'deploy') return;
+  if (s.phase !== 'deploy') return; releaseLate(s);
   if (s.deployLeft.every(l => !l.length)) { s.phase = 'general'; s.genTurn = s.lastPlacer; s.genPlaced = s.players.map(() => false); return; }
   if (!s.deployLeft[s.deployTurn].length) s.deployTurn = nextDeployer(s, s.deployTurn);
 }
 export function unitZoneIdx(s, u) { const z = s.cfg.unitZone?.[u.owner]; if (!z) return null; for (const k in z) if (u.card.includes(k)) return z[k]; return null; }
 export function deployValid(D, s, uid, x, y, a) {
-  const u = U(s, uid); const nz = s.cfg.zoneSet?.[u.owner]?.length || 1; let okz = false; const uz = unitZoneIdx(s, u); for (let k = 0; k < nz && !okz; k++) { if (uz != null && k !== uz) continue; const z = zoneOf(s, u.owner, k); okz = !(y < z.y0 + 0.4 || y > z.y1 - 0.4 || x < z.x0 + 0.3 || x > z.x1 - 0.3); } if (!okz) return false;
+  const u = U(s, uid); const nz = s.cfg.zoneSet?.[u.owner]?.length || 1; let okz = false; const uz = unitZoneIdx(s, u); for (let k = 0; k < nz && !okz; k++) { if (uz != null && k !== uz) continue; const z = zoneOf(s, u.owner, k); const ex = u.lateSk ? 1 : 0, sd = sideOf(s, u.owner); okz = !(y < z.y0 - (sd === 0 ? ex : 0) + 0.4 || y > z.y1 + (sd === 1 ? ex : 0) - 0.4 || x < z.x0 + 0.3 || x > z.x1 - 0.3); } if (!okz) return false;
   const t = { ...u, x, y, a: a ?? u.a }; if (!M.inBoard(s, t, t)) return false;
   for (const o of s.units) { if (o === u || !o.placed || o.st === 'dead') continue; if (G.unitsOverlap(t, o, 0.04)) return false; }
   return true;
@@ -173,6 +179,20 @@ function autoDeploy1(D, s, o, plan) {
     let done = false; for (const yy of rows) { if (done) break; for (let xx = 1.1; xx <= s.W - 1.1; xx += 0.25) { const tt = { ...u, x: xx, y: yy, a: faceAngle(s, o) }; if (!M.inBoard(s, tt, tt)) continue; if (s.units.some(q => q !== u && q.placed && q.st !== 'dead' && G.unitsOverlap(tt, q, 0.04))) continue; place(u, xx, yy); done = true; break; } } }
   return s;
 }
+// Scathach: al inicio de la batalla, por cada 500 puntos de ejército asigna 1 Héroe a 1 unidad a su elección (humano: ventana; IA: puntuación aprendida)
+function assignHeroes500(D, s) {
+  for (let o = 0; o < s.players.length; o++) {
+    const gu = s.units.find(x => x.owner === o && x.gen && x.st !== 'dead' && genActive(s, x) && genOf(D, s, x).fx === 'heroes_per_500'); if (!gu) continue;
+    const n = Math.floor((s.initial[o] || 0) / 500);
+    for (let k = 0; k < n; k++) {
+      const cands = s.units.filter(x => x.owner === o && x.st !== 'dead' && x.placed && !x.hero); if (!cands.length) break;
+      const an = K.ask(s, o, 'hero500', { cands: cands.map(c => c.id), left: n - k, gen: gu.id }); const Wt = s._W || {};
+      const sc = cands.map(c => (C(D, c).cost / 100) * (Wt.heroCost || 1) + C(D, c).life * 0.15 + (c.gen ? 0.4 : 0));
+      const t = (an != null && U(s, an)) || cands[K.softIdx(s, sc, 0.6)]; t.hero = true;
+      log(s, `${s.players[o].name}: ${genOf(D, s, gu).name} asigna un Héroe a ${C(D, t).name}`, { kind: 'event', u: t.id });
+    }
+  }
+}
 export function setGeneral(D, s, uid) {
   const u = U(s, uid); if (s.phase !== 'general' || u.owner !== s.genTurn) throw new Error('General ilegal'); if (s.genPlaced[u.owner]) throw new Error('ya colocado'); if (u.gen) throw new Error('ya es general');
   const ids = [s.players[u.owner].gen, ...(s.players[u.owner].gens2 || [])]; s.genCount = s.genCount || s.players.map(() => 0); const k = s.genCount[u.owner]++;
@@ -187,7 +207,7 @@ export function setGeneral(D, s, uid) {
     s.active = w; s.turn = 1; s.units.forEach(x => x.hidden = !!s.cfg.opts?.fog); s.initial = s.players.map((_, o) => s.units.filter(x => x.owner === o).reduce((a, x) => a + C(D, x).cost, 0));
     log(s, `Empieza ${s.players[w].name}`); TRmod.splitVillas(s);
     if (s.fort) { F.autoGarrison(D, s); F.assignRams(D, s); hideInFort(D, s); }
-    for (let o = 0; o < s.players.length; o++) ensureChief(D, s, o); s.turn = 0; openTurn(D, s, w);
+    for (let o = 0; o < s.players.length; o++) ensureChief(D, s, o); assignHeroes500(D, s); s.turn = 0; openTurn(D, s, w);
   } else { const ord = deployOrder(s); const i = ord.indexOf(s.genTurn); for (let k = 1; k <= ord.length; k++) { const o = ord[(i + k) % ord.length]; if (!s.genPlaced[o]) { s.genTurn = o; break; } } }
   return s;
 }
@@ -393,6 +413,19 @@ export function orderTargets(D, s, o, ord, cardIdx) {
   }
   return mine;
 }
+// Habilidades de General de uso voluntario (una vez por partida): Osroes I activa todas las unidades; Calgacos hace que las de su radio pasen toda la moral durante el turno que elija
+export function genAbilities(D, s, o) {
+  const out = []; if (s.over || s.phase !== 'activation' || o !== s.active) return out; const c = coreRef;
+  for (const g of c.gensOf(s, o)) { if (!genActive(s, g)) continue; const fx = c.genOf(D, s, g).fx;
+    if (fx === 'once_activate_all' && !c.usedGen(s, o, 'osroes') && orderTargets(D, s, o, D.orders['movilizacion-total']).length) out.push({ which: 'activate-all', gen: g.id, name: c.genOf(D, s, g).name });
+    if (fx === 'once_auto_moral_radius' && !c.usedGen(s, o, 'calgacos')) out.push({ which: 'auto-moral', gen: g.id, name: c.genOf(D, s, g).name }); }
+  return out;
+}
+export function genAbility(D, s, which) {
+  const o = s.active, p = s.players[o]; const ab = genAbilities(D, s, o).find(x => x.which === which); if (!ab) throw new Error('habilidad de General no disponible');
+  if (which === 'activate-all') { coreRef.useGen(s, o, 'osroes'); const tg = orderTargets(D, s, o, D.orders['movilizacion-total']); log(s, `${p.name}: ${ab.name} activa todas las unidades (una vez por partida)`, { kind: 'order', id: 'gen-activate-all', by: o }); for (const u of tg) { u.ordered = true; activateUnit(D, s, u, false); } }
+  else { coreRef.useGen(s, o, 'calgacos'); p.autoMoral = s.turn + ':' + o; log(s, `${p.name}: ${ab.name} — durante este turno las unidades de su radio superan todos los chequeos de moral (una vez por partida)`, { kind: 'order', id: 'gen-auto-moral', by: o }); }
+}
 // Activación gratuita del General (Mardonio: una unidad cualquiera; Susagus: hasta 2 de caballería; «General siempre activado»: una adicional)
 export function freeAct(D, s, uid) {
   if (s.phase !== 'activation') throw new Error('Solo en activación'); const o = s.active; const p = s.players[o]; const u = U(s, uid);
@@ -484,7 +517,7 @@ function unitOptions0(D, s, uid) {
   if (skirm) {
     if (!host || u.mvLeft <= 0 || u.mode === 'forced') return [];
     const left = u.mvLeft; const mo = M.moveOptions(D, s, u, left); for (const o of mo) out.push({ id: `m:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'move', mode: 'normal', ...o });
-    if (!u.shot) for (const c of M.chargeOptions(D, s, u, left)) out.push({ ...c, mode: 'normal' }); // no puede cargar tras disparar
+    if (!u.shot) for (const c of M.chargeOptions(D, s, u, left + coreRef.chargeBonus(D, s, u))) out.push({ ...c, mode: 'normal' }); // no puede cargar tras disparar
     for (const o of M.freeOptions(D, s, u, left, { rotCost: 1 })) out.push({ id: `f:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: 'normal', ...o });
     return out;
   }
@@ -501,7 +534,8 @@ function unitOptions0(D, s, uid) {
     else if (modeNow === 'reduced' && u.mvLeft > 0) addMoves('reduced', u.mvLeft);
     if (canForced && !u.special && !retreat) { const f = mv * 2; for (const o of M.moveOptions(D, s, u, f)) if (o.cost > mv + 1e-9) out.push({ id: `F:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'move', mode: 'forced', ...o }); }
     // todas direcciones (reducido; no puede cargar)
-    if (!modeNow || modeNow === 'reduced') { const left = modeNow === 'reduced' ? u.mvLeft : (host ? mv : mv / 2); if (left > 0 && !u.form) for (const o of M.freeOptions(D, s, u, left, { rotCost: host ? 1 : 0 })) { if (o.label === 'lateral' && !retreat || (o.label === 'lateral' && retreat && towardHome(s, u, o.pose))) out.push({ id: `A:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: host ? 'normal' : 'reduced', ...o, noCharge: true }); else if (o.label !== 'lateral' && !retreat) out.push({ id: `T:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: host ? 'normal' : 'reduced', ...o, noCharge: false }); } }
+    const hostF = host || coreRef.inRadius(D, s, u, 'free_direction_move_radius'); // Hidarnes: las unidades de su radio mueven sin restricciones de dirección
+    if (!modeNow || modeNow === 'reduced') { const left = modeNow === 'reduced' ? u.mvLeft : (hostF ? mv : mv / 2); if (left > 0 && !u.form) for (const o of M.freeOptions(D, s, u, left, { rotCost: hostF ? 1 : 0 })) { if (o.label === 'lateral' && !retreat || (o.label === 'lateral' && retreat && towardHome(s, u, o.pose))) out.push({ id: `A:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: hostF ? 'normal' : 'reduced', ...o, noCharge: true }); else if (o.label !== 'lateral' && !retreat) out.push({ id: `T:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: hostF ? 'normal' : 'reduced', ...o, noCharge: false }); } }
     // romboidales: giro libre gratis una vez por movimiento
     if (u.form === 'romb' && !u.freeTurn) for (const o of M.freeOptions(D, s, u, mv, { rotCost: 0 })) if (o.label.startsWith('giro libre')) out.push({ id: `R:${o.pose.x},${o.pose.y},${o.pose.a}`, kind: 'free', mode: 'normal', rombo: true, ...o });
   }
@@ -512,7 +546,7 @@ function unitOptions0(D, s, uid) {
     if (modeNow === 'normal') { left = u.mvLeft; modeC = 'normal'; } else if (modeNow === 'reduced') { left = u.mvLeft; modeC = 'reduced'; } else { left = bigForm ? mvx / 2 : mvx; modeC = bigForm ? 'reduced' : 'normal'; }
     if (u.paso && modeNow === 'reduced') { left = Math.max(left, u.mvLeft); }
     const reducedOK = modeNow === 'reduced' ? (bigForm || u.paso || u.freeTurn || u.formChanged || host) : true;
-    if (left > 0 && reducedOK) for (const c of M.chargeOptions(D, s, u, left)) out.push({ ...c, mode: modeC });
+    if (left > 0 && reducedOK) for (const c of M.chargeOptions(D, s, u, left + coreRef.chargeBonus(D, s, u))) out.push({ ...c, mode: modeC });
   }
   // formaciones
   const fm = (f) => ({ id: `form:${f}`, kind: 'form', form: f });
@@ -822,7 +856,7 @@ function startPhase(D, s, ph) {
     for (const u of s.units.filter(x => x.owner === o && x.st === 'ok' && hasAb(D, s, x, 'impetuosas') && x.placed && !M.inLink(s, x) && !x.forced).sort((p, q) => (p.id < q.id ? -1 : 1))) { // orden por id: no depende del orden interno del array
       if (!u.act) { u.act = true; }
       if (u.mode && u.mode !== 'normal') continue; if (!u.mode) { u.mode = 'normal'; u.mvLeft = movePoints(D, s, u); }
-      const ch = M.chargeOptions(D, s, u, u.mvLeft).filter(o => !U(s, o.target)?.garr); const Wt = s._W || {}; const kd = Math.log((Wt.impDice || 1.5) / (Wt.impNear || 1));
+      const ch = M.chargeOptions(D, s, u, u.mvLeft + coreRef.chargeBonus(D, s, u)).filter(o => !U(s, o.target)?.garr); const Wt = s._W || {}; const kd = Math.log((Wt.impDice || 1.5) / (Wt.impNear || 1));
       if (ch.length > 1) { const sc = ch.map(x => kd * x.dice - x.cost); const i = K.softIdx(s, sc, 0.7); const [f] = ch.splice(i, 1); ch.unshift(f); } // IA: muestrea según dados frente a coste de movimiento (pesos aprendibles)
       if (ch.length) { // varios objetivos posibles: elige el propietario (humano: ventana)
         const tg = [...new Set(ch.map(x => x.target))]; let pick = ch[0];

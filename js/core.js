@@ -77,7 +77,7 @@ export function checkRules(D, ids, r) {
 export function autoArmy(D, s, faction, points, genId, rules) {
   // construye un ejército razonable: mezcla de infantería, proyectiles y caballería dentro del presupuesto
   const g = D.gens[genId]; const budget = points / (1 + (g?.pct || 0) / 100);
-  const pool = D.list.filter(u => rules?.avail ? (rules.avail[u.id] || 0) > 0 && allowUnit(D, u, rules) : ((rules?.factions ? rules.factions.includes(u.faction) : u.faction === faction) || (u.faction === 'Mercenarios' && (rules?.mercOnly || rnd(s) < 0.5))) && allowUnit(D, u, rules));
+  const pool = D.list.filter(u => rules?.avail ? (rules.avail[u.id] || 0) > 0 && allowUnit(D, u, rules) : ((rules?.factions ? rules.factions.includes(u.faction) : u.faction === faction) || (u.faction === 'Mercenarios' && (rules?.mercOnly || rnd(s) < 0.5)) || (g?.fx === 'recruit_sarmatas' && u.faction === 'Sármatas')) && allowUnit(D, u, rules));
   const ids = []; let cost = 0; let guard = 0;
   const cnt = {}; const cap = (u) => rules?.avail ? (rules.avail[u.id] || 0) : Math.max(2, Math.ceil(u.copies / 2));
   if (rules?.minEle) { const el = pool.find(u => D.units[u.id].ele); for (let k = 0; el && k < rules.minEle && cost + el.cost <= budget && (cnt[el.id] || 0) < cap(el); k++) { ids.push(el.id); cnt[el.id] = (cnt[el.id] || 0) + 1; cost += el.cost; } }
@@ -254,6 +254,12 @@ export function canForm(D, s, u, f) {
 }
 export const isMounted = (D, u) => C(D, u).mounted || C(D, u).ele;
 export const isInf = (D, u) => !C(D, u).mounted && !C(D, u).ele && !C(D, u).art;
+// ---------- Habilidades de General que dependen de la unidad donde está (u.gen) o de su radio ----------
+export function selfFx(D, s, u) { return u && u.gen && genActive(s, u) ? (genOf(D, s, u).fx || '') : ''; } // efecto del General si u es su unidad
+export const chargeBonus = (D, s, u) => (selfFx(D, s, u) === 'charge_move_plus1' ? 1 : 0); // Escipión: +1 UD al cargar
+export const usedGen = (s, o, k) => !!s.players[o]?.usedOnce?.[k]; export const useGen = (s, o, k) => { const p = s.players[o]; p.usedOnce = p.usedOnce || {}; p.usedOnce[k] = 1; };
+// Sanatruces: 2 dados adicionales al disparo de 1 unidad de arqueros activada dentro de su radio (1 vez por turno de su jugador)
+export function archerBonus(D, s, u) { const k = 'sanat' + s.turn; if (!/arquer/i.test(C(D, u).name + ' ' + u.card) || !C(D, u).shooter || usedGen(s, u.owner, k) || !inRadius(D, s, u, 'archer_extra_dice:2')) return 0; useGen(s, u.owner, k); log(s, `${C(D, u).name} dispara con 2 dados adicionales (Sanatruces)`, {}); return 2; }
 export function movePoints(D, s, u) {
   const c = C(D, u); let m = c.move; const g = genOf(D, s, u); const ok = genActive(s, u);
   if (armyFx(D, s, u.owner, 'cavalry_move_plus1') && c.mounted) m += 1;
@@ -347,6 +353,7 @@ export function moralValue(D, s, u, ctx = {}) {
 // chequeo de moral: devuelve true si PASA
 export function moralCheck(D, s, u, ctx = {}) {
   const p = s.players[u.owner]; const m = moralValue(D, s, u, ctx);
+  if (p.autoMoral && p.autoMoral === s.turn + ':' + s.active && inRadius(D, s, u, 'once_auto_moral_radius')) return { pass: true, r: 1, m, auto: true }; // Calgacos
   let r = d6(s);
   const g = genOf(D, s, u); const gOk = genActive(s, u);
   const ok = (r) => r === 1 || r <= m;
