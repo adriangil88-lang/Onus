@@ -300,6 +300,7 @@ export function startFlee(D, s, u, opts = {}) {
   // nearby leader with no_flee_radius
   if (!opts.voluntary && inRadiusFxIncludes(D, s, u, 'no_flee_radius')) { log(s, `${C(D, u).name} no huye (Leónidas)`, {}); return; }
   if (u.stackWith) { const q = U(s, u.stackWith); if (q) { q.stack = null; q.stackWith = null; } u.stack = null; u.stackWith = null; } // la huida separa a las complementarias
+  if (u.garr) { u.garr = null; for (const l of s.links.filter(l => l.fort && (l.a === u.id || l.b === u.id))) s.links.splice(s.links.indexOf(l), 1); } if (u.climb) u.climb = null; // la que huye de una muralla o torre abandona la estructura
   u.st = 'flee'; u.fledTurn = s.turn; u.form = null; u.brav = false; u.ext = { l: 0, r: 0 }; u.act = false;
   log(s, `${C(D, u).name} HUYE`, { kind: 'flee', u: u.id });
   if (u.gen && s.players[u.owner].genStatus === 'ok') { /* en huida: -1 moral ejército mientras huya (genDown considera st=flee) */ }

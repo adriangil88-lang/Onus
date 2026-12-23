@@ -86,6 +86,15 @@ export function structTargets(D, s, u, mode) {
   return out;
 }
 // Tirada contra estructura: impactar superando Dureza, repetir tirada superando Dureza -> 1 daño. Dos 1 seguidos: pifia (no modelada).
+// Derrumbe (libro de terrenos, págs. 17 y 28): en una torre o estructura cerrada (villa) la unidad que hay dentro es destruida; en un tramo de muralla el defensor recibe
+// automáticamente 1 de daño por cada sección de su unidad en contacto y hace el chequeo de moral (después de los daños colaterales de cada impacto, pág. 25)
+function collapseOccupant(D, s, q, occ, why) {
+  if (!occ) return;
+  if (q.t === 'tower' || q.t === 'villa') { K.kill(D, s, occ, why); return; }
+  const n = Math.max(1, Math.min(4, Math.ceil(Math.min(G.UNIT_W, q.w) / 0.5 - 1e-9))); occ.garr = null; breakLinks(s, occ);
+  log(s, `${C(D, occ).name} cae de la estructura derrumbada: ${n} heridas (1 por sección en contacto)`, { kind: 'collapse', u: occ.id, n });
+  K.wound(D, s, occ, n, 'muro derrumbado'); if (occ.st !== 'dead') K.applyMoral(D, s, occ, {});
+}
 export function attackStruct(D, s, u, pieceId, mode) {
   const q = pieceById(s, pieceId); if (!q || !q.alive) throw new Error('estructura inexistente');
   const tg = structTargets(D, s, u, mode).find(x => x.piece === pieceId); if (!tg) throw new Error('estructura fuera de alcance');
@@ -109,7 +118,7 @@ export function attackStruct(D, s, u, pieceId, mode) {
   if (dmg) collateral(D, s, q, dmg, (x, w) => K.kill(D, s, x, w), (x, w) => K.wound(D, s, x, w, 'daño colateral'));
   if (q.dmg >= q.res) { q.alive = false; log(s, `¡La ${nm} se derrumba!`, { kind: 'struct-down', piece: q.id });
     spreadFire(D, s, q);
-    const occ = occupantOf(s, q.id); if (occ) { if (q.t === 'tower' || q.t === 'villa') K.kill(D, s, occ, q.t === 'villa' ? 'villa derrumbada' : 'torre derrumbada'); else { occ.garr = null; occ.wounds = (occ.wounds || 0) + 0; log(s, `${C(D, occ).name} cae de la estructura derrumbada`, {}); } }
+    collapseOccupant(D, s, q, occupantOf(s, q.id), q.t === 'villa' ? 'villa derrumbada' : 'torre derrumbada');
     for (const c of s.units.filter(x => x.climb && x.climb.piece === q.id)) c.climb = null;
   }
   return dmg;
@@ -252,7 +261,7 @@ export function applyFire(D, s, owner) {
     if (q.fire) { q.dmg += q.fire; log(s, `El fuego daña ${q.t === 'tower' ? 'la torre' : q.t === 'gate' ? 'la puerta' : q.t === 'villa' ? 'la villa' : 'la muralla'}: ${q.dmg}/${q.res}`, { kind: 'struct', piece: q.id });
       collateral(D, s, q, q.fire, (x, w) => K.kill(D, s, x, w), (x, w) => K.wound(D, s, x, w, 'daño colateral'));
       if (q.dmg >= q.res) { q.alive = false; const fl = q.fire; q.fire = 0; q.fireNew = 0; log(s, '¡Se derrumba por el fuego!', { kind: 'struct-down', piece: q.id }); q.fire = fl; spreadFire(D, s, q); q.fire = 0;
-        const occ = occupantOf(s, q.id); if (occ) { if (q.t === 'tower' || q.t === 'villa') K.kill(D, s, occ, 'estructura incendiada'); else occ.garr = null; } } }
+        collapseOccupant(D, s, q, occupantOf(s, q.id), 'estructura incendiada'); } }
     if (q.alive && teamOf(s, owner) !== qown(s, q) && q.fireNew) { q.fire = (q.fire || 0) + q.fireNew; q.fireNew = 0; }
   }
 }
@@ -345,7 +354,7 @@ export function enterOptions(D, s, u) {
   if (!s.fort || !u.act || u.garr || u.mode || u.moved || u.noMove || !canBoard(D, u) || s.links.some(l => l.a === u.id || l.b === u.id)) return [];
   const from = G.frontCenter(u); const out = [];
   for (const q of s.fort) {
-    if (!q.alive || q.fire || q.fireNew || occupantOf(s, q.id)) continue; if (!(q.atal || (q.t === 'siege' && q.owner === teamOf(s, u.owner)))) continue; if (q.t === 'siege' && (q.moveTurn === s.turn)) continue;
+    if (!q.alive || q.fire || q.fireNew || occupantOf(s, q.id)) continue; if (!(q.atal || ((q.t === 'siege' || q.t === 'tower') && q.owner === teamOf(s, u.owner)))) continue; // atalayas, torres de asedio propias y torres de la propia fortaleza (pág. 17: «basta con entrar en contacto habiendo realizado movimiento limitado») if (q.t === 'siege' && (q.moveTurn === s.turn)) continue;
     const p = near(from, q); const d = Math.hypot(p.x - from.x, p.y - from.y); if (d <= 0.52 && G.inFrontHalf(u, p)) out.push({ piece: q.id, t: q.atal ? 'atalaya' : q.t, mode: 'enter', dice: 0 });
   }
   return out;
@@ -353,15 +362,15 @@ export function enterOptions(D, s, u) {
 export function doEnter(D, s, u, pieceId) {
   if (!enterOptions(D, s, u).some(o => o.piece === pieceId)) throw new Error('no puedes entrar ahí'); const q = pieceById(s, pieceId);
   putOn(D, s, u, q); q.boardTurn = s.turn; u.mode = 'reduced'; u.mvLeft = 0; u.moved = Math.max(u.moved || 0, 0.5); u.noCharge = true; u.ordered = true;
-  log(s, `${C(D, u).name} entra en ${q.atal ? 'la atalaya' : 'la torre de asedio'} (movimiento limitado)`, { kind: 'climb', u: u.id });
+  log(s, `${C(D, u).name} entra en ${q.atal ? 'la atalaya' : q.t === 'tower' ? 'la torre' : 'la torre de asedio'} (movimiento limitado)`, { kind: 'climb', u: u.id });
 }
 function exitPoses(D, s, u, q) {
   const c = { x: q.x + q.w / 2, y: q.y + q.h / 2 }; const out = [];
-  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const f = G.fwd(a); const dist = Math.max(q.w, q.h) / 2 + G.UNIT_D / 2 + 0.06; const pose = { x: c.x + f.x * dist, y: c.y + f.y * dist, a }; if (MV.poseFree(s, { ...u, garr: null }, pose, [u.id])) out.push(pose); }
+  for (const a of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) { const f = G.fwd(a); const dist = Math.max(q.w, q.h) / 2 + G.UNIT_D / 2 + 0.06; const pose = { x: c.x + f.x * dist, y: c.y + f.y * dist, a }; if (q.t === 'tower' && !q.atal && !insideFort(s, pose)) continue; /* la torre de la fortaleza se abandona por el interior del recinto */ if (MV.poseFree(s, { ...u, garr: null }, pose, [u.id])) out.push(pose); }
   return out;
 }
 export function exitOptions(D, s, u) {
-  const q = u.garr && pieceById(s, u.garr); if (!q || !(q.atal || q.t === 'siege') || !q.alive || !u.act || u.st !== 'ok' || u.mode || q.boardTurn === s.turn || q.moveTurn === s.turn || s.links.some(l => l.a === u.id || l.b === u.id)) return [];
+  const q = u.garr && pieceById(s, u.garr); if (!q || !(q.atal || q.t === 'siege' || (q.t === 'tower' && q.owner === teamOf(s, u.owner))) || !q.alive || !u.act || u.st !== 'ok' || u.mode || q.boardTurn === s.turn || q.moveTurn === s.turn || s.links.some(l => l.a === u.id || l.b === u.id)) return [];
   if (!exitPoses(D, s, u, q).length) return [];
   return [{ piece: q.id, t: q.atal ? 'atalaya' : q.t, mode: 'exit', dice: 0 }];
 }
@@ -370,5 +379,5 @@ export function doExit(D, s, u, pieceId) {
   const foes = s.units.filter(x => x.st !== 'dead' && x.placed && teamOf(s, x.owner) !== teamOf(s, u.owner)); const poses = exitPoses(D, s, u, q);
   const score = (p) => foes.length ? Math.min(...foes.map(x => Math.hypot(x.x - p.x, x.y - p.y))) : 0; poses.sort((a, b) => score(a) - score(b));
   const p = poses[0]; u.garr = null; u.x = p.x; u.y = p.y; u.a = p.a; u.mode = 'reduced'; u.mvLeft = 0; u.moved = Math.max(u.moved || 0, 0.5); u.noCharge = true; u.ordered = true;
-  log(s, `${C(D, u).name} sale de ${q.atal ? 'la atalaya' : 'la torre de asedio'} (movimiento limitado)`, { kind: 'move', u: u.id });
+  log(s, `${C(D, u).name} sale de ${q.atal ? 'la atalaya' : q.t === 'tower' ? 'la torre' : 'la torre de asedio'} (movimiento limitado)`, { kind: 'move', u: u.id });
 }
