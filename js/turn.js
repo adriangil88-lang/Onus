@@ -504,7 +504,7 @@ function lineAligned(s, u, pose) {
 export function unitOptions(D, s, uid) {
   const out = unitOptions0(D, s, uid); const u = U(s, uid);
   if (!u || !u.lineId || !s.lines || !s.lines[u.lineId]) return out;
-  return out.filter(o => !((o.kind === 'move' || o.kind === 'charge') && o.pose) || lineAligned(s, u, o.pose));
+  return out.filter(o => !((o.kind === 'move' || o.kind === 'charge') && o.pose) || lineAligned(s, u, o.pose)).filter(o => !(o.kind === 'move' && u.lineCap != null && o.cost > u.lineCap * (o.mode === 'forced' ? 2 : 1) + 1e-6));
 }
 function unitOptions0(D, s, uid) {
   const u = U(s, uid); const out = []; if (!u || !u.act || u.st === 'dead' || u.st === 'flee') return out;
@@ -569,7 +569,7 @@ export function doOption(D, s, uid, optId, extra = {}) {
   const setMode = (mode) => { if (s.phase === 'skirmish') return; if (!u.mode) { u.mode = mode; u.mvLeft = mvBudget(D, s, u, mode); if (u.lineCap != null) u.mvLeft = Math.min(u.mvLeft, u.lineCap); } };
   if (o.kind === 'move' || o.kind === 'free') {
     setMode(o.mode === 'forced' ? 'forced' : (o.mode || 'normal'));
-    if (s.phase !== 'skirmish' && o.mode === 'forced') { u.mvLeft = mv * 2; u.forced = true; }
+    if (s.phase !== 'skirmish' && o.mode === 'forced') { u.mvLeft = (u.lineCap != null ? Math.min(mv, u.lineCap) : mv) * 2; u.forced = true; } // en un Avance en línea nadie recorre más UD que la unidad más lenta (también en marcha forzada: el doble de la más lenta)
     { const TRm = TRmod; const pa = { x: u.x, y: u.y, a: u.a }; if (['ford', 'barricada', 'zanja'].some(k => TRm.touches(s, pa, k) || TRm.touches(s, o.pose, k))) u.crossed = true; }
     { const n = TRmod.abrojosSections(s, from, o.pose, u); if (n && !C(D, u).art && u.abrojosT !== s.turn) { u.abrojosT = s.turn; let w = 0; const rolls = []; for (let i = 0; i < n; i++) { const r = d6(s); rolls.push(r); if (r === 6) w++; } log(s, `${C(D, u).name} cruza abrojos (${n} secciones): ${rolls.join(',')} → ${w} heridas`, { kind: 'abrojos', u: u.id, n, rolls, w, from: { x: from.x, y: from.y, a: from.a }, to: { x: o.pose.x, y: o.pose.y, a: o.pose.a }, turn: s.turn }); u.pendingAbrojos = w; } }
     { const g = u.lineId && s.lines && s.lines[u.lineId]; if (g && g.dir == null) { const dx = o.pose.x - u.x, dy = o.pose.y - u.y; if (Math.hypot(dx, dy) >= 0.3) { g.dir = Math.atan2(dy, dx); log(s, 'La línea avanza en una dirección común', {}); } } }
