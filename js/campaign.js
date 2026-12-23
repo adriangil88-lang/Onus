@@ -86,10 +86,11 @@ export function settle(D, def, st, s, bat, winnerSide, extra = {}) {
     for (const uid of [...P.fled, ...P.low]) { const cu = st.army[side].find(x => x.uid === uid); if (cu) { cu.hurt = true; rec[side].push({ ...cu, state: 'hurt' }); } }
   }
   // ascenso del vencedor: 2 unidades (normal → veterana → élite) entre las que han combatido y siguen en pie
+  // «El vencedor de cada batalla puede ascender 2 unidades normales a veteranas, o de veteranas a élites, a su elección»: elige el jugador (extra.promoPick); la IA, la de mayor coste
   const eligible = piles[winnerSide].ok.map(o => st.army[winnerSide].find(x => x.uid === o.uid)).filter(Boolean);
   const promo = [];
-  eligible.sort((a, b) => (D.units[b.card].cost - D.units[a.card].cost));
-  for (const cu of eligible) { if (promo.length >= 2) break; if ((cu.vet || 0) < 2) { cu.vet = (cu.vet || 0) + 1; promo.push(cu.uid); } }
+  if (extra.promoPick) { for (const uid of extra.promoPick) { if (promo.length >= 2) break; const cu = eligible.find(x => x.uid === uid); if (cu && (cu.vet || 0) < 2 && !promo.includes(uid)) { cu.vet = (cu.vet || 0) + 1; promo.push(uid); } } }
+  else { eligible.sort((a, b) => (D.units[b.card].cost - D.units[a.card].cost)); for (const cu of eligible) { if (promo.length >= 2) break; if ((cu.vet || 0) < 2) { cu.vet = (cu.vet || 0) + 1; promo.push(cu.uid); } } }
   const repl = bat.repl.map((r, side) => (side === winnerSide ? r[1] : r[0]) || 0).map(v => Math.round(v * (st.mult || 1)));
   if (bat.replDyn != null && winnerSide === bat.replDyn) { const f = 1 - winnerSide; const val = piles[f].dead.length || piles[f].fled.length ? [...piles[f].dead, ...piles[f].fled.map(u => ({ half: u }))] : []; let pts = 0; for (const u of s.units) if (bat.side[u.owner] === f && !u.gen && u.st === 'dead') pts += D.units[u.card].cost * (u.fled ? 0.5 : 1); repl[winnerSide] = Math.round(pts / 10) * 10; }
   st.last = { node: st.node, winner: winnerSide, loss, vp, repl, rec, promo, deadGen, why: extra.why || '' };
@@ -97,6 +98,8 @@ export function settle(D, def, st, s, bat, winnerSide, extra = {}) {
   st.hist.push({ node: st.node, battle: bat.id, winner: winnerSide, loss, vp, col: bat.col });
   return st.last;
 }
+// Unidades del vencedor entre las que se puede elegir el ascenso (en pie, sin ser ya élite)
+export function promoOptions(D, st, s, bat, winnerSide) { const piles = readBattle(D, s, bat); return piles[winnerSide].ok.map(o => st.army[winnerSide].find(x => x.uid === o.uid)).filter(cu => cu && (cu.vet || 0) < 2); }
 export const hurtCost = (D, u) => R10(D.units[u.card].cost / 2);
 export const fullCost = (D, u) => D.units[u.card].cost;
 
@@ -144,7 +147,7 @@ export function advance(D, def, st) {
     st.node = nn.node; st.col = nn.col; return null;
   }
   if (def.winLast) return finish(def, st, { kind: 'decisive', winner: w, why: 'Quien gana la última batalla gana la campaña.' });
-  return finish(def, st, finalByPoints(st));
+  return finish(def, st, finalByPoints(st, D));
 }
 export const armyAvail = (D, st, side) => st.army[side].filter(u => !u.hurt).reduce((a, u) => a + D.units[u.card].cost, 0);
 function nextNode(def, st, winner, b) {
@@ -158,10 +161,10 @@ function nextNode(def, st, winner, b) {
   }
   const nx = b.next ? b.next[winner] : st.node + 1; if (nx == null || nx < 0 || !def.battles[nx]) return null; return { node: nx, col: b.setCol ? (winner === 1 ? 2 : 0) : 1 };
 }
-export function finalByPoints(st) {
+export function finalByPoints(st, D) {
   const d = st.vp[0] - st.vp[1];
   let w = d > 0 ? 0 : d < 0 ? 1 : st.wins[0] > st.wins[1] ? 0 : st.wins[1] > st.wins[0] ? 1 : null;
-  if (w == null) { w = 0; return { kind: 'marginal', winner: w, why: 'Empate a puntos y batallas: gana el mayor ejército.', tie: true }; }
+  if (w == null) { const av = D ? [0, 1].map(i => armyAvail(D, st, i)) : [0, 0]; w = av[1] > av[0] ? 1 : 0; return { kind: 'marginal', winner: w, why: 'Empate a puntos y batallas: gana el mayor ejército.', tie: true }; }
   return { kind: Math.abs(d) > 20 ? 'tactical' : 'marginal', winner: w, why: `Puntos de victoria ${st.vp[0]}–${st.vp[1]}` };
 }
 export function finish(def, st, r) { st.over = r; return r; }

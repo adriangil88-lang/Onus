@@ -458,7 +458,9 @@ function campStart(def, st, bat, myIds, histKey) {
 async function campAfterBattle(s) {
   const st = c2State(); if (!st) return false; const cs = await loadCamps(); const def = cs.find(c => c.id === st.id); if (!def) return false; CAMP_DEF = def; const bat = A.camp2Bat || CP.battleAt(def, st, A.D); A.camp2 = false; A.camp2Bat = null;
   const w = s.over.winner; const winSide = bat.side[w]; const me = st.human;
-  const r = CP.settle(A.D, def, st, s, bat, winSide, { why: s.over.why });
+  // ascenso a elección del jugador vencedor (libro de campañas): popup con las unidades que pueden ascender
+  let promoPick; { const opts = winSide === me ? CP.promoOptions(A.D, st, s, bat, winSide) : []; if (opts.length > 2) promoPick = await new Promise(res => { const sel = new Set(); const dr = () => { modal(`<h3>🎖 Ascensos</h3><p style="font-size:13px">Como vencedor puedes ascender <b>2 unidades</b> (normal → veterana, veterana → élite). Elige cuáles (${sel.size}/2).</p><div style="max-height:44vh;overflow:auto">${opts.map(cu => `<div class="row" style="justify-content:space-between;padding:3px 0"><span style="font-size:13px">${esc(A.D.units[cu.card].name)} <small style="color:var(--mut)">${['normal → veterana', 'veterana → élite'][cu.vet || 0]}${cu.hero ? ' ★' : ''}</small></span><button class="btn ${sel.has(cu.uid) ? 'gold' : ''}" data-p="${cu.uid}">${sel.has(cu.uid) ? '✓ Elegida' : 'Elegir'}</button></div>`).join('')}</div><div class="btns"><button class="btn gold" id="pr-ok" ${sel.size === 2 ? '' : 'disabled'}>Ascender</button></div>`); $$('#modal [data-p]').forEach(b => b.onclick = () => { const id = Number(b.dataset.p); if (sel.has(id)) sel.delete(id); else if (sel.size < 2) sel.add(id); dr(); }); $('#pr-ok').onclick = () => { closeModal(); res([...sel]); }; }; dr(); }); }
+  const r = CP.settle(A.D, def, st, s, bat, winSide, { why: s.over.why, promoPick });
   const rec = r.rec[me]; const D = A.D;
   // la IA repone de forma voraz
   CP.aiReplacements(D, st, 1 - me);

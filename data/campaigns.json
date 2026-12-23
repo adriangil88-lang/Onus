@@ -554,6 +554,10 @@
      "maxCav": 4,
      "ban": [
       "mercenarios-infanteria-gala"
+     ],
+     "mercOnly": [
+      "numida",
+      "infantes-iberos"
      ]
     },
     "rb": {
@@ -1031,7 +1035,7 @@
      "onlyKinds": [
       "inf",
       "shoot",
-      "mount"
+      "mont"
      ]
     },
     "rb": {
