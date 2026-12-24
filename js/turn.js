@@ -612,8 +612,8 @@ export function doOption(D, s, uid, optId, extra = {}) {
     l.fresh = true; l.init = u.id;
     log(s, `${C(D, u).name} carga contra ${C(D, t).name} (${o.side}${o.wrap ? ', envolviendo' : ''}, ${o.dice} secciones)`, { kind: 'charge', u: u.id, t: t.id });
     // cargar sobre marcadores de sección de una unidad ampliada por su lateral: se eliminan y cada uno causa 1 herida automática
-    if ((o.side === 'left' || o.side === 'right') && t.ext && t.ext[o.side] > 0) {
-      const n = t.ext[o.side]; t.ext[o.side] = 0; let left = n;
+    if ((o.side === 'left' || o.side === 'right') && t.ext && t.ext[o.side === 'left' ? 'l' : 'r'] > 0) { // las claves de ampliada son l/r (p.20: cargar por el lado sobre secciones ampliadas)
+      const ek = o.side === 'left' ? 'l' : 'r'; const n = t.ext[ek]; t.ext[ek] = 0; let left = n;
       for (const lk of M.unitLinks(s, t.id)) { if (lk === l || left <= 0) continue; const own = lk.a === t.id ? 'na' : 'nb'; const k = Math.min(left, lk[own]); lk[own] -= k; left -= k; }
       log(s, `${C(D, u).name} elimina ${n} marcador${n > 1 ? 'es' : ''} de sección de ${C(D, t).name}: ${n} herida${n > 1 ? 's' : ''} automática${n > 1 ? 's' : ''}`, {});
       K.wound(D, s, t, n, 'carga sobre sección');
