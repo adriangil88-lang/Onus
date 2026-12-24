@@ -652,10 +652,20 @@ function ownLinkGeom(D, s, u, l) {
   return best && best.d < 0.6 ? best : null;
 }
 function frontalOnly(s, u, links) { return links.every(l => (l.a === u.id ? l.na : l.nb) > 0); }
+// Recolocación (libro p.22-23): mejor pose de contacto con el enemigo tras girar 90º (izquierda/derecha) o 180º; null si no hay espacio libre
+function relocBest(s, u, e, turn) {
+  if (turn === '180') { // libro p.23: «poner la carta en la misma posición en la que estaba, simplemente cambiando su orientación»
+    const pose = { x: u.x, y: u.y, a: G.norm(u.a + Math.PI) }; if (!M.inBoard(s, u, pose) || !M.poseFree(s, u, pose, [e.id])) return null; return { cp: { pose, contact: 0 }, flip: true };
+  }
+  const th = turn === 'L90' ? -90 * DEG : turn === 'R90' ? 90 * DEG : Math.PI; const target = G.norm(u.a + th); let best = null;
+  for (const side of M.SIDE_NAMES) { const m = M.slotsOf(e, side), S = sectionsFront(u); for (let off = -(S - 1); off <= m - 1; off++) { const cp = M.contactPose(u, e, side, off); if (Math.abs(G.norm(cp.pose.a - target)) > 12 * DEG) continue; if (!M.inBoard(s, u, cp.pose) || !M.poseFree(s, u, cp.pose, [e.id])) continue; const d = G.dist(cp.pose, u); if (!best || cp.contact > best.cp.contact || (cp.contact === best.cp.contact && d < best.d)) best = { cp, side, off, d }; } }
+  return best;
+}
 export function engagedOptions(D, s, u) {
   const out = []; const links = M.unitLinks(s, u.id); const blocked = M.isBlocked(s, u);
   const bravOK = canForm(D, s, u, 'bravura'); if (bravOK) out.push({ id: u.brav ? 'brav:off' : 'brav:on', kind: 'brav', on: !u.brav });
-  if (u.form === 'punta' || u.form === 'romb') { }
+  // recolocar 90º / 180º: «debe disponer de espacio libre»; una unidad atacada por el flanco o la retaguardia es precisamente la que se recoloca (libro p.22-23)
+  if (links.length === 1) { const e1 = U(s, M.other(links[0], u.id)); for (const k of ['L90', 'R90', '180']) if (relocBest(s, u, e1, k)) out.push({ id: 'reloc:' + k, kind: 'reloc', turn: k }); }
   if (blocked) return out;
   // envolver: al menos una sección frontal en contacto y alguna libre
   const used = links.reduce((a, l) => a + (l.a === u.id ? l.na : l.nb), 0); const S = sectionsFront(u);
@@ -670,17 +680,17 @@ export function engagedOptions(D, s, u) {
   out.push({ id: 'retire', kind: 'retire', label: 'Retirarse' });
   // replegarse (frontal)
   const frontal = links.every(l => { const t = M.touchedOn(l, M.other(l, u.id)); return (l.a === u.id ? l.tb : l.ta); });
-  const mvh = movePoints(D, s, u) / 2; const fbk = G.fwd(u.a), fnp = { x: u.x - fbk.x * mvh, y: u.y - fbk.y * mvh, a: u.a }; const fbOK = frontalOnly(s, u, links) && M.inBoard(s, u, fnp) && M.poseFree(s, u, fnp, [...links.map(l => M.other(l, u.id)), ...(u.garr ? s.units.filter(x => x.id !== u.id && sameTeam(s, x.owner, u.owner)).map(x => x.id) : [])]); if (!blocked && fbOK) out.push({ id: 'fallback', kind: 'fallback', cost: mvh, label: 'Replegarse' });
-  // recolocar 90º / 180º
-  if (links.length === 1) { for (const k of ['L90', 'R90', '180']) out.push({ id: 'reloc:' + k, kind: 'reloc', turn: k }); }
+  const mvh = movePoints(D, s, u) / 2; const fbk = G.fwd(u.a); const fbIgn = [...links.map(l => M.other(l, u.id)), ...(u.garr ? s.units.filter(x => x.id !== u.id && sameTeam(s, x.owner, u.owner)).map(x => x.id) : [])];
+  // libro p.24: «moverá hasta la mitad de su capacidad de movimiento» hacia atrás, sin giros: cualquier distancia (a pasos de 0,5 UD) hasta ese máximo
+  if (!blocked && frontalOnly(s, u, links)) for (let d = mvh; d >= 0.5 - 1e-9; d -= 0.5) { const fnp = { x: u.x - fbk.x * d, y: u.y - fbk.y * d, a: u.a }; if (M.inBoard(s, u, fnp) && M.poseFree(s, u, fnp, fbIgn)) out.push({ id: d === mvh ? 'fallback' : 'fallback:' + d, kind: 'fallback', cost: d, label: 'Replegarse' }); }
   return out;
 }
 
 // ataque gratuito de 1 dado por sección retirada (sin eventos; el daño no cuenta para el chequeo de moral del siguiente combate)
 function freeAttack(D, s, e, u, n, why) {
   if (n <= 0) return 0; const att = coreRef.attackStats(D, s, e, { contact: true, vs: u }); const defv = coreRef.defStats(D, s, u, { vs: e });
-  const hit = (r, b, tt) => r === 6 || (r !== 1 && r + b > tt); let h = 0, w = 0; for (let i = 0; i < n; i++) if (hit(d6(s), att[0], defv[0])) h++; for (let i = 0; i < h; i++) if (hit(d6(s), att[1], defv[1])) w++;
-  log(s, `Ataque gratuito de ${C(D, e).name} (${n} dado${n > 1 ? 's' : ''}, ${why}): ${w} heridas`, {}); if (w) K.wound(D, s, u, w, why); return w;
+  const hit = (r, b, tt) => r === 6 || (r !== 1 && r + b > tt); let h = 0, w = 0; const rolls = [], wr = []; for (let i = 0; i < n; i++) { const r = d6(s); rolls.push(r); if (hit(r, att[0], defv[0])) h++; } for (let i = 0; i < h; i++) { const r = d6(s); wr.push(r); if (hit(r, att[1], defv[1])) w++; }
+  log(s, `Ataque gratuito de ${C(D, e).name} (${n} dado${n > 1 ? 's' : ''}, ${why}): ${w} heridas`, { kind: 'free', e: e.id, u: u.id, dice: n, rolls, wr, hits: h, wounds: w, att, def: defv, why }); if (w) K.wound(D, s, u, w, why); return w;
 }
 
 // Carga por lateral/retaguardia sobre marcadores de Sección con los que t envuelve a otra unidad: se eliminan y cada uno causa 1 herida automática
@@ -740,10 +750,10 @@ function engagedDo(D, s, u, o, extra) {
     const links = M.unitLinks(s, u.id).slice(); log(s, `${C(D, u).name} se retira del combate`, { kind: 'retire', u: u.id });
     let dead = false;
     for (const l of links) { const e = U(s, M.other(l, u.id)); const n = l.a === e.id ? l.na : l.nb; if (!n) continue; const att = coreRef.attackStats(D, s, e, { contact: true, vs: u }); const defv = coreRef.defStats(D, s, u, { vs: e, sidePen: coreRef.sidePenalty(M.touchedOn(l, u.id)) });
-      const hit = (r, b, t) => r === 6 || (r !== 1 && r + b > t); let w = 0; let h = 0; for (let i = 0; i < n; i++) { if (hit(d6(s), att[0], defv[0])) h++; } for (let i = 0; i < h; i++) if (hit(d6(s), att[1], defv[1])) w++;
-      log(s, `Ataque de oportunidad de ${C(D, e).name}: ${w} heridas`, {}); u.wounds += w; if (u.wounds >= C(D, u).life) { K.kill(D, s, u, 'retirada'); dead = true; break; }
+      const hit = (r, b, t) => r === 6 || (r !== 1 && r + b > t); let w = 0; let h = 0; const rolls = [], wr = []; for (let i = 0; i < n; i++) { const r = d6(s); rolls.push(r); if (hit(r, att[0], defv[0])) h++; } for (let i = 0; i < h; i++) { const r = d6(s); wr.push(r); if (hit(r, att[1], defv[1])) w++; }
+      log(s, `Ataque de oportunidad de ${C(D, e).name}: ${w} heridas`, { kind: 'opp', e: e.id, u: u.id, dice: n, rolls, wr, hits: h, wounds: w, att, def: defv }); u.wounds += w; if (u.wounds >= C(D, u).life) { K.kill(D, s, u, 'retirada'); dead = true; break; }
       if (w) { const r = K.applyMoral(D, s, u, {}, {}); if (u.st === 'flee') { dead = true; break; } } }
-    if (!dead && u.st !== 'dead') { for (const l of M.unitLinks(s, u.id)) M.dropLink(s, l); u.act = true; if (!u.mode) { u.mode = 'reduced'; u.mvLeft = hasAb(D, s, u, 'hostigadores') ? movePoints(D, s, u) : movePoints(D, s, u) / 2; } u.noCharge = true; }
+    if (!dead && u.st !== 'dead') { for (const l of M.unitLinks(s, u.id)) M.dropLink(s, l); u.act = true; u.noCharge = true; } // libro p.25: desenganchada, «puede moverse, girar, etc.»; solo el movimiento hacia atrás (todas direcciones) es reducido, salvo Hostigadores; sin cargar tras retirarse
     return s;
   }
   if (o.kind === 'fallback') {
@@ -754,11 +764,18 @@ function engagedDo(D, s, u, o, extra) {
     fallbackNext(D, s, u.id, links.map(l => M.other(l, u.id)), v, d); return s;
   }
   if (o.kind === 'reloc') {
-    const l = M.unitLinks(s, u.id)[0]; const e = U(s, M.other(l, u.id)); const th = o.turn === 'L90' ? -90 * DEG : o.turn === 'R90' ? 90 * DEG : Math.PI;
-    const target = G.norm(u.a + th); let best = null;
-    for (const side of M.SIDE_NAMES) { const m = M.slotsOf(e, side), S = sectionsFront(u); for (let off = -(S - 1); off <= m - 1; off++) { const cp = M.contactPose(u, e, side, off); if (Math.abs(G.norm(cp.pose.a - target)) > 12 * DEG) continue; if (!M.inBoard(s, u, cp.pose) || !M.poseFree(s, u, cp.pose, [e.id])) continue; const d = G.dist(cp.pose, u); if (!best || cp.contact > best.cp.contact || (cp.contact === best.cp.contact && d < best.d)) best = { cp, side, off, d }; } }
+    const l = M.unitLinks(s, u.id)[0]; const e = U(s, M.other(l, u.id)); const best = relocBest(s, u, e, o.turn);
     if (!best) throw new Error('no hay espacio para recolocar');
-    if (o.turn === '180') { const own = l.a === u.id ? l.na : l.nb; const mk = Math.max(0, own - 4); if (mk) { freeAttack(D, s, e, u, mk, 'recolocación 180°'); if (u.st === 'dead') return s; } }
+    if (best.flip) { // 180º: se invierten los lados de la unidad; sus secciones frontales tocan al enemigo solo si este la atacaba por la retaguardia
+      const own = l.a === u.id ? l.na : l.nb; const ta0 = l.a === u.id ? l.ta : l.tb; const ta1 = { front: ta0.back, back: ta0.front, left: ta0.right, right: ta0.left };
+      const mk = Math.max(0, own - 4); if (mk) { freeAttack(D, s, e, u, mk, 'recolocación 180°'); if (u.st === 'dead') return s; }
+      const prev = G.poseOf(u); u.a = best.cp.pose.a; M.dropLink(s, l);
+      const rel = { x: u.x - e.x, y: u.y - e.y }; const fx = G.fwd(e.a), rx = G.right(e.a); const pf = rel.x * fx.x + rel.y * fx.y, ps = rel.x * rx.x + rel.y * rx.y;
+      const eside = Math.abs(pf) >= Math.abs(ps) ? (pf >= 0 ? 'front' : 'back') : (ps >= 0 ? 'right' : 'left');
+      const tb1 = { front: 0, back: 0, left: 0, right: 0 }; if (ta1.front > 0) tb1[eside] = Math.min(ta1.front, sectionsFront(u));
+      const nl = M.addLink(s, u.id, e.id, tb1, ta1, { init: l.init, fresh: false }); nl.fresh = false; log(s, `${C(D, u).name} se recoloca 180°`, { kind: 'reloc', u: u.id }); u.mvLeft = 0; u.mode = u.mode || 'reduced'; u.noCharge = true;
+      s.lastMoves = s.lastMoves || {}; s.lastMoves[u.id] = { from: prev, to: G.poseOf(u), kind: 'reloc' }; return s;
+    }
     const old = s.links.indexOf(l); const prev = G.poseOf(u); u.x = best.cp.pose.x; u.y = best.cp.pose.y; u.a = best.cp.pose.a;
     const was = (l.a === u.id ? l.ta : l.tb); const k = Object.values(was).reduce((a, b) => a + b, 0) || 1;
     M.dropLink(s, l);
