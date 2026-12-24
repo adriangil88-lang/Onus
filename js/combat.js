@@ -171,7 +171,7 @@ export function shootGeometry(D, s, a, d) {
     best = { d: dd, side };
   }
   // LdV: el punto más cercano debe estar en el semiplano frontal; obstrucción
-  const inFront = G.inFrontHalf(a, q);
+  const inFront = G.inFrontHalf(a, q) || G.footprint(d).some(r => G.corners(r).some(c => G.inFrontHalf(a, c))); // libro p.26: la LdV llega «a cualquier parte de la unidad enemiga»: basta con que alguna parte esté en los 180º frontales
   // Altura y LdV: solo ocultan las unidades de altura igual o mayor que el objetivo; basta ver una parte del objetivo sin obstáculo
   const lvA = levelOf(s, a), lvD = levelOf(s, d); const parab = C(D, a).art || /arquer|honder/i.test(C(D, a).name);
   const obs = []; for (const o of s.units) { if (o === a || o === d || o.st === 'dead' || !o.placed || o.stackWith === a.id || o.stackWith === d.id || levelOf(s, o) < lvD) continue; obs.push(o); }
