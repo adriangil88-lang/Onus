@@ -1,5 +1,5 @@
 // Service worker: la app completa (código, datos, reglamento e imágenes) se guarda en caché para jugar sin conexión
-const V = 'onus-180b628a';
+const V = 'onus-0b9c500f';
 const norm = (p) => new URL(p, self.registration.scope).href;
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
