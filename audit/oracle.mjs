@@ -529,7 +529,7 @@ export function makeOracle(root = '.') {
     ['FORT-ASALTO-MELE', 'melé entre una unidad escaladora/torre de asedio y el ocupante de muralla o torre (+2/+0 de la estructura, +1/+1 por altura, daño previo, pérdida del bono si el defensor es atacado por dentro): solo está verificado el disparo contra la muralla y el daño a estructuras'],
     ['FORT-MOV-TORRE', 'entrar y salir de torres/atalayas/torres de asedio (movimiento limitado interior/exterior), movimiento de la torre de asedio 2 UD y artillería fija en torres'],
     ['FORT-REPLIEGUE', 'huida y repliegue desde fortalezas, ataque lateral por la muralla, brecha parcial y ocupación al vencer al defensor'],
-    ['PUENTE-MOV', 'movimiento y combate sobre puentes (solo se verifican sus valores de Dureza/Resistencia y la tabla de daño)'],
+    ['PUENTE-MOV', 'movimiento y combate sobre puentes: lo verifica el oráculo 15 (coste, ancho, daño colateral, destrucción y vuelta a la orilla); aquí solo Dureza/Resistencia y tabla de daño'],
     ['OPT-LINEA', 'regla opcional «Avance en línea» (formación común de línea): no se comprueba'],
     ['EV-COMBINADOS', 'eventos de elección o combinados con otros efectos (Ataque combinado, Apoyo proyectiles, Cambia el viento, Repetir tirada, Suerte, Esperad, Testudo, Ataque en profundidad): solo se comprueban por probes los de efecto directo; el resto cuenta como «omitido» en cada acción'],
     ['ESC-SIN-LIBRO', 'cifras de las campañas distintas de II Púnica/Hispania y de Betis/Guadalquivir: el libro aportado no las trae (ver audit/oracle_scen.mjs, lista SIN_FUENTE)'],

@@ -324,10 +324,13 @@ export function doAssault(D, s, u, pieceId) {
 // Daño a puentes: daño colateral sobre la unidad encima; si cae, la unidad vuelve a la orilla de la que partió
 function bridgeHit(D, s, q, dmg) {
   const on = s.units.filter(x => x.st !== 'dead' && x.placed && TRref.touches(s, x, 'bridge') && TRref.touches(s, x, 'river'));
-  if (dmg) for (const x of on) { const E = C(D, x).def[1] + (x.hero ? 1 : 0) + 3; let w = 0; for (let i = 0; i < dmg; i++) { const r = d6(s); if (r === 6 || (r !== 1 && r + 3 > E)) w++; } if (w) { x.wounds = (x.wounds || 0) + w; log(s, `${C(D, x).name} sufre ${w} heridas por el puente dañado`, {}); if (x.wounds >= C(D, x).life) K.kill(D, s, x, 'puente dañado'); } }
+  if (dmg) for (const x of on) { // daño colateral (terrain p.24): 1 dado por daño contra el 2º valor de defensa; después, chequeo de moral
+    const E = C(D, x).def[1] + (x.hero ? 1 : 0) + 3; let w = 0; const rolls = []; for (let i = 0; i < dmg; i++) { const r = d6(s); rolls.push(r); if (r === 6 || (r !== 1 && r + 3 > E)) w++; }
+    log(s, `Daño colateral a ${C(D, x).name}: ${w} heridas (puente dañado)`, { kind: 'collat', piece: q.id, occ: x.id, dmg, rolls, w, a2: E - 3, bridge: true });
+    if (w) { K.wound(D, s, x, w, 'daño colateral'); if (x.st !== 'dead' && x.st !== 'flee') K.applyMoral(D, s, x, {}, {}); } }
   if (q.dmg >= q.res) {
     q.alive = false; log(s, `¡El puente (${q.mat}) queda destruido!`, { kind: 'struct-down', piece: q.id });
-    for (const x of on) { if (x.st === 'dead') continue; const back = x.moveFrom || { x: x.x, y: x.y < s.H / 2 ? q.y - 1.2 : q.y + q.h + 1.2, a: x.a }; x.x = back.x; x.y = back.y; x.a = back.a ?? x.a; x.mvLeft = 0; log(s, `${C(D, x).name} vuelve a la orilla`, {}); }
+    for (const x of on) { if (x.st === 'dead') continue; s.links = s.links.filter(l => l.a !== x.id && l.b !== x.id); const back = x.moveFrom || { x: x.x, y: x.y < s.H / 2 ? q.y - 1.2 : q.y + q.h + 1.2, a: x.a }; x.x = back.x; x.y = back.y; x.a = back.a ?? x.a; x.mvLeft = 0; log(s, `${C(D, x).name} vuelve a la orilla`, {}); }
   }
 }
 import * as TRref from './terrain.js';
