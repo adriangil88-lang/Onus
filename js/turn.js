@@ -319,7 +319,7 @@ export function evPlaceUnit(D, s, uid, x, y, a, auto) {
 export function beginTurn(D, s) {
   const o = s.active; const p = s.players[o];
   s.phase = 'activation'; runEvents(D, s, o); p.ordersPlayed = 0; p.buen = 0; p.mal = 0; p.coord = false; s.flags.dioses = null; s.lastMoves = {}; s.lastShot = null; s.lastFight = null; s.markers = { shots: [], fights: [] };
-  for (const u of s.units) if (u.owner === o) { u.act = false; u.ordered = false; u.mode = null; u.mvLeft = 0; u.moved = 0; u.lineCap = null; u.lineId = null; u.noShoot = false; u.noCharge = false; u.shot = false; u.fought = false; u.crossed = false; u.paso = false; u.special = false; u.retreatOnly = false; u.pursuit = 0; u.charged = false; u.freeTurn = false; u.extraStart = 0; }
+  for (const u of s.units) if (u.owner === o) { u.act = false; u.ordered = false; u.mode = null; u.mvLeft = 0; u.moved = 0; u.turnSign = 0; u.lineCap = null; u.lineId = null; u.noShoot = false; u.noCharge = false; u.shot = false; u.fought = false; u.crossed = false; u.paso = false; u.special = false; u.retreatOnly = false; u.pursuit = 0; u.charged = false; u.freeTurn = false; u.extraStart = 0; }
   // marcador de marcha forzada se retira al volver a activar; aquí el reloj: forced se limpia cuando se activa (ver activate)
   for (const u of s.units) { u.moveFrom = null; }
   if (s.fort) F.advanceClimbs(D, s, o);
@@ -501,8 +501,15 @@ function lineAligned(s, u, pose) {
   const dx = pose.x - u.x, dy = pose.y - u.y; if (Math.hypot(dx, dy) < 0.05) return true; if (g.dir == null) return true;
   return G.angleDiff(Math.atan2(dy, dx), g.dir) <= (20 * Math.PI) / 180 + 1e-6;
 }
+// libro p.14: «si se gira varias veces se hará siempre hacia el mismo lado, girando sobre la misma esquina y en el mismo sentido (no se permite el zigzagueo)»
+export function turnSignOf(u, pose) {
+  const da = G.norm(pose.a - u.a); if (Math.abs(da) < 1e-3) return 0;
+  if (Math.abs(da) > Math.PI - 0.02) { const r = G.right(u.a); const lat = (pose.x - u.x) * r.x + (pose.y - u.y) * r.y; return Math.abs(lat) > 0.05 ? (lat > 0 ? 1 : -1) : 0; }
+  return da > 0 ? 1 : -1;
+}
 export function unitOptions(D, s, uid) {
-  const out = unitOptions0(D, s, uid); const u = U(s, uid);
+  const out0 = unitOptions0(D, s, uid); const u = U(s, uid);
+  const out = u && u.turnSign ? out0.filter(o => !(o.kind === 'move' && o.pose && turnSignOf(u, o.pose) === -u.turnSign)) : out0;
   if (!u || !u.lineId || !s.lines || !s.lines[u.lineId]) return out;
   return out.filter(o => !((o.kind === 'move' || o.kind === 'charge') && o.pose) || lineAligned(s, u, o.pose)).filter(o => !(o.kind === 'move' && u.lineCap != null && o.cost > u.lineCap * (o.mode === 'forced' ? 2 : 1) + 1e-6));
 }
@@ -580,6 +587,7 @@ export function doOption(D, s, uid, optId, extra = {}) {
       if (!inFortMove) for (const q of crossed) { if ((u.st === 'broken' || u.st === 'flee') && q.st === 'ok') { q.st = 'broken'; log(s, `${C(D, q).name} se rompe al ser atravesada por ${C(D, u).name} (rota)`, {}); } else if ((q.st === 'broken' || q.st === 'flee') && u.st === 'ok') { u.st = 'broken'; log(s, `${C(D, u).name} se rompe al atravesar a ${C(D, q).name} (rota)`, {}); } }
     }
     stackMoved(D, s, u, o.pose);
+    if (o.kind === 'move') { const ts = turnSignOf(u, o.pose); if (ts) u.turnSign = ts; }
     u.x = o.pose.x; u.y = o.pose.y; u.a = o.pose.a; u.mvLeft = Math.max(0, +(u.mvLeft - o.cost).toFixed(3)); markMove(); overlapFix(D, s, u);
     if (u.pendingAbrojos) { const w = u.pendingAbrojos; u.pendingAbrojos = 0; K.wound(D, s, u, w, 'abrojos'); if (u.st !== 'dead') K.applyMoral(D, s, u, {}); }
     if (TRmod.touches(s, o.pose, 'ford') && u.form) { log(s, `${C(D, u).name} pierde su formación en el vado`, {}); u.form = null; }
