@@ -257,3 +257,8 @@ Resultado: 0 violaciones, motor sin cambios; mutación 22/22 (un mutante equival
 ## Oráculo 28 — accidentes del terreno (audit/oracle28.mjs, run_oracle28.mjs, mutate28.py)
 Terrenos y fortalezas pág. 5-8, con geometría exacta (SAT): lagos/montañas infranqueables (W1), coste doble del tramo dentro del bosque y de subir a la colina, sin penalización en lo alto ni al bajar, Montaraces/Montañeses exentos (W2/W3), cobertura +1/+1 con el centro en el bosque (W4), altura +1/+1 A (W5), LdV por bosque (>1 UD) y montaña (W6).
 Fallo real corregido: `touches()` (js/terrain.js) decidía el contacto con 9 puntos de muestreo; un vértice de lago/montaña podía entrar en una carta girada sin tocar ningún punto y la unidad acababa hasta 0,3 UD dentro. Ahora combina el muestreo con la intersección exacta. Mutación 16/16; regresión completa, sondas 108/0, oráculos 6-27, 17 rápido, audit y camp sin fallos. Límites en FUERA28.
+
+## Oráculo 29 — defensas de campo (zanjas, barricadas, abrojos)
+audit/oracle29.mjs (+ run_oracle29.mjs, mutate29.py 12/13, 1 equivalente documentado). IDs: D1-ATRAVESAR, D2-DEFENSA, D3-ABROJOS-MOV, D4-ABROJOS-DAÑO, D5-ARTILLERIA, D6-RETIRAR-ABROJOS.
+Fallos reales corregidos: (1) `moveFactor`/`u.crossed` solo miraban la pose inicial y final: una zanja/barricada fina saltada entre ambas no costaba el doble ni quitaba Embestir; ahora `crossesDefense` barre el recorrido (js/terrain.js, js/turn.js). (2) `sweepOK` no impedía a la artillería pasar por zanjas/barricadas/abrojos a mitad de recorrido (js/moves.js).
+Límites (FUERA29, dentro del oráculo): eventos en cruce, combate tras la carga, villas/fortalezas, bordes de franjas de abrojos, giros con pivote, guardia una vez por turno (mutante equivalente).

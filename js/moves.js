@@ -45,6 +45,7 @@ export function sweepOK(D, s, u, from, to, ignore = []) {
       const t = i / n;
       const p = { ...u, x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: G.norm(from.a + da * t) };
       if (FT.blocksPose(s, p, 0.02, u) || TR.riverBlocked(s, p, u.ign) || TR.touches(s, p, 'lake')) return false;
+      if (u.isArt && s.terrain && (TR.touches(s, p, 'barricada') || TR.touches(s, p, 'zanja') || TR.touches(s, p, 'abrojos'))) return false; // la artillería no puede pasar por zanjas, barricadas ni abrojos
       for (const o of others(s, u)) {
         if (ignore.includes(o.id) || (u.stack === 'main' && u.stackWith === o.id)) continue;
         const block = isFoe(s, o.owner, u.owner) || o.form && o.form !== 'bravura' || inLink(s, o) || u.form && u.form !== 'bravura' || (o.st === 'flee' && C(D, o).ele);

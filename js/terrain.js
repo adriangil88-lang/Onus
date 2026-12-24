@@ -60,9 +60,18 @@ export function riverBlocked(s, pose, ign) {
 export const inForest = (s, u) => terrainAt(s, u) === 'forest';
 export const onHill = (s, u) => terrainAt(s, u) === 'hill';
 // Movimiento limitado (la mitad del movimiento = coste x2): atravesar zanjas, barricadas o puentes, o subir una colina (terrain p.5, p.9, p.21)
+// ¿el barrido recto from->to (con giro interpolado) toca alguna defensa de los tipos dados en algún punto?
+export function crossesDefense(s, from, to, kinds) {
+  if (!s.terrain || !s.terrain.some(q => kinds.includes(q.t))) return false;
+  const L = Math.hypot(to.x - from.x, to.y - from.y); const da = Math.abs(((to.a - from.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI); const n = Math.max(2, Math.ceil(L / 0.1 + da / 0.15));
+  let da0 = ((to.a - from.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  for (let i = 1; i < n; i++) { const t = i / n; const p = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: from.a + da0 * t }; if (kinds.some(k => touches(s, p, k))) return true; }
+  return false;
+}
 export function moveFactor(s, from, to, ign) {
   if (!s.terrain) return 1; ign = ign || {};
   if (touches(s, from, 'barricada') || touches(s, to, 'barricada') || touches(s, from, 'zanja') || touches(s, to, 'zanja')) return 2;
+  if (crossesDefense(s, from, to, ['barricada', 'zanja'])) return 2; // cruzarlas aunque sea parcialmente en cualquier punto del recorrido (defensas finas saltadas entre pose inicial y final)
   if (touches(s, from, 'bridge') || touches(s, to, 'bridge')) return 2;
   if (!ign.hill && terrainAt(s, to) === 'hill' && terrainAt(s, from) !== 'hill') return 2; // Montañeses: sin penalización en terreno inclinado
   return 1;
