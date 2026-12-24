@@ -262,3 +262,8 @@ Fallo real corregido: `touches()` (js/terrain.js) decidía el contacto con 9 pun
 audit/oracle29.mjs (+ run_oracle29.mjs, mutate29.py 12/13, 1 equivalente documentado). IDs: D1-ATRAVESAR, D2-DEFENSA, D3-ABROJOS-MOV, D4-ABROJOS-DAÑO, D5-ARTILLERIA, D6-RETIRAR-ABROJOS.
 Fallos reales corregidos: (1) `moveFactor`/`u.crossed` solo miraban la pose inicial y final: una zanja/barricada fina saltada entre ambas no costaba el doble ni quitaba Embestir; ahora `crossesDefense` barre el recorrido (js/terrain.js, js/turn.js). (2) `sweepOK` no impedía a la artillería pasar por zanjas/barricadas/abrojos a mitad de recorrido (js/moves.js).
 Límites (FUERA29, dentro del oráculo): eventos en cruce, combate tras la carga, villas/fortalezas, bordes de franjas de abrojos, giros con pivote, guardia una vez por turno (mutante equivalente).
+
+## Oráculo 30 — villas
+audit/oracle30.mjs (+ run_oracle30.mjs, mutate30.py 9/9). IDs: V1-ENTRAR-SALIR, V2-DEFENSA, V3-UNA-UNIDAD, V4-HUECO-PASO, V5-ENEMIGOS-CONTACTO.
+Fallo real corregido: entrar o salir de una villa (centro dentro) se trataba solo como terreno difícil; el libro (terrenos p.11) exige movimiento limitado (coste ×2, sin sumar terreno difícil); atravesar sin ocupar sigue siendo terreno difícil en el tramo dentro (js/terrain.js: `villaCenter`, `moveFactor`, `difficultLen`). Oráculo 1 (MOV-COSTE-TERRENO) actualizado con la misma regla.
+Límites (FUERA30, dentro del oráculo): derrumbe/incendio, sin flancos (indirecto), bordes de ocupación (<0,15 UD), LdV, unidades ocultas, pivote.

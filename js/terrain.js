@@ -68,19 +68,22 @@ export function crossesDefense(s, from, to, kinds) {
   for (let i = 1; i < n; i++) { const t = i / n; const p = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, a: from.a + da0 * t }; if (kinds.some(k => touches(s, p, k))) return true; }
   return false;
 }
+export const villaCenter = (s, p) => !!s.terrain && s.terrain.some(q => q.t === 'villa' && q.alive !== false && inR(q, p));
 export function moveFactor(s, from, to, ign) {
   if (!s.terrain) return 1; ign = ign || {};
   if (touches(s, from, 'barricada') || touches(s, to, 'barricada') || touches(s, from, 'zanja') || touches(s, to, 'zanja')) return 2;
   if (crossesDefense(s, from, to, ['barricada', 'zanja'])) return 2; // cruzarlas aunque sea parcialmente en cualquier punto del recorrido (defensas finas saltadas entre pose inicial y final)
   if (touches(s, from, 'bridge') || touches(s, to, 'bridge')) return 2;
+  if (villaCenter(s, from) || villaCenter(s, to)) return 2; // villa: tanto para entrar como para salir se emplea movimiento limitado (terrenos p.11)
   if (!ign.hill && terrainAt(s, to) === 'hill' && terrainAt(s, from) !== 'hill') return 2; // Montañeses: sin penalización en terreno inclinado
   return 1;
 }
 
 // Terreno difícil (bosques, vados, villas, abrojos): solo cuesta el doble la parte del movimiento en que la unidad está dentro (terrain p.5: «aunque sean parciales»)
 export const DIFFICULT = ['forest', 'ford', 'villa', 'abrojos'];
-export function isDifficultAt(s, pose, ign) { ign = ign || {}; return DIFFICULT.some(k => !(k === 'forest' && ign.forest) && !(k === 'ford' && ign.ford) && touches(s, pose, k)); }
-export function difficultLen(s, a, b, ign) { // longitud (UD) del tramo recto a->b en la que la unidad toca terreno difícil
+export function isDifficultAt(s, pose, ign) { ign = ign || {}; return DIFFICULT.some(k => !(k === 'forest' && ign.forest) && !(k === 'ford' && ign.ford) && !(k === 'villa' && ign.noVilla) && touches(s, pose, k)); }
+export function difficultLen(s, a, b, ign0) { const ign = (villaCenter(s, a) || villaCenter(s, b)) ? { ...(ign0 || {}), noVilla: true } : ign0; // ocupar la villa (entrar/salir) es movimiento limitado, no terreno difícil
+  // longitud (UD) del tramo recto a->b en la que la unidad toca terreno difícil
   if (!s.terrain || !s.terrain.length) return 0; const L = Math.hypot(b.x - a.x, b.y - a.y); if (L < 1e-9) return 0; const n = Math.max(1, Math.ceil(L / 0.02)); let inside = 0; // muestreo fino: con 0.05 el coste por terreno difícil diferia hasta 0.02 UD entre un campo y su reflejo
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, a: a.a }; if (isDifficultAt(s, p, ign)) inside += L / n; }
   return inside;

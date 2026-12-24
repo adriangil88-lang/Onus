@@ -195,14 +195,15 @@ export function makeOracle(root = '.') {
   //      zanja, barricada, puente y subir colina = movimiento limitado (mitad del movimiento). Los giros cuestan 1 UD.
   const touchesO = (pre, p, kinds) => { for (const q of pre.terrain || []) { if (!kinds.includes(q.t) || q.alive === false) continue; const f = [Math.cos(p.a), Math.sin(p.a)], r = [-Math.sin(p.a), Math.cos(p.a)];
       for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) if (inRect(q, { x: p.x + r[0] * i * UW / 2 + f[0] * j * UDp / 2, y: p.y + r[1] * i * UW / 2 + f[1] * j * UDp / 2 })) return q.t; } return null; };
+  const centerVilla = (pre, p) => (pre.terrain || []).some(q => q.t === 'villa' && q.alive !== false && inRect(q, p)); // villa: entrar/salir = movimiento limitado (terrenos p.11)
   const centerHill = (pre, p) => (pre.terrain || []).some(q => q.t === 'hill' && q.alive !== false && inRect(q, p));
   function checkMoveCost(seed, pre, post, logs) {
     for (const L of logs.filter(l => l.kind === 'move' && l.from && l.to && l.cost != null && (l.lab === 'avance' || l.lab === 'lateral'))) {
       const u = U(pre, L.u); if (!u || u.garr || u.climb || u.stack) continue; if (!(pre.terrain || []).length) continue; if (Math.abs(Math.atan2(Math.sin(L.to.a - L.from.a), Math.cos(L.to.a - L.from.a))) > 1e-2) continue;
-      const mont = ab(u, 'montaraces'), anf = ab(u, 'anfibios'), mtn = ab(u, 'montañeses'); const kinds = ['villa', 'abrojos'].concat(mont ? [] : ['forest'], anf ? [] : ['ford']);
+      const mont = ab(u, 'montaraces'), anf = ab(u, 'anfibios'), mtn = ab(u, 'montañeses'); const vOcc = centerVilla(pre, L.from) || centerVilla(pre, L.to); const kinds = (vOcc ? ['abrojos'] : ['villa', 'abrojos']).concat(mont ? [] : ['forest'], anf ? [] : ['ford']);
       const d = Math.hypot(L.to.x - L.from.x, L.to.y - L.from.y); if (d < 0.05) continue; const n = Math.max(1, Math.ceil(d / 0.05)); let inside = 0;
       for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; if (touchesO(pre, { x: L.from.x + (L.to.x - L.from.x) * t, y: L.from.y + (L.to.y - L.from.y) * t, a: L.from.a }, kinds)) inside += d / n; }
-      let cost = d + inside; const lim = !!touchesO(pre, L.from, ['barricada', 'zanja', 'bridge']) || !!touchesO(pre, L.to, ['barricada', 'zanja', 'bridge']) || (!mtn && centerHill(pre, L.to) && !centerHill(pre, L.from)) || !!(pre.fort || []).some(q => q.t === 'gate' && q.alive);
+      let cost = d + inside; const lim = vOcc || !!touchesO(pre, L.from, ['barricada', 'zanja', 'bridge']) || !!touchesO(pre, L.to, ['barricada', 'zanja', 'bridge']) || (!mtn && centerHill(pre, L.to) && !centerHill(pre, L.from)) || !!(pre.fort || []).some(q => q.t === 'gate' && q.alive);
       if (lim && !(pre.fort || []).length) cost *= 2; else if (lim) continue; // con fortaleza hay reglas de puertas/estructuras: no se compara
       cov('MOV-COSTE-TERRENO', 'exacto'); if (Math.abs(cost - L.cost) > 0.06) viol('MOV-COSTE-TERRENO', seed, `${u.id} avanza ${d.toFixed(2)} UD (${inside.toFixed(2)} en terreno difícil${lim ? ', limitado' : ''}): coste oráculo ${cost.toFixed(2)}, motor ${L.cost}`);
       inc('movimientos con terreno: ' + (inside > 0.01 ? 'difícil' : lim ? 'limitado' : 'libre')); }
