@@ -37,8 +37,17 @@ export function splitVillas(s) {
 export function touches(s, pose, type) {
   if (!s.terrain) return false; const f = G.fwd(pose.a), r = G.right(pose.a);
   for (const q of s.terrain) { if ((type === 'lake' ? (q.t !== 'lake' && q.t !== 'mountain') : q.t !== type) || q.alive === false) continue;
-    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { const p = { x: pose.x + r.x * i * G.UNIT_W / 2 + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * i * G.UNIT_W / 2 + f.y * j * G.UNIT_D / 2 }; if ((type === 'lake' ? inRx : inR)(q, p)) return true; } }
+    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) { const p = { x: pose.x + r.x * i * G.UNIT_W / 2 + f.x * j * G.UNIT_D / 2, y: pose.y + r.y * i * G.UNIT_W / 2 + f.y * j * G.UNIT_D / 2 }; if ((type === 'lake' ? inRx : inR)(q, p)) return true; }
+    if (rectsOverlapExact(pose, q, f, r)) return true; } // intersección exacta: el vértice de un lago/bosque puede entrar en una carta girada sin que ninguno de los 9 puntos de muestreo caiga dentro
   return false;
+}
+// intersección exacta (SAT) entre la carta (pose) y el rectángulo del terreno; el roce de bordes no cuenta
+function rectsOverlapExact(pose, q, f, r) {
+  const hw = G.UNIT_W / 2, hd = G.UNIT_D / 2; const ex = Math.abs(f.x) * hd + Math.abs(r.x) * hw, ey = Math.abs(f.y) * hd + Math.abs(r.y) * hw; // semiextensión del AABB de la carta
+  if (pose.x + ex <= q.x + 1e-4 || pose.x - ex >= q.x + q.w - 1e-4 || pose.y + ey <= q.y + 1e-4 || pose.y - ey >= q.y + q.h - 1e-4) return false;
+  const cx = q.x + q.w / 2, cy = q.y + q.h / 2, dx = cx - pose.x, dy = cy - pose.y;
+  for (const ax of [f, r]) { const ra = ax === f ? hd : hw; const rb = Math.abs(ax.x) * q.w / 2 + Math.abs(ax.y) * q.h / 2; if (Math.abs(dx * ax.x + dy * ax.y) >= ra + rb - 1e-4) return false; }
+  return true;
 }
 // río: bloquea salvo en vados/puentes (todos los puntos de la huella dentro del río deben estar en un cruce)
 export function riverBlocked(s, pose, ign) {
