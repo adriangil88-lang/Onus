@@ -531,7 +531,7 @@ export function makeOracle(root = '.') {
     ['FORT-REPLIEGUE', 'huida y repliegue desde fortalezas, ataque lateral por la muralla, brecha parcial y ocupación al vencer al defensor'],
     ['PUENTE-MOV', 'movimiento y combate sobre puentes: lo verifica el oráculo 15 (coste, ancho, daño colateral, destrucción y vuelta a la orilla); aquí solo Dureza/Resistencia y tabla de daño'],
     ['OPT-LINEA', 'regla opcional «Avance en línea» (formación común de línea): no se comprueba'],
-    ['EV-COMBINADOS', 'eventos de elección o combinados con otros efectos (Ataque combinado, Apoyo proyectiles, Cambia el viento, Repetir tirada, Suerte, Esperad, Testudo, Ataque en profundidad): solo se comprueban por probes los de efecto directo; el resto cuenta como «omitido» en cada acción'],
+    ['EV-COMBINADOS', 'eventos de elección o combinados (Esperad, Testudo, Suerte, Repetir tirada, Ataque en profundidad, Apoyo proyectiles, Cambia el viento, Sin sorpresas): los verifica el oráculo 16; Ataque combinado y su elección, el oráculo 14'],
     ['ESC-SIN-LIBRO', 'cifras de las campañas distintas de II Púnica/Hispania y de Betis/Guadalquivir: el libro aportado no las trae (ver audit/oracle_scen.mjs, lista SIN_FUENTE)'],
   ];
   return { checkAction, checkInitial, V, COV, info, FUERA, geom: { distFrontToUnit, distUU }, model: { lvl, woundsPen, meleeAtt, defMods, expPrio, dieOk, isMountedO, TT, touchesO } };
