@@ -208,7 +208,7 @@ function buildEffects(D, s, f, atkSd, defSd, evs, type, extra = {}) {
     const me = side(e.side), en = opp(e.side);
     switch (e.id) {
       case 'grito-de-batalla': info.forceCheck.push({ sd: en, mod: -1 }); break;
-      case 'ataque-combinado': { const o = s.units.find(x => sameTeam(s, x.owner, me.u.owner) && x !== me.u && x.st !== 'dead' && s.links.some(l => (l.a === x.id && l.b === en.u.id) || (l.b === x.id && l.a === en.u.id)) && !x.fought); if (o) { const [a1, h1] = attackStats(D, s, o, { contact: true }); me.att[0] += a1; me.att[1] += h1; o.fought = true; log(s, `${C(D, o).name} suma su ataque`, {}); } break; }
+      case 'ataque-combinado': { const o = s.units.find(x => sameTeam(s, x.owner, me.u.owner) && x !== me.u && x.st !== 'dead' && s.links.some(l => (l.a === x.id && l.b === en.u.id) || (l.b === x.id && l.a === en.u.id)) && !x.fought); if (o) { const [a1, h1] = attackStats(D, s, o, { contact: true }); me.att[0] += a1; me.att[1] += h1; o.fought = true; info.combo = { me, en, ally: o }; log(s, `${C(D, o).name} suma su ataque`, {}); } break; }
       case 'solicitar-apoyo': A.hitDiceBonus = (A.hitDiceBonus || 0) + 2; B.hitDiceBonus = (B.hitDiceBonus || 0) + 2; break;
       case 'resistid': if (type === 'melee') { me.def[0] += 1; me.def[1] += 1; me.moralMod += 2; } break;
       case 'aguantad': me.autoPass = true; break;
@@ -514,6 +514,8 @@ export function resolveMelee(D, s, f) {
   const rounds = info.twoRounds ? 2 : 1;
   const nA = n + A.extraDice, nB = n + B.extraDice;
   let wA = 0, wB = 0; // heridas infligidas por A / B
+  // Ataque Combinado: «El defensor decide a quién ataca» (la unidad enemiga elige entre la principal y la aliada que sumó su ataque)
+  let comboT = null; if (info.combo) { const cb = info.combo, eu = cb.en.u; if (eu.st !== 'dead' && cb.ally.st !== 'dead' && cb.me.u.st !== 'dead') { const an = ask(s, eu.owner, 'combo', { u: eu.id, opts: [cb.me.u.id, cb.ally.id] }); const Wt = s._W || {}; const toAlly = an != null ? an === cb.ally.id : pick(s, Wt.comboAlly || 1, Wt.comboMain || 1, 0); comboT = toAlly ? cb.ally : cb.me.u; log(s, `${C(D, eu).name} dirige su ataque contra ${C(D, comboT).name} (Ataque Combinado)`, {}); } }
   const hitA = A.hitDiceBonus || 0, hitB = B.hitDiceBonus || 0;
   for (let r = 0; r < rounds; r++) {
     if (aU.st === 'dead' || dU.st === 'dead') break;
@@ -521,29 +523,30 @@ export function resolveMelee(D, s, f) {
     const doAtk = (who) => {
       const sd = who === 'A' ? SA : SB, opp = who === 'A' ? DB : DA, dice = (who === 'A' ? nA : nB), me = who === 'A' ? A : B;
       const live = U(s, who === 'A' ? aU.id : dU.id);
-      const target = who === 'A' ? dU : aU; const tdef = who === 'A' ? DB : DA;
+      let target = who === 'A' ? dU : aU; const tdef = who === 'A' ? DB : DA;
+      const cbAlly = comboT && info.combo.en.u === live && comboT !== info.combo.me.u ? comboT : null; if (cbAlly) target = cbAlly;
       // recalcula ataque con heridas actuales (prioritario)
       const att0 = attackStats(D, s, live, { charging: charging(live), firstFight: fresh, vs: target, contact: true });
       const sdn = { ...sd, att: [Math.max(1, att0[0] + me.att[0]), Math.max(1, att0[1] + me.att[1])] };
-      const defn = defStats(D, s, target, { vs: live, sidePen: who === 'A' ? penB : penA, others: who === 'A' ? alliesOnB : alliesOnA, atk: who === 'B', frontOnly: who === 'A' ? !direct(dU) : !direct(aU) }); /* el atacante en una villa pierde su bonificación (terrain p.12) */ const o = who === 'A' ? B : A;
+      const cbl = cbAlly ? s.links.find(x => (x.a === cbAlly.id && x.b === live.id) || (x.b === cbAlly.id && x.a === live.id)) : null; const defn = defStats(D, s, target, { vs: live, sidePen: cbAlly ? sidePenOf(D, s, cbAlly, cbl ? M.touchedOn(cbl, cbAlly.id) : []) : who === 'A' ? penB : penA, others: who === 'A' ? alliesOnB : alliesOnA, atk: who === 'B', frontOnly: who === 'A' ? !direct(dU) : !direct(aU) }); /* el atacante en una villa pierde su bonificación (terrain p.12) */ const o = who === 'A' ? B : A;
       const det = attackRoll(D, s, sdn, { def: [defn[0] + o.def[0], defn[1] + o.def[1]] }, dice + (me.hitDiceBonus || 0), 'melee');
       let w = det.wounds * me.dmgMul; if (o.halve) w = Math.floor(w / 2);
-      return { w, det };
+      return { w, det, tgt: cbAlly };
     };
-    const apply = (who, w) => { const t = who === 'A' ? dU : aU; wound(D, s, t, w); };
+    const apply = (who, w, r) => { const t = r && r.tgt ? r.tgt : who === 'A' ? dU : aU; if (r && r.tgt) { wound(D, s, t, w); if (w && t.st !== 'dead' && t.st !== 'flee') applyMoral(D, s, t, {}, {}); } else wound(D, s, t, w); };
     if (mode === 'sim') {
       const ra = doAtk('A'), rb = doAtk('B');
       log(s, `Combate: ${C(D, aU).name} (${nA + hitA}d) ${ra.det.hits} imp./${ra.w} her. — ${C(D, dU).name} (${nB + hitB}d) ${rb.det.hits} imp./${rb.w} her.`, { kind: 'melee', atk: aU.id, def: dU.id, wa: ra.w, wb: rb.w, ra: ra.det, rb: rb.det });
-      apply('A', ra.w); apply('B', rb.w); wA += ra.w; wB += rb.w;
+      apply('A', ra.w, ra); apply('B', rb.w, rb); wA += ra.w; wB += rb.w;
     } else {
       const f1 = first, f2 = first === 'A' ? 'B' : 'A';
       const r1 = doAtk(f1);
-      apply(f1, r1.w); if (f1 === 'A') wA += r1.w; else wB += r1.w;
+      apply(f1, r1.w, r1); if (f1 === 'A') wA += r1.w; else wB += r1.w;
       log(s, `Combate prioritario: ${C(D, f1 === 'A' ? aU : dU).name} ataca primero: ${r1.w} heridas`, { kind: 'melee', atk: aU.id, def: dU.id, prio: f1, mode, who: f1, wf: r1.w, rd: r1.det });
       const second = f2 === 'A' ? aU : dU, firstU = f1 === 'A' ? aU : dU;
       if (r1.w && second.st !== 'dead' && second.st !== 'flee') { earlyChk.add(second); applyMoral(D, s, second, { sidePen: f2 === 'A' ? penA : penB, others: f2 === 'A' ? alliesOnA : alliesOnB, mod: (f2 === 'A' ? A : B).moralMod }, { auto: (f2 === 'A' ? A : B).autoPass }); }
       if (mode !== 'unico' && second.st !== 'dead' && second.st !== 'flee') {
-        const r2 = doAtk(f2); apply(f2, r2.w); if (f2 === 'A') wA += r2.w; else wB += r2.w;
+        const r2 = doAtk(f2); apply(f2, r2.w, r2); if (f2 === 'A') wA += r2.w; else wB += r2.w;
         log(s, `${C(D, second).name} replica: ${r2.w} heridas`, { kind: 'melee2', atk: aU.id, def: dU.id, who: f2, wf: r2.w, rd: r2.det });
       }
     }

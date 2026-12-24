@@ -14,7 +14,7 @@ export const FUERA4 = [
   'G3 solo se exige si la acción no consume dados (el orden de unidades decide a quién toca cada tirada)',
   'La caché derivada «ign» (habilidades de terreno) que escribe unitOptions en la unidad se ignora al comparar estados',
   'G3 no se exige en autoDeploy (convenience de despliegue: empareja complementarias con su unidad por orden del array; el libro no fija el emparejamiento)',
-  'Cargas obligatorias de impetuosas: el orden lo decide el motor (por id), el jugador no elige; el libro no lo aclara y no hay ventana de elección todavía (límite abierto)',
+  'Cargas obligatorias de impetuosas: el jugador elige el orden y el objetivo (ventanas, oráculo 14); el orden de la IA sigue siendo por id (FUERA14)',
   'No recalcula reglas: complementa a los oráculos 1-3',
 ];
 export function makeOracle4({ apply, options = null, maxOpts = 6 }) {

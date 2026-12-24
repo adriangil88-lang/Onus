@@ -166,3 +166,10 @@ Fallos reales corregidos:
 - **Huida desde una muralla o torre**: la unidad se alejaba pero seguía figurando como ocupante (`garr`) y con enlaces de combate de estructura; ahora abandona la estructura al empezar a huir.
 - **Torres propias de la fortaleza**: los defensores no podían entrar ni salir de ellas (solo atalayas y torres de asedio). Ahora una unidad propia en contacto, tras movimiento limitado, entra en una torre vacía de su fortaleza y puede salir por el interior del recinto.
 Mutantes: 15/15 detectados. Límites dentro del oráculo (`FUERA13`): descolgarse por el exterior, movimiento lateral por la muralla, solape de varias unidades en un tramo y ocupar murallas sin escalar no están implementados; ataque lateral y brecha parcial sin verificar.
+
+## Oráculo 14 — decisiones del jugador en Impetuosas y Ataque Combinado
+`node audit/run_oracle14.mjs` · mutación: `python3 -I audit/mutate14.py` (13/13 detectados).
+- **I1-ORDEN**: con dos o más unidades impetuosas obligadas a cargar, el jugador humano elige cuál carga primero (ventana `impOrder`); la IA no pregunta; se respeta el orden elegido.
+- **I2-OBLIGA**: cargan estén o no activadas. **I3-MAXSEC**: cargan «con el máximo número de secciones» (**fallo real corregido**: el motor tomaba una variante de contacto cualquiera, p. ej. 3 secciones habiendo 4). **I4-ESTRUCTURA**: nunca contra unidades en estructuras. **I5-OBJETIVO**: con varios enemigos a distancia elige el propietario (ventana `imp`).
+- **C1-COMBO / C2-COMBO-IA**: «Ataque Combinado: el defensor decide a quién ataca» (**mecánica nueva**): ventana `combo` para el defensor humano con la principal y la aliada; las heridas y el chequeo de moral van solo a la elegida; la aliada queda sin combatir; la IA decide por pesos (`comboAlly`/`comboMain`) y se anuncia en el registro.
+- Límites (FUERA14, dentro del oráculo): orden de cargas de la IA por id; combo jugado por el defensor sin verificar aparte; moral de la aliada sin penalizadores de lado; variantes de contacto con igual número de secciones.
