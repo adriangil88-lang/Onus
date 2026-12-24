@@ -839,8 +839,12 @@ export function pursue(D, s, uid, optId) {
 // ================== HUIDA / FIN ==================
 function runFlightPhase(D, s) {
   const o = s.active;
-  for (const u of s.units.filter(x => x.owner === o && x.st === 'flee' && x.placed)) {
-    if (u.fledTurn === s.turn) continue;
+  const fq = s.units.filter(x => x.owner === o && x.st === 'flee' && x.placed && x.fledTurn !== s.turn);
+  while (fq.length) {
+    // libro p.33: «en el orden elegido por el jugador activo»: el humano decide en una ventana; la IA lo muestrea con pesos aprendibles
+    let u = fq[0];
+    if (fq.length > 1) { const an = K.ask(s, o, 'fleeOrder', { opts: fq.map(x => x.id) }); if (an != null) u = fq.find(x => x.id === an) || fq[0]; else { const Wf = s._W || {}; u = fq[K.softIdx(s, fq.map(x => (C(D, x).cost / 100) * (Wf.fleeFirst || 1) - (K.homeAngle(s, o) > 0 ? s.H - x.y : x.y) * 0.1), 0.6)]; } }
+    fq.splice(fq.indexOf(u), 1); if (u.st !== 'flee') continue;
     if (M.inLink(s, u)) { if (!M.isBlocked(s, u)) { for (const l of M.unitLinks(s, u.id)) M.dropLink(s, l); } else { K.recoverFlee(D, s, u, { noFace: true }); continue; } } // trabada y bloqueada: si se recupera no se mueve ni gira y sigue trabada
     const rec = K.recoverFlee(D, s, u); if (rec) continue; K.fleeMove(D, s, u);
   }

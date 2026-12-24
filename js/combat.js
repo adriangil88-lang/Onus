@@ -375,12 +375,13 @@ export function fleeMove(D, s, u) {
     }
     const prog = lastFree - Math.abs(sh) * 0.3; // preferir recto
     if (prog > best.prog) best = { prog, p: { x: lat.x + f.x * lastFree, y: lat.y + f.y * lastFree, a: home }, reach, sh };
-    if (sh === 0 && lastFree >= dist - 1e-9) break;
+    if (sh === 0 && reach >= dist - 1e-9) break; // libro p.33: solo los rivales y las formaciones especiales obligan a desviarse; las unidades amigas se atraviesan o, si no se puede acabar más allá, se para antes del contacto
   }
   // atravesar amigas rompe
-  const path = []; const from = { x: u.x, y: u.y }; const to = best.p; const n = Math.max(2, Math.ceil(G.dist(from, to) / 0.25));
-  const broken = new Set();
-  for (let i = 1; i <= n; i++) { const q = { x: from.x + (to.x - from.x) * i / n, y: from.y + (to.y - from.y) * i / n, a: home }; for (const o of s.units) { if (o === u || o.st === 'dead' || !o.placed || isFoe(s, o.owner, u.owner)) continue; if (G.unitsOverlap({ ...u, ...q }, o, 0.05)) broken.add(o); } }
+  // la trayectoria real: primero el desplazamiento lateral elegido (si lo hay) y después el avance recto hacia la retaguardia
+  const broken = new Set(); const sh = best.sh || 0; const lat0 = { x: u.x + r.x * sh, y: u.y + r.y * sh };
+  const segs = sh ? [[{ x: u.x, y: u.y }, lat0], [lat0, { x: best.p.x, y: best.p.y }]] : [[{ x: u.x, y: u.y }, { x: best.p.x, y: best.p.y }]];
+  for (const [from, to] of segs) { const n = Math.max(2, Math.ceil(G.dist(from, to) / 0.25)); for (let i = 1; i <= n; i++) { const q = { x: from.x + (to.x - from.x) * i / n, y: from.y + (to.y - from.y) * i / n, a: home }; for (const o of s.units) { if (o === u || o.st === 'dead' || !o.placed || isFoe(s, o.owner, u.owner)) continue; if (G.unitsOverlap({ ...u, ...q }, o, 0.05)) broken.add(o); } } }
   // elefantes arrollan
   if (c.ele) for (const o of broken) { }
   const startPose = G.poseOf(u);
