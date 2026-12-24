@@ -210,7 +210,7 @@ export function genUnit(s, o, D) { const L = gensOf(s, o); if (!L.length) return
 export function ensureChief(D, s, o, W) {
   const t = chiefTie(D, s, o); if (t.length < 2) return; const p = s.players[o]; if (p.chiefId && t.some(u => u.id === p.chiefId)) return;
   const an = ask(s, o, 'chief', { cands: t.map(u => u.id) }); let pick = an != null && t.find(u => u.id === an);
-  if (!pick) { const w = W || s._W || {}; const sc = (u) => (C(D, u).life * 2) * (w.gLife || 1) + C(D, u).def[1] * (w.gDef || 1) - (C(D, u).mounted ? 3 : 0) * (w.gMount || 1); pick = t.slice().sort((a, b) => sc(b) - sc(a))[0]; }
+  if (!pick) { const w = W || s._W || {}; const sc = (u) => (C(D, u).life * 2) * (w.gLife || 1) + C(D, u).def[1] * (w.gDef || 1) - (C(D, u).mounted ? 3 : 0) * (w.gMount || 1); pick = t[softIdx(s, t.map(sc), 1.5)]; }
   p.chiefId = pick.id; log(s, `${p.name || 'Jugador'} designa comandante en jefe a ${C(D, pick).name}`, {});
 }
 

@@ -251,7 +251,7 @@ export function spreadFire(D, s, q) {
   if (!near2.length) return; const each = Math.floor(n / near2.length); let rest = n - each * near2.length;
   for (const p of near2) p.fire = (p.fire || 0) + each;
   const own = qown(s, q); const who = own >= 0 ? s.players.findIndex((_, i) => teamOf(s, i) === own) : (s.active === 0 ? 1 : 0);
-  while (rest > 0) { const an = K.ask(s, who, 'fire-extra', { pieces: near2.map(p => p.id), left: rest }); let t = an != null && near2.find(p => String(p.id) === String(an)); if (!t) t = near2.slice().sort((x, y) => (y.res - y.dmg) - (x.res - x.dmg))[0]; t.fire = (t.fire || 0) + 1; rest--; }
+  while (rest > 0) { const an = K.ask(s, who, 'fire-extra', { pieces: near2.map(p => p.id), left: rest }); let t = an != null && near2.find(p => String(p.id) === String(an)); if (!t) { const Wf = s._W || {}; t = near2[K.softIdx(s, near2.map(x => (x.res - x.dmg) * (Wf.fireFocus || 1)), 0.8)]; } t.fire = (t.fire || 0) + 1; rest--; }
   log(s, `El fuego se propaga a ${near2.length} estructura(s) contigua(s)`, { kind: 'fire' });
 }
 // Al final del turno de 'owner': aplica el fuego activo; si terminó el turno del atacante, los focos nuevos pasan a activos

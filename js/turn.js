@@ -856,14 +856,14 @@ function startPhase(D, s, ph) {
     const impQ = s.units.filter(x => x.owner === o && x.st === 'ok' && hasAb(D, s, x, 'impetuosas') && x.placed && !M.inLink(s, x) && !x.forced).sort((p, q) => (p.id < q.id ? -1 : 1)); // base por id: no depende del orden interno del array
     while (impQ.length) {
       let u = impQ[0];
-      if (impQ.length > 1) { const cand = impQ.filter(x => x.st === 'ok' && !M.inLink(s, x) && M.chargeOptions(D, s, x, (x.mode && x.mode !== 'normal' ? 0 : movePoints(D, s, x)) + coreRef.chargeBonus(D, s, x)).some(c => !U(s, c.target)?.garr)); if (cand.length > 1) { const an = K.ask(s, o, 'impOrder', { opts: cand.map(x => x.id) }); if (an != null) u = cand.find(x => x.id === an) || cand[0]; } }
+      if (impQ.length > 1) { const cand = impQ.filter(x => x.st === 'ok' && !M.inLink(s, x) && M.chargeOptions(D, s, x, (x.mode && x.mode !== 'normal' ? 0 : movePoints(D, s, x)) + coreRef.chargeBonus(D, s, x)).some(c => !U(s, c.target)?.garr)); if (cand.length > 1) { const an = K.ask(s, o, 'impOrder', { opts: cand.map(x => x.id) }); if (an != null) u = cand.find(x => x.id === an) || cand[0]; else { const Wo = s._W || {}; u = cand[K.softIdx(s, cand.map(x => (C(D, x).cost / 100) * (Wo.impFirst || 1) + C(D, x).life * 0.1), 0.6)]; } } }
       impQ.splice(impQ.indexOf(u), 1); if (u.st !== 'ok' || M.inLink(s, u)) continue;
       if (!u.act) { u.act = true; }
       if (u.mode && u.mode !== 'normal') continue; if (!u.mode) { u.mode = 'normal'; u.mvLeft = movePoints(D, s, u); }
       let ch = M.chargeOptions(D, s, u, u.mvLeft + coreRef.chargeBonus(D, s, u)).filter(o => !U(s, o.target)?.garr); { const mx = {}; for (const x of ch) mx[x.target] = Math.max(mx[x.target] || 0, x.dice); ch = ch.filter(x => x.dice === mx[x.target]); } /* libro p.38: «con el máximo número de secciones» */ const Wt = s._W || {}; const kd = Math.log((Wt.impDice || 1.5) / (Wt.impNear || 1));
       if (ch.length > 1) { const sc = ch.map(x => kd * x.dice - x.cost); const i = K.softIdx(s, sc, 0.7); const [f] = ch.splice(i, 1); ch.unshift(f); } // IA: muestrea según dados frente a coste de movimiento (pesos aprendibles)
       if (ch.length) { // varios objetivos posibles: elige el propietario (humano: ventana)
-        const tg = [...new Set(ch.map(x => x.target))]; let pick = ch[0];
+        const tg = [...new Set(ch.map(x => x.target))]; const Wi = s._W || {}; let pick = ch[K.softIdx(s, ch.map(x => (C(D, U(s, x.target)).cost / 100) * (Wi.impCost || 1) + x.dice * 0.25), 0.6)];
         if (tg.length > 1) { const an = K.ask(s, o, 'imp', { u: u.id, opts: tg.map(t => { const b = ch.find(x => x.target === t); return { id: b.id, target: t, dice: b.dice, cost: b.cost }; }) }); if (an != null) pick = ch.find(x => x.id === an) || pick; }
         u.mode = null; try { doOption(D, s, u.id, pick.id); } catch (e) { if (e instanceof K.NeedDecision) throw e; /* ignorar */ } }
     }

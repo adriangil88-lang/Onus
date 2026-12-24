@@ -114,13 +114,13 @@ export function attackRoll(D, s, sd, od, n, kind, ex) {
   let hits = rolls.filter(r => ok(r, A, Dd)).length;
   let detail = { hitRolls: rolls, hits, woundRolls: [], wounds: 0 };
   const viaFull = !sd.rrHit && gFree('reroll_full_roll_per_turn');
-  if (sd.rrHit || viaFull) { const an = ask(s, sd.who, 'rr-hit', { n, hits, rolls, A, D: Dd }); const re = an !== undefined ? !!an : pick(s, 1, 1, (n * rrThr(s) - hits) * 1.6); if (re) { rrUsed = true; if (viaFull) gUse('reroll_full_roll_per_turn'); rolls = successRolls(s, n, 0, 0, prof); hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } }
+  if (sd.rrHit || viaFull) { const an = ask(s, sd.who, 'rr-hit', { n, hits, rolls, A, D: Dd }); const re = an !== undefined ? !!an : pick(s, Wt.rrYes || 1, Wt.rrNo || 1, (n * rrThr(s) - hits) * 1.6); if (re) { rrUsed = true; if (viaFull) gUse('reroll_full_roll_per_turn'); rolls = successRolls(s, n, 0, 0, prof); hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } }
   if (!rrUsed && gFree('reroll_one_die_per_turn')) { const bad = rolls.findIndex(r => !ok(r, A, Dd)); if (bad >= 0) { const an = ask(s, sd.who, 'rr-die', { n, hits, rolls, A, D: Dd, die: bad, stage: 'hit' }); const re = an !== undefined ? !!an : pick(s, Wt.rr1Yes || 1.5, Wt.rr1No || 1, 0.8); if (re) { gUse('reroll_one_die_per_turn'); rrUsed = 'die'; rolls = rolls.slice(); rolls[bad] = successRolls(s, 1, 0, 0, prof)[0]; hits = rolls.filter(r => ok(r, A, Dd)).length; detail.hitRolls = rolls; detail.hits = hits; } } }
   let wr = successRolls(s, hits, 0, 0, prof); let w = 0;
   const count = (arr) => { let t = 0; for (const r of arr) if (ok(r, H, E)) { t += 1; if (r === 6 && (kind === 'melee' ? sd.mortal : sd.precision)) t += 1; } return t; };
   w = count(wr);
   const viaFullW = !sd.rrWound && rrUsed !== true && gFree('reroll_full_roll_per_turn');
-  if ((sd.rrWound || viaFullW) && hits && rrUsed !== true) { const an = ask(s, sd.who, 'rr-wound', { n: hits, hits: w, rolls: wr, A: H, D: E }); const re = an !== undefined ? !!an : pick(s, 1, 1, (hits * rrThr(s) - w) * 1.6); if (re) { if (viaFullW) gUse('reroll_full_roll_per_turn'); wr = successRolls(s, hits, 0, 0, prof); w = count(wr); rrUsed = true; } }
+  if ((sd.rrWound || viaFullW) && hits && rrUsed !== true) { const an = ask(s, sd.who, 'rr-wound', { n: hits, hits: w, rolls: wr, A: H, D: E }); const re = an !== undefined ? !!an : pick(s, Wt.rrYes || 1, Wt.rrNo || 1, (hits * rrThr(s) - w) * 1.6); if (re) { if (viaFullW) gUse('reroll_full_roll_per_turn'); wr = successRolls(s, hits, 0, 0, prof); w = count(wr); rrUsed = true; } }
   if (rrUsed !== true && hits && gFree('reroll_one_die_per_turn')) { const bad = wr.findIndex(r => !ok(r, H, E)); if (bad >= 0) { const an = ask(s, sd.who, 'rr-die', { n: hits, hits: w, rolls: wr, A: H, D: E, die: bad, stage: 'wound' }); const re = an !== undefined ? !!an : pick(s, Wt.rr1Yes || 1.5, Wt.rr1No || 1, 0.8); if (re) { gUse('reroll_one_die_per_turn'); wr = wr.slice(); wr[bad] = successRolls(s, 1, 0, 0, prof)[0]; w = count(wr); } } }
   detail.woundRolls = wr; detail.wounds = w;
   return detail;

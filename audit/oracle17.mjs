@@ -55,7 +55,7 @@ export function runOracle17(root, { makeData, engine, AI, C0, T, M }) {
       invariants(s, `semilla ${seed}${human ? ' humano' : ''} acción ${g}`);
     } return s; };
   let lastKey = null;
-  const autoAnswer = (p, k) => { const i = p.info || {}; const pickI = (a) => a[k % a.length]; switch (p.key) { case 'wind': case 'chief': return pickI(i.cands); case 'top': return k % 2 ? i.u : i.o; case 'imp': return pickI(i.opts).id; case 'impOrder': return pickI(i.opts); case 'combo': return pickI(i.opts); case 'fire-extra': return pickI(i.pieces); case 'esperad': case 'rr-hit': case 'rr-wound': case 'rr-die': case 'rally': case 'ele-stand': return k % 2 === 0; default: viol('N3-DECISIONES', 'clave de decisión sin respuesta automática: ' + p.key); return true; } };
+  const autoAnswer = (p, k) => { const i = p.info || {}; const pickI = (a) => a[k % a.length]; switch (p.key) { case 'wind': case 'chief': case 'hero500': return pickI(i.cands); case 'top': return k % 2 ? i.u : i.o; case 'imp': return pickI(i.opts).id; case 'impOrder': return pickI(i.opts); case 'combo': return pickI(i.opts); case 'fire-extra': return pickI(i.pieces); case 'esperad': case 'rr-hit': case 'rr-wound': case 'rr-die': case 'rally': case 'ele-stand': return k % 2 === 0; default: viol('N3-DECISIONES', 'clave de decisión sin respuesta automática: ' + p.key); return true; } };
   const Q = !!process.env.O17_QUICK; // modo rápido (solo para las pruebas de mutación)
   for (const seed of Q ? [1, 4] : [1, 2, 3, 4, 5, 6]) play(seed, Q ? { max: 260 } : {});
   for (const seed of Q ? [11, 12, 13] : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) play(seed, Q ? { human: true, max: 260 } : { human: true });
@@ -67,7 +67,7 @@ export function runOracle17(root, { makeData, engine, AI, C0, T, M }) {
     const sum = (x) => Object.values(x).reduce((p, q) => p + q, 0); if (l1.na !== sum(l1.tb) || l1.nb !== sum(l1.ta)) viol('N1-INVARIANTES', `addLink: na/nb (${l1.na}/${l1.nb}) distinto de la suma de lados (${sum(l1.tb)}/${sum(l1.ta)})`);
     const l2 = M.addLink(s, b.id, d.id, tt(4, 0, 0, 0), tt(4, 0, 0, 0)); if (l2.na !== 4 || l2.nb !== 4) viol('N1-INVARIANTES', `addLink con 4 secciones de frente: na/nb = ${l2.na}/${l2.nb}`); }
   // ---- N3: toda clave de decisión del motor tiene ventana en la interfaz ----
-  { const ui = fs.readFileSync(path.join(root, 'js/ui.js'), 'utf8'); const keys = new Set(); for (const f of fs.readdirSync(path.join(root, 'js')).filter(x => x.endsWith('.js') && x !== 'ui.js')) { const t = fs.readFileSync(path.join(root, 'js', f), 'utf8'); for (const m of t.matchAll(/\bask\(s, [^,]+, '([a-zA-Z-]+)'/g)) keys.add(m[1]); }
+  { const ui = fs.readFileSync(path.join(root, 'js/ui.js'), 'utf8'); const keys = new Set(); for (const f of fs.readdirSync(path.join(root, 'js')).filter(x => x.endsWith('.js') && x !== 'ui.js')) { const t = fs.readFileSync(path.join(root, 'js', f), 'utf8'); for (const m of t.matchAll(/\bask\(s, [^,]+, '([a-zA-Z0-9-]+)'/g)) keys.add(m[1]); }
     COV.claves = keys.size; for (const k of keys) { const hay = ui.includes(`'${k}'`) || (k === 'rr-wound' && ui.includes("'rr-hit'")); if (!hay) viol('N3-DECISIONES', `la clave de decisión «${k}» del motor no tiene ventana en ui.js`); } }
   // ---- N5: azar ----
   { const s = { rng: 12345 }; const N = 120000; const c = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < N; i++) c[C0.d6(s) - 1]++; const e = N / 6; const chi = c.reduce((a, x) => a + (x - e) ** 2 / e, 0); if (chi > 20.5) viol('N5-AZAR', `d6 no uniforme: χ²=${chi.toFixed(1)} (5 g.l., límite 20,5) ${c}`);

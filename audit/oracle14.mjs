@@ -4,10 +4,10 @@
 // C1-COMBO (Ataque Combinado: ventana al defensor con las dos opciones; las heridas van solo a la elegida; la aliada queda sin combatir), C2-COMBO-IA (sin humano: el defensor ataca a una de las dos y se anuncia).
 import fs from 'fs'; import path from 'path';
 export const FUERA14 = [
-  'El orden de varias cargas impetuosas de la IA es por identificador (el libro no lo aclara y no cambia el resultado salvo bloqueos entre cargas): no sale del autoaprendizaje todavía',
+  'El orden de varias cargas impetuosas de la IA y su objetivo salen ahora de pesos (impFirst, impCost; oráculo 18) y no se comprueba su calidad, solo que existan y estén cableados',
   'Ataque Combinado jugado por el DEFENSOR: el atacante enemigo elige entre la principal y la aliada; solo se prueba jugado por el atacante; jugado por el defensor usa el mismo código pero no se verifica por separado',
   'Moral de la unidad aliada herida por el ataque del defensor: el motor hace chequeo normal sin modificadores de lado; el libro no detalla penalizadores para ese caso (sin verificar)',
-  'Impetuosas con varias variantes de contacto del mismo número de secciones: el motor elige la primera (IA: muestreo por pesos); el libro no distingue entre ellas',
+  'Impetuosas con varias variantes de contacto del mismo número de secciones: el motor elige una por muestreo (pesos); el libro no distingue entre ellas',
 ];
 export function runOracle14(root, { makeData, engine, K, M, T }) {
   const V = {}; const COV = { i: 0, c: 0 };
