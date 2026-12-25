@@ -74,7 +74,7 @@ export function makeOracle5() {
       if (!Number.isFinite(v) || v < 0) viol('H3-PESOS', 'static', `peso «${lv}.${k}» no válido (${v})`);
       else { const d = DEFAULT_W[k]; if (v > d * 3 + 1e-9 || v < d / 3 - 1e-9) inc(`peso entrenado fuera de [d/3,3d] (cota de adaptW): ${lv}.${k}`); }
     }
-    for (const k of keys) { const re = new RegExp('\\b(W|Wt|_W|w)\\.' + k + '\\b|\\[\'' + k + '\'\\]|\\{[^}]*\\b' + k + '\\b[^}]*\\}\\s*=\\s*(W|Wt)|:\\s*[\'"]' + k + '[\'"]'); if (!re.test(aiSrc)) viol('H3-PESO-MUERTO', 'static', `el peso «${k}» no se lee en ningún sitio de la IA`); }
+    for (const k of keys) { const re = new RegExp('\\b(_?W[A-Za-z0-9]*|w)\\.' + k + '\\b|\\[\'' + k + '\'\\]|\\{[^}]*\\b' + k + '\\b[^}]*\\}\\s*=\\s*(W|Wt)|:\\s*[\'"]' + k + '[\'"]'); if (!re.test(aiSrc)) viol('H3-PESO-MUERTO', 'static', `el peso «${k}» no se lee en ningún sitio de la IA`); }
   }
 
   // ---------- H5 ajustes previos ----------

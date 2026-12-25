@@ -277,3 +277,10 @@ Límites (FUERA31, dentro del oráculo): moral de la unidad del propio general (
 audit/oracle32.mjs (+ run_oracle32.mjs, mutate32.py 9/9). IDs: DP-ZONA, DP-ORDEN, DP-GENERAL, DP-EJERCITO, DP-MANO.
 Fallos reales corregidos: (1) `deployValid` aceptaba cartas con el centro a 0,4 UD del borde de la zona, de modo que la carta sobresalía hasta ~0,6 UD fuera de los primeros 3 UD (libro p.11: «en los primeros 15 cm»); ahora la carta entera (según su ángulo) debe estar dentro de la zona (js/turn.js); la prueba de Shimon (scen6) se ajustó a la carta entera dentro de la zona ampliada 1 UD. (2) `autoArmy` podía poner 2 copias de una carta con 1 sola copia (`copies`); ahora el tope es min(copias, …) (js/core.js).
 Límites (FUERA32, dentro del oráculo): reglas de ejército de escenario/campaña (oráculos 9-10), despliegues históricos/reservas/fortalezas (9, 12, 13), quién empieza (aleatorio), general novato, formaciones al descubrir, complementarias.
+
+## Oráculo 33 — reglas opcionales (libro p.44–46)
+IDs: OP-SIEMPRE (general siempre activado: activa la unidad del general y +1 activación extra solo con la habilidad), OP-SINEVENTOS (sin robar/descartar eventos), OP-VIS (visibilidad limitada: alcance máx. 6, −1 al ataque a distancia > 2), OP-DROMEDARIOS (chequeo de moral obligatorio y −1 solo para caballería/carros frente a camellos; no elefantes, camellos ni infantería; prueba diferencial on/off con la misma semilla), OP-REFORZ (+2 vidas por carta y umbral de muerte).
+Resultado: 0 violaciones, 0 fallos del motor. Mutación 13/13 detectados (mutate33.py).
+Falso positivo del oráculo 5 corregido (H3-PESO-MUERTO no reconocía alias de pesos Wo/Wf/etc.); ahora reconoce cualquier alias `W*`. Reejecutados oráculos 5 y 9: sin violaciones.
+FUERA33 (dentro del oráculo): combinaciones de varias opciones a la vez, opción «siempre activado» con generales múltiples, e interfaz (popups) de las opciones.
+No verificado: `test/audit.mjs 12 2000` excede 590 s en este entorno (se usó 3 2000).
