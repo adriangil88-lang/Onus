@@ -262,7 +262,7 @@ export function kill(D, s, u, why) {
   if (u.st === 'dead') return; releaseCovered(D, s, u, false); if (why && /^huye/.test(why)) u.fled = true; u.st = 'dead'; u.act = false; (s.kills = s.kills || []).push({ x: u.x, y: u.y, owner: u.owner });
   log(s, `${C(D, u).name} (${s.players[u.owner].name}) es eliminada${why ? ' (' + why + ')' : ''}`, { kind: 'kill', u: u.id });
   for (const l of [...s.links]) if (l.a === u.id || l.b === u.id) M.dropLink(s, l);
-  if (u.gen) { u.gstat = 'dead'; syncGen(s, u.owner); log(s, `¡El General de ${s.players[u.owner].name} ha muerto!`, { kind: 'gen' }); const mt = teamOwners(s, teamOf(s, u.owner)); const multi = mt.length > 1 || s.units.filter(x => x.owner === u.owner && x.gen).length > 1; if (mt.every(m => s.players[m].genStatus === 'dead') && genDeathEnds(s, u.owner)) loseTeam(s, teamOf(s, u.owner), multi ? 'Mueren todos los Generales del bando' : 'Muerte del General'); else ensureChief(D, s, u.owner); }
+  if (u.gen) { u.gstat = 'dead'; syncGen(s, u.owner); log(s, `¡El General de ${s.players[u.owner].name} ha muerto!`, { kind: 'gen' }); const mt = teamOwners(s, teamOf(s, u.owner)); const multi = mt.length > 1 || s.units.filter(x => x.owner === u.owner && x.gen).length > 1; if (mt.every(m => genFallen(s, m)) && genDeathEnds(s, u.owner)) loseTeam(s, teamOf(s, u.owner), multi ? 'Mueren todos los Generales del bando' : 'Muerte del General'); else ensureChief(D, s, u.owner); }
   // unidades apiladas
   if (u.stackWith) { const o = U(s, u.stackWith); if (o) { o.stackWith = null; o.stack = null; } u.stack = null; }
   checkUnlock(D, s);
@@ -303,6 +303,7 @@ export function startFlee(D, s, u, opts = {}) {
   if (u.garr) { u.garr = null; for (const l of s.links.filter(l => l.fort && (l.a === u.id || l.b === u.id))) s.links.splice(s.links.indexOf(l), 1); } if (u.climb) u.climb = null; // la que huye de una muralla o torre abandona la estructura
   u.st = 'flee'; u.fledTurn = s.turn; u.form = null; u.brav = false; u.ext = { l: 0, r: 0 }; u.act = false;
   log(s, `${C(D, u).name} HUYE`, { kind: 'flee', u: u.id });
+  genFlightEnds(D, s, u);
   if (u.gen && s.players[u.owner].genStatus === 'ok') { /* en huida: -1 moral ejército mientras huya (genDown considera st=flee) */ }
   // quitar enlaces propios; los del enemigo también (si no bloqueada)
   const blocked = M.isBlocked(s, u);
@@ -446,6 +447,9 @@ function finishShot(D, s, a, d, w, x) {
   if (d.st !== 'flee') applyMoral(D, s, d, { sidePen: x?.tgeo ? (x.tgeo.side === 'left' || x.tgeo.side === 'right' ? 1 : x.tgeo.side === 'back' ? 2 : 0) : 0, mod: x?.B?.moralMod || 0 }, { auto: x?.B?.autoPass });
 }
 // Estado agregado del jugador a partir de sus generales: 'ok' si alguno operativo, 'hurt' si solo quedan heridos, 'dead' si no queda ninguno
+// «Varios generales» (p.44): si la partida termina por muerte del general, deben morir o huir todos ellos (con un solo general, solo la muerte)
+export function genFallen(s, o) { const L = s.units.filter(x => x.owner === o && x.gen); if (!L.length) return true; return L.some(x => x.st === 'dead') && L.every(x => x.st === 'dead' || (L.length > 1 && x.st === 'flee')); }
+export function genFlightEnds(D, s, u) { if (!u.gen || u.st !== 'flee' || s.over) return; const mt = teamOwners(s, teamOf(s, u.owner)); if (mt.every(m => genFallen(s, m)) && genDeathEnds(s, u.owner)) loseTeam(s, teamOf(s, u.owner), 'Mueren o huyen todos los Generales del bando'); }
 export function syncGen(s, o) { const L = s.units.filter(x => x.owner === o && x.gen); const p = s.players[o]; if (L.some(x => x.st !== 'dead' && (x.gstat || 'ok') === 'ok')) p.genStatus = 'ok'; else if (L.some(x => x.st !== 'dead')) p.genStatus = 'hurt'; else p.genStatus = 'dead'; }
 export function hurtGeneral(D, s, who) { const u = typeof who === 'object' ? who : s.units.filter(x => x.owner === who && x.gen && x.st !== 'dead')[0]; if (!u) return; if ((u.gstat || 'ok') !== 'ok') return; u.gstat = 'hurt'; syncGen(s, u.owner); log(s, `¡El General de ${s.players[u.owner].name} cae herido!`, { kind: 'gen' }); }
 function sideBuildSimple(D, s, u, role) {

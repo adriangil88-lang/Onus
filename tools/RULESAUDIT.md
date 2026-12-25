@@ -267,3 +267,8 @@ Límites (FUERA29, dentro del oráculo): eventos en cruce, combate tras la carga
 audit/oracle30.mjs (+ run_oracle30.mjs, mutate30.py 9/9). IDs: V1-ENTRAR-SALIR, V2-DEFENSA, V3-UNA-UNIDAD, V4-HUECO-PASO, V5-ENEMIGOS-CONTACTO.
 Fallo real corregido: entrar o salir de una villa (centro dentro) se trataba solo como terreno difícil; el libro (terrenos p.11) exige movimiento limitado (coste ×2, sin sumar terreno difícil); atravesar sin ocupar sigue siendo terreno difícil en el tramo dentro (js/terrain.js: `villaCenter`, `moveFactor`, `difficultLen`). Oráculo 1 (MOV-COSTE-TERRENO) actualizado con la misma regla.
 Límites (FUERA30, dentro del oráculo): derrumbe/incendio, sin flancos (indirecto), bordes de ocupación (<0,15 UD), LdV, unidades ocultas, pivote.
+
+## Oráculo 31 — generales
+audit/oracle31.mjs (+ run_oracle31.mjs, mutate31.py 11/13, 2 equivalentes documentados). IDs: GN-CHIEF, GN-LIDERAZGO, GN-MORAL, GN-RADIO, GN-ESTADO, GN-PUNTOS, GN-MANO, GN-FIN.
+Fallo real corregido: con «Varios generales» (p.44) la partida por muerte del general debe terminar cuando todos los generales mueren o huyen (al menos uno muerto); el motor solo contaba muertes. Nuevo `genFallen`/`genFlightEnds` en js/combat.js (la huida de un único general no termina la partida).
+Límites (FUERA31, dentro del oráculo): moral de la unidad del propio general (ambigüedad del radio), varias facciones con un general cada una, habilidades por general (oráculos 6-8), reasignación (7, 17), aliados (19), mutantes equivalentes.
