@@ -25,6 +25,17 @@ MUT = [
  ('mazo: pierde una carta al reciclar', sub(CB, "s.deckDraw = shuffle(s, s.deckDiscard);", "s.deckDraw = shuffle(s, s.deckDiscard.slice(1));"), 'ST-MAZO'),
  ('semilla: se ignoran los bits bajos', sub(CO, "rng: (cfg.seed ?? Date.now()) >>> 0,", "rng: ((cfg.seed ?? Date.now()) >>> 3) >>> 0,"), 'ST-SEMILLA'),
  ('no determinista: mezcla Math.random', sub(CO, "export function rnd(s) { s.rng = (s.rng + 0x6D2B79F5) >>> 0;", "export function rnd(s) { s.rng = (s.rng + 0x6D2B79F5 + (Math.random() < 0.0005 ? 1 : 0)) >>> 0;"), 'ST-SEMILLA'),
+ ('Profesionales no repite los 1', sub(CB, "if (prof) rolls = rolls.map(r => r === 1 ? d6(s) : r);", ""), 'ST-MELEE|ST-HABILIDAD'),
+ ('Mortal no duplica la herida', sub(CB, "(kind === 'melee' ? sd.mortal : sd.precision)", "false"), 'ST-MELEE|ST-HABILIDAD'),
+ # EQUIVALENTE (documentado en FUERA34): sideBuild ya anula la precision en melee
+ ('Precision duplica tambien en melee', sub(CB, "(kind === 'melee' ? sd.mortal : sd.precision)", "(sd.mortal || sd.precision)"), 'ST-MELEE|ST-HABILIDAD'),
+ ('recoverFlee: supera con un 2', sub(CB, "const r = moralCheck(D, s, u, {}); let pass = r.pass;", "const r = moralCheck(D, s, u, {}); let pass = r.pass || r.r === 2;"), 'ST-RECUPERA'),
+ ('general repite moral sin limite', sub(CO, " && !p.usedOnce['rm' + s.turn]) { p.usedOnce['rm' + s.turn] = 1;", ") { p.usedOnce['rm' + s.turn] = 1;"), 'ST-GENERAL'),
+ ('general ignora todos los fallos', sub(CO, "&& !p.usedOnce.ifm) { p.usedOnce.ifm = 1;", ") { p.usedOnce.ifm = 1;"), 'ST-GENERAL'),
+ ('huida: sin -2 en defensa', sub(CO, "if (u.forced || u.st === 'flee') pen = 2 + (ctx.others ? 1 : 0);", "if (u.forced) pen = 2 + (ctx.others ? 1 : 0);"), 'ST-MELEE|ST-'),
+ ('rnd: bits 16-19 a cero', sub(CO, "return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }", "return ((((t ^ (t >>> 14)) >>> 0) & 0xFFF0FFFF) >>> 0) / 4294967296; }"), 'ST-SESGO'),
+ ('rnd: incremento par (periodo corto)', sub(CO, "0x6D2B79F5", "0x6D2B79F4"), 'ST-SESGO'),
+ ('rnd: Math.random en el motor', sub(CO, "export const d6 = (s) => 1 + Math.floor(rnd(s) * 6);", "export const d6 = (s) => 1 + Math.floor((Math.random() < 0.0001 ? Math.random() : rnd(s)) * 6);"), 'ST-'),
 ]
 def both(*fs):
     def g(root):

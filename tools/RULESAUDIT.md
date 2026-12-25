@@ -289,3 +289,14 @@ No verificado: `test/audit.mjs 12 2000` excede 590 s en este entorno (se usó 3 
 Hueco cubierto: los oráculos 1–33 comparan las tiradas del registro con el libro, pero no miden que el azar sea correcto. Este mide, con miles de muestras en corriente continua de partida y umbrales ~5·10⁻⁴: ST-D6 (uniformidad e independencia por pares de dados de impacto, herida y moral), ST-IMPACTO / ST-HERIDA (frecuencia por dado = teoría del libro, 6 siempre, 1 nunca, con defensa −1 sin oficial), ST-MORAL (P(superar) = máx(1/6, m/6) por valor de moral 0..6, 4770 chequeos), ST-SEMILLA (determinismo en 400 disparos, semillas distintas ⇒ resultados y mazos distintos, primera carta uniforme), ST-MAZO (cada ciclo es una permutación completa, reparto carta×posición uniforme desde orden fijo, adyacencias).
 Resultado: 0 violaciones, sin fallo del motor. Mutación 15/15 (mutate34.py).
 FUERA34 (dentro del oráculo): no mide sesgos < ~3–4σ, ni cuerpo a cuerpo/persecución con la misma función d6, ni modificadores de eventos/generales, ni calidad criptográfica del generador.
+
+### Oráculo 34 — ampliación (límites cubiertos dentro del oráculo)
+Se pidió «exactitud del 100 %» sobre los límites FUERA34 iniciales y se incorporaron al propio oráculo:
+- ST-SESGO: 3·10⁶ dados directos del generador (uniformidad, pares, ternas, huecos entre sextos, rachas, autocorrelación retardos 1-8, bits bajos, 256 cubos), 4·10⁵ semillas consecutivas y de paso 7919, periodo máximo (incremento impar) y ausencia de ciclo corto en 4·10⁶ pasos.
+- ST-MELEE: impactos, heridas y moral en cuerpo a cuerpo con ley exacta (plano, Profesionales, Mortal, ataque a unidad en huida −2/−2, Precisión no duplica en melee).
+- ST-HABILIDAD: disparo con Profesionales y Precisión (6 doble en la herida).
+- ST-RECUPERA: recuperación en huida (recoverFlee) frente a la moral del libro (moral − heridas − 1).
+- ST-GENERAL: Aníbal (repetir moral una vez por turno) y Filipo V (ignorar el primer fallo): 1ª y 2ª comprobación del turno con probabilidad exacta.
+- ST-FUENTES: ningún módulo del motor usa Math.random/crypto/reloj fuera del generador sembrado.
+Resultado: 0 violaciones; mutación 24/25 (1 equivalente documentado). Sin fallo del motor.
+Límites que siguen dentro del oráculo (FUERA34): sesgos < ~0,2 pp indemostrables con muestra finita, generador no criptográfico (sin TestU01), eventos con efecto en dados (oráculo 7), generales con repetición de decisión (Ganna, Agesilao: decisión de jugador/IA), geometría de arrollamiento de elefantes y combinaciones de modificadores deterministas.
