@@ -284,3 +284,8 @@ Resultado: 0 violaciones, 0 fallos del motor. Mutación 13/13 detectados (mutate
 Falso positivo del oráculo 5 corregido (H3-PESO-MUERTO no reconocía alias de pesos Wo/Wf/etc.); ahora reconoce cualquier alias `W*`. Reejecutados oráculos 5 y 9: sin violaciones.
 FUERA33 (dentro del oráculo): combinaciones de varias opciones a la vez, opción «siempre activado» con generales múltiples, e interfaz (popups) de las opciones.
 No verificado: `test/audit.mjs 12 2000` excede 590 s en este entorno (se usó 3 2000).
+
+## Oráculo 34 — estadístico del azar
+Hueco cubierto: los oráculos 1–33 comparan las tiradas del registro con el libro, pero no miden que el azar sea correcto. Este mide, con miles de muestras en corriente continua de partida y umbrales ~5·10⁻⁴: ST-D6 (uniformidad e independencia por pares de dados de impacto, herida y moral), ST-IMPACTO / ST-HERIDA (frecuencia por dado = teoría del libro, 6 siempre, 1 nunca, con defensa −1 sin oficial), ST-MORAL (P(superar) = máx(1/6, m/6) por valor de moral 0..6, 4770 chequeos), ST-SEMILLA (determinismo en 400 disparos, semillas distintas ⇒ resultados y mazos distintos, primera carta uniforme), ST-MAZO (cada ciclo es una permutación completa, reparto carta×posición uniforme desde orden fijo, adyacencias).
+Resultado: 0 violaciones, sin fallo del motor. Mutación 15/15 (mutate34.py).
+FUERA34 (dentro del oráculo): no mide sesgos < ~3–4σ, ni cuerpo a cuerpo/persecución con la misma función d6, ni modificadores de eventos/generales, ni calidad criptográfica del generador.
