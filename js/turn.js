@@ -941,6 +941,12 @@ export function endTurn(D, s, choice = {}) {
   // choice: { mode:'draw3'|'discard', discard:[handIdx...], extraDiscard:[...] }
   const o = s.active; const p = s.players[o]; const ld = leadership(D, s, o);
   const draw = (n) => { for (let i = 0; i < n; i++) { const c = K.drawCard(D, s); if (c != null) p.hand.push(c); } };
+  // elecciones del jugador: solo índices enteros, distintos y dentro de la mano (si no, se rechaza sin tocar el estado)
+  const okIdx = (a, n) => Array.isArray(a) && a.every(i => Number.isInteger(i) && i >= 0 && i < n) && new Set(a).size === a.length;
+  if (choice.mode != null && choice.mode !== 'draw' && choice.mode !== 'discard') throw new Error('modo de fin de turno desconocido');
+  if (choice.extraDiscard != null && !Array.isArray(choice.extraDiscard)) throw new Error('descarte de exceso inválido');
+  if (p.ordersPlayed === 0 && choice.mode === 'discard' && !okIdx(choice.discard || [], p.hand.length)) throw new Error('descarte inválido: cartas inexistentes o repetidas');
+  const snap = { hand: p.hand.slice(), dd: s.deckDraw.slice(), dc: s.deckDiscard.slice(), re: s.flags.reshuffled, rng: s.rng };
   if (p.ordersPlayed > 0) draw(1);
   else if (choice.mode === 'discard') { const idx = (choice.discard || []).slice().sort((a, b) => b - a); for (const i of idx) { const [c] = p.hand.splice(i, 1); s.deckDiscard.push(c); } draw(idx.length + 1); }
   else draw(3);
@@ -948,6 +954,7 @@ export function endTurn(D, s, choice = {}) {
   if (p.coord) { while (p.hand.length < ld) { const c = K.drawCard(D, s); if (c == null) break; p.hand.push(c); } }
   // límite de mano
   const need = p.hand.length - ld;
+  if (need > 0 && !okIdx((choice.extraDiscard || []).slice(0, need), p.hand.length)) { p.hand = snap.hand; s.deckDraw = snap.dd; s.deckDiscard = snap.dc; s.flags.reshuffled = snap.re; s.rng = snap.rng; throw new Error('descarte de exceso inválido: cartas inexistentes o repetidas'); }
   if (need > 0) { const idx = (choice.extraDiscard || []).slice(0, need); const rest = need - idx.length; const all = idx.slice().sort((a, b) => b - a); for (const i of all) { const [c] = p.hand.splice(i, 1); s.deckDiscard.push(c); } for (let k = 0; k < rest; k++) { const [c] = p.hand.splice(p.hand.length - 1, 1); s.deckDiscard.push(c); } }
   // marcador de marcha forzada se mantiene hasta reactivar; actividad de unidades
   for (const u of s.units) if (u.owner === o) { u.act = false; }

@@ -3,7 +3,7 @@ import * as E from './engine.js';
 const { Core, T, K, M, G } = E;
 import { pick as _pick, softIdx, shootHigher, C, U, hasAb, isMounted, isInf, alive, leadership, genUnit, genActive, attackStats, defStats, sidePenalty, movePoints, rnd, isFoe, sameTeam, teamOf, sideOf, foesOf, teamOwners , levelOf } from './core.js';
 
-export const DEFAULT_W = { pos: 0.5, hold: 0.5, bait: 0.4, sac: 0.35, obj: 0.7, defObj: 0.6, wrapYes: 1.5, wrapNo: 1, relocYes: 1.3, relocNo: 1, retireYes: 1, retireNo: 1.2, bravYes: 1.2, bravNo: 1, topStrong: 1.5, topMover: 1, vilFight: 1.2, vilNo: 1, espYes: 1.5, espNo: 1, rallyYes: 1.5, rallyNo: 1, eleYes: 1.5, eleNo: 1, rr1Yes: 1.5, rr1No: 1, fjYes: 2, fjNo: 1, heroCost: 1, gaYes: 1.2, gaNo: 1, gmYes: 1, gmNo: 1.2, impDice: 1.5, impNear: 1, rrThr: 0.5, windSt: 2, windCh: 1, fireShoot: 1.5, fireNo: 1, adv: 1.0, charge: 1.0, flank: 0.6, shoot: 1.0, safety: 0.5, range: 0.6, genSafe: 0.8, keep: 0.5, aggr: 0.5, order: 1.0, form: 0.5, support: 0.4, retreat: 0.5, cardKeep: 0.5, rrYes: 1, rrNo: 1, comboAlly: 1, comboMain: 1, impFirst: 1, fleeFirst: 1, impCost: 1, fireFocus: 1, ...PL.PLACE_W };
+export const DEFAULT_W = { discThr: 1.4, discN: 2, discSharp: 1, pos: 0.5, hold: 0.5, bait: 0.4, sac: 0.35, obj: 0.7, defObj: 0.6, wrapYes: 1.5, wrapNo: 1, relocYes: 1.3, relocNo: 1, retireYes: 1, retireNo: 1.2, bravYes: 1.2, bravNo: 1, topStrong: 1.5, topMover: 1, vilFight: 1.2, vilNo: 1, espYes: 1.5, espNo: 1, rallyYes: 1.5, rallyNo: 1, eleYes: 1.5, eleNo: 1, rr1Yes: 1.5, rr1No: 1, fjYes: 2, fjNo: 1, heroCost: 1, gaYes: 1.2, gaNo: 1, gmYes: 1, gmNo: 1.2, impDice: 1.5, impNear: 1, rrThr: 0.5, windSt: 2, windCh: 1, fireShoot: 1.5, fireNo: 1, adv: 1.0, charge: 1.0, flank: 0.6, shoot: 1.0, safety: 0.5, range: 0.6, genSafe: 0.8, keep: 0.5, aggr: 0.5, order: 1.0, form: 0.5, support: 0.4, retreat: 0.5, cardKeep: 0.5, rrYes: 1, rrNo: 1, comboAlly: 1, comboMain: 1, impFirst: 1, fleeFirst: 1, impCost: 1, fireFocus: 1, ...PL.PLACE_W };
 export const LEVELS = { easy: { noise: 1.4, skip: 0.4, depth: 0, maxAct: 2, randCharge: 0.55, noEvents: 0.75, noForm: true, name: 'easy' }, medium: { noise: 0.6, skip: 0.15, depth: 1, maxAct: 99, randCharge: 0, noEvents: 0, noForm: false, name: 'medium' }, hard: { noise: 0.3, skip: 0, depth: 2, maxAct: 99, randCharge: 0, noEvents: 0, noForm: false, name: 'hard' } };
 
 const pOk = (bonus, target) => { let n = 0; for (let r = 1; r <= 6; r++) if (r === 6 || (r !== 1 && r + bonus > target)) n++; return n / 6; };
@@ -342,12 +342,13 @@ function actionEnd(D, s, who, lv, W) {
     if (mates.length && !(m.gift >= 1) && p.hand.length + (p.ordersPlayed > 0 ? 1 : 3) > ld) { const need = mates.filter(o => s.players[o].hand.length + 2 < leadership(D, s, o)).sort((a, b) => s.players[a].hand.length - s.players[b].hand.length)[0];
       if (need != null && W.cardKeep < 1.2) { const best = p.hand.map((c, i) => ({ i, v: ordVal0(D, c) })).sort((a, b) => b.v - a.v)[0]; if (best) { m.gift = (m.gift || 0) + 1; return { t: 'gift', from: who, card: best.i, to: need }; } } } }
   const ordVal = (c) => { const o = D.orders[K.cardOrder(D, c)]; const e = K.cardEvent(D, c); let v = 1; if (o.type === 'act') v += 1.5; if (['movilizacion', 'movilizacion-general', 'movilizacion-total', 'escaramuza', 'tanteo'].includes(o.id)) v += 0.5; v += (['resistid', 'contraataque', 'carga-terrible', 'arenga', 'defensa-firme', 'trampas-en-el-terreno', 'testudo'].includes(e) ? 1 : 0); return v; };
-  if (p.ordersPlayed > 0) { const hand = p.hand.map((c, i) => ({ c, i, v: ordVal(c) })); const extra = hand.length + 1 + (genActive(s, who) && Core.genOf(D, s, who).fx === 'extra_draw:1' ? 1 : 0) - ld; const ex = extra > 0 ? hand.sort((a, b) => a.v - b.v).slice(0, extra).map(x => x.i) : []; return { t: 'endTurn', mode: 'draw', extraDiscard: ex }; }
-  // sin órdenes: descartar las peores o robar 3
+  // Elección de cartas a descartar: muestreo ponderado (peso discSharp) entre las de menor valor, sin repetir
+  const lowest = (hand, n) => { const rem = hand.slice(), out = []; while (out.length < n && rem.length) { const k = softIdx(s, rem.map(x => -x.v * W.discSharp), 0.6); out.push(rem.splice(k, 1)[0].i); } return out; };
+  if (p.ordersPlayed > 0) { const hand = p.hand.map((c, i) => ({ c, i, v: ordVal(c) })); const extra = hand.length + 1 + (genActive(s, who) && Core.genOf(D, s, who).fx === 'extra_draw:1' ? 1 : 0) - ld; return { t: 'endTurn', mode: 'draw', extraDiscard: extra > 0 ? lowest(hand, extra) : [] }; }
+  // sin órdenes: descartar las peores (umbral discThr, mínimo discN cartas, máximo 3) o robar 3
   const hand = p.hand.map((c, i) => ({ c, i, v: ordVal(c) })).sort((a, b) => a.v - b.v);
-  const weak = hand.filter(x => x.v < 1.4); if (weak.length >= 2 && p.hand.length <= ld) { const d = weak.slice(0, Math.min(3, weak.length)).map(x => x.i); return { t: 'endTurn', mode: 'discard', discard: d, extraDiscard: [] }; }
-  const over = p.hand.length + 3 - ld; const ex = over > 0 ? hand.slice(0, over).map(x => x.i) : [];
-  return { t: 'endTurn', mode: 'draw', extraDiscard: ex };
+  const weak = hand.filter(x => x.v < W.discThr); if (weak.length >= Math.round(W.discN) && p.hand.length <= ld) { const d = lowest(weak, Math.min(3, weak.length)); return { t: 'endTurn', mode: 'discard', discard: d, extraDiscard: [] }; }
+  const over = p.hand.length + 3 - ld; return { t: 'endTurn', mode: 'draw', extraDiscard: over > 0 ? lowest(hand, over) : [] };
 }
 // ---------- Simulación completa (self-play) ----------
 export function playGame(D, cfg, levels, Ws, maxTurns = 40, onAct) {
