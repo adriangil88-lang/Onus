@@ -272,3 +272,8 @@ Límites (FUERA30, dentro del oráculo): derrumbe/incendio, sin flancos (indirec
 audit/oracle31.mjs (+ run_oracle31.mjs, mutate31.py 11/13, 2 equivalentes documentados). IDs: GN-CHIEF, GN-LIDERAZGO, GN-MORAL, GN-RADIO, GN-ESTADO, GN-PUNTOS, GN-MANO, GN-FIN.
 Fallo real corregido: con «Varios generales» (p.44) la partida por muerte del general debe terminar cuando todos los generales mueren o huyen (al menos uno muerto); el motor solo contaba muertes. Nuevo `genFallen`/`genFlightEnds` en js/combat.js (la huida de un único general no termina la partida).
 Límites (FUERA31, dentro del oráculo): moral de la unidad del propio general (ambigüedad del radio), varias facciones con un general cada una, habilidades por general (oráculos 6-8), reasignación (7, 17), aliados (19), mutantes equivalentes.
+
+## Oráculo 32 — crear el ejército y despliegue
+audit/oracle32.mjs (+ run_oracle32.mjs, mutate32.py 9/9). IDs: DP-ZONA, DP-ORDEN, DP-GENERAL, DP-EJERCITO, DP-MANO.
+Fallos reales corregidos: (1) `deployValid` aceptaba cartas con el centro a 0,4 UD del borde de la zona, de modo que la carta sobresalía hasta ~0,6 UD fuera de los primeros 3 UD (libro p.11: «en los primeros 15 cm»); ahora la carta entera (según su ángulo) debe estar dentro de la zona (js/turn.js); la prueba de Shimon (scen6) se ajustó a la carta entera dentro de la zona ampliada 1 UD. (2) `autoArmy` podía poner 2 copias de una carta con 1 sola copia (`copies`); ahora el tope es min(copias, …) (js/core.js).
+Límites (FUERA32, dentro del oráculo): reglas de ejército de escenario/campaña (oráculos 9-10), despliegues históricos/reservas/fortalezas (9, 12, 13), quién empieza (aleatorio), general novato, formaciones al descubrir, complementarias.

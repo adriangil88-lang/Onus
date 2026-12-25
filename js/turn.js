@@ -66,7 +66,7 @@ function skipDeploy(s) {
 }
 export function unitZoneIdx(s, u) { const z = s.cfg.unitZone?.[u.owner]; if (!z) return null; for (const k in z) if (u.card.includes(k)) return z[k]; return null; }
 export function deployValid(D, s, uid, x, y, a) {
-  const u = U(s, uid); const nz = s.cfg.zoneSet?.[u.owner]?.length || 1; let okz = false; const uz = unitZoneIdx(s, u); for (let k = 0; k < nz && !okz; k++) { if (uz != null && k !== uz) continue; const z = zoneOf(s, u.owner, k); const ex = u.lateSk ? 1 : 0, sd = sideOf(s, u.owner); okz = !(y < z.y0 - (sd === 0 ? ex : 0) + 0.4 || y > z.y1 + (sd === 1 ? ex : 0) - 0.4 || x < z.x0 + 0.3 || x > z.x1 - 0.3); } if (!okz) return false;
+  const u = U(s, uid); const nz = s.cfg.zoneSet?.[u.owner]?.length || 1; let okz = false; const uz = unitZoneIdx(s, u); for (let k = 0; k < nz && !okz; k++) { if (uz != null && k !== uz) continue; const z = zoneOf(s, u.owner, k); const ex = u.lateSk ? 1 : 0, sd = sideOf(s, u.owner); { const aa = a ?? u.a, f = G.fwd(aa), r = G.right(aa), ax = Math.abs(f.x) * G.UNIT_D / 2 + Math.abs(r.x) * G.UNIT_W / 2, ay = Math.abs(f.y) * G.UNIT_D / 2 + Math.abs(r.y) * G.UNIT_W / 2; okz = !(y - ay < z.y0 - (sd === 0 ? ex : 0) - 1e-6 || y + ay > z.y1 + (sd === 1 ? ex : 0) + 1e-6 || x - ax < z.x0 - 1e-6 || x + ax > z.x1 + 1e-6); } } /* libro p.11: la carta se coloca entera dentro de la zona de despliegue */ if (!okz) return false;
   const t = { ...u, x, y, a: a ?? u.a }; if (!M.inBoard(s, t, t)) return false;
   for (const o of s.units) { if (o === u || !o.placed || o.st === 'dead') continue; if (G.unitsOverlap(t, o, 0.04)) return false; }
   return true;
