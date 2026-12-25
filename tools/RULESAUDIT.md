@@ -300,3 +300,7 @@ Se pidió «exactitud del 100 %» sobre los límites FUERA34 iniciales y se inco
 - ST-FUENTES: ningún módulo del motor usa Math.random/crypto/reloj fuera del generador sembrado.
 Resultado: 0 violaciones; mutación 24/25 (1 equivalente documentado). Sin fallo del motor.
 Límites que siguen dentro del oráculo (FUERA34): sesgos < ~0,2 pp indemostrables con muestra finita, generador no criptográfico (sin TestU01), eventos con efecto en dados (oráculo 7), generales con repetición de decisión (Ganna, Agesilao: decisión de jugador/IA), geometría de arrollamiento de elefantes y combinaciones de modificadores deterministas.
+
+## Oráculo 35 — repeticiones de tirada y decisiones del humano
+IDs: RR-INFO (el aviso que ve el humano muestra n, impactos, tiradas, ataque y defensa correctos, también en heridas y disparo), RR-GANNA (repetir toda la tirada: una vez por turno, rechazar no la gasta, tras gastarla en impactos no se ofrece en heridas, ley exacta por enumeración de las 6ⁿ tiradas con la política «repetir si ≤1 impacto» y heridas con repetición), RR-AGESILAO (repetir un dado: el primer dado fallado, nunca con todos acertados, solo ese dado cambia, una vez por turno entre impactos y heridas, ley exacta), RR-UNA-VEZ (turno actual/anterior, marca de gasto), RR-DISPARO (general tirador), generales en huida/derribados sin habilidad y unidades que no son general sin oferta.
+Resultado: 0 violaciones, sin fallo del motor. Mutación 10/11 (1 equivalente documentado en FUERA35).
