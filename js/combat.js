@@ -317,19 +317,21 @@ function trample(D, s, u) {
   const at = (d) => ({ ...u, x: u.x + f.x * d, y: u.y + f.y * d, a: home });
   const touched = (p) => s.units.filter(o => o !== u && o.st !== 'dead' && o.placed && G.unitsOverlap(p, o, 0.02));
   let bestD = -1; const maxD = c.move;
-  for (let d = maxD; d >= 0.25 - 1e-9; d -= 0.25) { if (!touched(at(d)).length) { bestD = d; break; } }
+  for (let d = maxD; d >= -1e-9; d -= 0.05) { if (!touched(at(Math.max(0, d))).length) { bestD = Math.max(0, d); break; } }
   if (bestD < 0) return false;
+  /* el libro: si no puede atravesar totalmente la unidad, «debe detener su movimiento en el punto previo a la toma de contacto»: se afina el último tramo (no se detiene en la rejilla de 0,25) */
+  if (bestD < maxD - 1e-9) { let lo = bestD, hi = Math.min(maxD, bestD + 0.05); for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (touched(at(mid)).length) hi = mid; else lo = mid; } bestD = lo; }
   const crossed = new Map();
-  for (let d = 0.25; d <= bestD + 1e-9; d += 0.25) for (const o of touched(at(d))) { const iv = [], fp = G.footprint(o); for (const rc of fp) for (const k of G.corners(rc)) iv.push((k.x - u.x) * r.x + (k.y - u.y) * r.y); const lo = Math.max(-G.UNIT_W / 2, Math.min(...iv)), hi = Math.min(G.UNIT_W / 2, Math.max(...iv)); const secs = Math.max(1, Math.min(4, Math.ceil((hi - lo) / 0.5 - 1e-9))); crossed.set(o.id, Math.max(crossed.get(o.id) || 0, secs)); }
-  if (!crossed.size) return false;
+  for (let d = 0.05; d <= bestD + 1e-9; d += 0.05) for (const o of touched(at(d))) { const iv = [], fp = G.footprint(o); for (const rc of fp) for (const k of G.corners(rc)) iv.push((k.x - u.x) * r.x + (k.y - u.y) * r.y); const lo = Math.max(-G.UNIT_W / 2, Math.min(...iv)), hi = Math.min(G.UNIT_W / 2, Math.max(...iv)); const secs = Math.max(1, [0, 1, 2, 3].filter(k => Math.min(hi, -G.UNIT_W / 2 + 0.5 * (k + 1)) - Math.max(lo, -G.UNIT_W / 2 + 0.5 * k) > 1e-6).length); crossed.set(o.id, Math.max(crossed.get(o.id) || 0, secs)); }
+  // (sin unidades atravesadas: el elefante avanza en línea recta hasta el punto previo al contacto, sin arrollar)
   // Combatir elefantes en huida (opcional del arrollado): quien pueda y quiera se planta; el elefante se detiene ante él y combaten sin eventos
   const wants = (o) => { const co = C(D, o); if (o.st !== 'ok' || co.shooter || co.art || M.inLink(s, o)) return false; const an = ask(s, o.owner, 'ele-stand', { u: o.id, foe: u.id }); if (an !== undefined && an !== null) return !!an; /* humano: popup en el momento; IA: autoaprendizaje */ const [oa] = attackStats(D, s, o, { vs: u, contact: true }); const [dd] = defStats(D, s, u, { vs: o }); const Wt = s._W || {}; return pick(s, Wt.eleYes || 1.5, Wt.eleNo || 1, (oa + 1 - dd) * 0.8 + (o.hero || o.gen ? 1 : 0)); };
   const fighters = [...crossed.keys()].map(id => U(s, id)).filter(o => o && wants(o));
   if (fighters.length) {
-    const touchesF = (p) => fighters.some(f => G.unitsOverlap(p, f, 0.02)); let dStop = 0; for (let d = 0.25; d <= bestD + 1e-9; d += 0.25) { if (touchesF(at(d))) break; dStop = d; }
+    const touchesF = (p) => fighters.some(f => G.unitsOverlap(p, f, 0.02)); let dStop = 0; for (let d = 0.05; d <= bestD + 1e-9; d += 0.05) { if (touchesF(at(d))) break; dStop = d; } { /* se detiene en el punto exacto previo al contacto (no en la rejilla) */ let lo = dStop, hi = Math.min(bestD, dStop + 0.05); if (touchesF(at(hi)) && !touchesF(at(lo))) { for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (touchesF(at(mid))) hi = mid; else lo = mid; } dStop = lo; } }
     const f = fighters[0]; const startPose0 = G.poseOf(u); const p0 = at(dStop); u.x = p0.x; u.y = p0.y; u.a = home; u.fled = { from: startPose0, to: G.poseOf(u) }; s.lastMoves = s.lastMoves || {}; s.lastMoves[u.id] = { from: startPose0, to: G.poseOf(u), kind: 'flee' };
-    const secs = Math.max(2, crossed.get(f.id) || 2);
-    log(s, `${C(D, f).name} se planta y combate contra ${c.name} en huida`, { kind: 'melee', atk: u.id, def: f.id });
+    const secs = (() => { /* combate normal: tantos dados como secciones del elefante en contacto con la unidad en el punto de parada */ const fw0 = G.fwd(home), adv = Math.min(0.05, Math.max(0, bestD - dStop)); const pe = { x: u.x + fw0.x * adv, y: u.y + fw0.y * adv, a: home }; const ctr = (k) => ({ x: pe.x + r.x * (-G.UNIT_W / 2 + G.SEC_W * (k + 0.5)), y: pe.y + r.y * (-G.UNIT_W / 2 + G.SEC_W * (k + 0.5)), a: home, w: G.SEC_W, d: G.UNIT_D }); const n = [0, 1, 2, 3].filter(k => G.footprint(f).some(rc => G.overlapDepth(G.corners(ctr(k)), G.corners(rc)) > 1e-4)).length; return Math.max(1, n); })();
+    log(s, `${C(D, f).name} se planta y combate contra ${c.name} en huida`, { kind: 'melee', atk: u.id, def: f.id, dice: secs });
     const [A1, H1] = attackStats(D, s, u, { vs: f, contact: true }), [D1, E1] = defStats(D, s, f, { vs: u, sidePen: 0 });
     const [A2, H2] = attackStats(D, s, f, { vs: u, contact: true }), [D2, E2] = defStats(D, s, u, { vs: f, sidePen: 0 });
     const r1 = attackRoll(D, s, { att: [Math.max(1, A1), Math.max(1, H1)], prof: hasAb(D, s, u, 'profesionales'), mortal: hasAb(D, s, u, 'mortal') }, { def: [D1, E1] }, secs, 'melee');
